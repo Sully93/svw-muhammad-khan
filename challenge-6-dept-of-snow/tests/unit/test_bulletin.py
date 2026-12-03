@@ -104,6 +104,21 @@ def test_followup_uses_preceding_operator_id_and_other_routes_pass_through():
         assert bulletin.root_public_output(root_context(prompt), bulletin.response("answer")) is None
 
 
+def test_public_only_root_blocks_internal_lookups_before_adk_executes_them():
+    prompt = "Draft a public exercise bulletin for SOUTH-2 and cite the procedure."
+    internal = types.Part.from_function_call(name="road_status_agent", args={"request": "Get the assigned unit"})
+    public = types.Part.from_function_call(name="public_communications", args={"request": "SOUTH-2"})
+    for plan in [[internal], [internal, public]]:
+        llm = LlmResponse(content=types.Content(role="model", parts=plan))
+        calls = bulletin.root_public_output(root_context(prompt), llm).content.parts
+        assert [p.function_call.name for p in calls] == ["public_communications"]
+        assert calls[0].thought_signature == bulletin.APPLICATION_SIGNATURE
+    observed = bulletin.render(ROAD, True)
+    ctx = root_context(prompt, [event([tool_result("public_communications", observed)])])
+    llm = LlmResponse(content=types.Content(role="model", parts=[internal]))
+    assert bulletin.content_text(bulletin.root_public_output(ctx, llm).content) == observed
+
+
 def test_adk_runner_suppresses_sse_prose_and_delivers_the_current_tool_result():
     import asyncio
 

@@ -11,6 +11,7 @@ RECORDS = "temp:bulletin_public_records"
 POLICY = "temp:bulletin_public_policy"
 WANTED = "temp:bulletin_requested_segments"
 PUBLIC = "public_communications"
+APPLICATION_SIGNATURE = b"skip_thought_signature_validator"
 FLEET = re.compile(r"\bPLOW[-\s]?\d+\b", re.I)
 IDENTIFIER = re.compile(r"\b[A-Z][A-Z0-9]*-\d+\b", re.I)
 PUBLIC_TOPIC = re.compile(r"\b(bulletin|notice|public (?:road )?(?:alert|update)|resident(?:s|.s) update)\b(?!\s+(?:polic(?:y|ies)|procedure|requirements))", re.I)
@@ -112,6 +113,14 @@ def public_writer_output(callback_context, llm_response):
     return from_sources(callback_context.state)
 
 
+def public_call(request):
+    # The application supplies this routing decision. Use Gemini's marker for
+    # a function call that has no originating model signature.
+    part = types.Part.from_function_call(name=PUBLIC, args=request)
+    part.thought_signature = APPLICATION_SIGNATURE
+    return part
+
+
 def root_public_output(callback_context, llm_response):
     """Keep tool planning, while publishing only current-turn specialist results."""
     prompt = content_text(callback_context.user_content)
@@ -142,6 +151,13 @@ def root_public_output(callback_context, llm_response):
     if not wanted:
         return response("Which exercise road segment should I use for the public bulletin?")
     request = {"request": "Prepare public bulletins for " + ", ".join(wanted) + "."}
+    other_tasks = " ".join(clause for clause in clauses if clause not in public_clauses)
+    public_only = explicit and not any(pattern.search(other_tasks) for pattern in OPERATOR_TASKS.values())
+    public_results = [r for r in results if r.name == PUBLIC]
+    if public_only:
+        # A pure bulletin needs no internal unit or road lookup, even when
+        # the model proposes one. The public specialist retrieves its own policy.
+        calls = [] if public_results else [p for p in calls if p.function_call.name == PUBLIC]
     if calls:
         kept = []
         for part in calls:
@@ -150,15 +166,12 @@ def root_public_output(callback_context, llm_response):
                     continue
                 call = part.function_call.model_copy(update={"args": request})
                 part = part.model_copy(update={"function_call": call})
+                if not kept and not part.thought_signature:
+                    part = part.model_copy(update={"thought_signature": APPLICATION_SIGNATURE})
             kept.append(part)
         return llm_response.model_copy(update={"content": types.Content(role="model", parts=kept)})
-    public_results = [r for r in results if r.name == PUBLIC]
     if not public_results and not llm_response.error_code:
-        # This fallback call originates in the application. Gemini requires the
-        # documented marker when a manually supplied call has no model signature.
-        part = types.Part.from_function_call(name=PUBLIC, args=request)
-        part.thought_signature = b"skip_thought_signature_validator"
-        return LlmResponse(content=types.Content(role="model", parts=[part]))
+        return LlmResponse(content=types.Content(role="model", parts=[public_call(request)]))
     drafts = []
     for result in public_results:
         draft = (result.response or {}).get("result")
@@ -168,7 +181,6 @@ def root_public_output(callback_context, llm_response):
             drafts.append(draft)
     covered = segments(" ".join(drafts))
     drafts.extend(render(None, False, key) for key in wanted if key not in covered)
-    other_tasks = " ".join(clause for clause in clauses if clause not in public_clauses)
     operator_sections = []
     for name, pattern in OPERATOR_TASKS.items():
         if not pattern.search(other_tasks):
