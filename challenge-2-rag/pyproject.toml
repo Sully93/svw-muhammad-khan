@@ -1,6 +1,6 @@
 [project]
 name = "challenge-2-rag"
 version = "0.1.0"
-description = "Route questions to private Aurora Bay FAQs and live Google Search."
+description = "Route questions to private repair-desk procedures and public recycling resources."
 requires-python = ">=3.11,<3.14"
 dependencies = ["google-adk[gcp]==2.11.0"]

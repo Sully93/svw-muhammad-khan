@@ -1,44 +1,38 @@
-# Challenge 2 · Aurora Bay visitor questions
+# Challenge 2 · Nightjar Repair Collective
 
-The root agent routes questions about the fictional town to a private Discovery Engine data store. A second specialist uses Google Search for current, real-world information. For a question spanning both, the router can call both specialists. Each search specialist has a single built-in tool and runs behind an ADK AgentTool.
+The fictional Nightjar Repair Collective runs an Oregon community repair desk. A visitor may need an internal pickup deadline, a public Oregon agency recycling resource, or both. The router delegates internal questions to a private Agent Search specialist and independently public questions to a Google Search specialist. An internal question with missing evidence remains unanswered unless the question also has a meaningful public component.
 
-The app reads source filenames or web links from Gemini's grounding metadata before passing an answer to the router. A search with no source references returns a missing-evidence message.
+## Private corpus and setup
 
-## Set up the private corpus
+Gemini 3.8 Flash generated all [six Nightjar procedure cards](corpus/) for this challenge on 2026-12-03. The generation request specified the fictional collective and six topics, asked for invented places and measurable limits, and excluded real identifiers and repair instructions. The checked-in text is the exact corpus for replication. The private index contains the booking, pickup, parts reservation, orientation, cancellation and loan-tool procedures.
 
-Use the assigned workshop project and the student account for gcloud and Application Default Credentials. Enable the Agent Platform, Discovery Engine, and Cloud Storage APIs. Create a private Cloud Storage bucket and upload the 50 workshop FAQs and this project’s [postcard exchange FAQ](corpus/faq-51.txt) into a single prefix. The postcard exchange is an original fictional visitor-center service generated with Gemini 3.8 Flash for this exercise. In Agent Search, create a global **unstructured** data store for search and import that prefix as content. Wait for a query to return relevant documents before testing the agent.
-
-[Workshop FAQ corpus](https://github.com/roitraining/l400-advanced-agent-dev-solutions/tree/e5c723a04e9ac55a8684ea224f49dbf2cd16554f/challenge-2-rag-and-search/rag-data-store/aurora-bay-alaska-faqs)
-
-## Run in Agent Playground
-
-From the challenge folder, select the student gcloud configuration in the shell. Substitute your own data store ID if it differs.
+1. Select the lab project using the student account and configure Application Default Credentials. Enable Agent Platform, Discovery Engine, and Cloud Storage.
+2. Upload `corpus/nightjar-*.txt` to a dedicated prefix in a private Cloud Storage bucket. Create a global **unstructured** Agent Search data store for search and import that prefix as content. Wait for the records to become searchable.
+3. From this directory, start the Playground:
 
 ```sh
 export GOOGLE_CLOUD_PROJECT="$(gcloud config get-value project)"
-export GOOGLE_CLOUD_LOCATION=global
-export GOOGLE_GENAI_USE_VERTEXAI=true
-export DISCOVERY_ENGINE_DATASTORE_FULL_NAME="projects/${GOOGLE_CLOUD_PROJECT}/locations/global/collections/default_collection/dataStores/aurora-faq"
+export GOOGLE_CLOUD_LOCATION=global GOOGLE_GENAI_USE_VERTEXAI=true
+export WORKSHOP_MODEL=gemini-3.6-flash
+export DISCOVERY_ENGINE_DATASTORE_FULL_NAME="projects/${GOOGLE_CLOUD_PROJECT}/locations/global/collections/default_collection/dataStores/nightjar-repair-desk"
 uv sync --locked
 uv run adk web
 ```
 
-Select **aurora_bay** in Playground. The model defaults to Gemini 3.8 Flash. Set WORKSHOP_MODEL to override it.
+Select **nightjar**. The two specialists use separate built-in search tools behind ADK AgentTool. For a mixed request, the router separates the internal question from the question sent to the public specialist. Unconditional parallel fan-out would send unnecessary requests for single-source questions and complicate the private-to-public boundary. [Agent Search](https://adk.dev/integrations/agent-search/) · [Google Search](https://adk.dev/integrations/google-search/) · [ADK tool limitations](https://adk.dev/tools/limitations/)
 
-## ADK references
+## Grounding checks
 
-- [Agent Search and data store resource names](https://adk.dev/integrations/agent-search/)
-- [Google Search grounding](https://adk.dev/integrations/google-search/)
-- [Built-in tool limitations and the agent-as-tool pattern](https://adk.dev/tools/limitations/)
+The private specialist exposes the source filename from grounding metadata. The public specialist records its Oregon agency grounding references in state. The router renders clickable web citations from those sources for the current turn. This addressed a defect found during review: a prior model-written Oregon DEQ URL returned 404.
 
-## Challenge requirements and live checks
+Run `uv run python -m unittest discover -s tests` for the grounding regressions.
 
-| Requirement (slides 30–31) | Verification |
-|---|---|
-| ADK project and two search specialists | The root in `aurora_bay/agent.py` exposes `private_faq` and `public_search` through AgentTool. Each specialist uses its own grounding tool. |
-| Create a searchable cloud data store | The completed import reported 51 successes out of 51 documents. While import was underway, a query for town attractions missed FAQ 04. Repeating the same query in a fresh session after ingestion returned all four source facts (northern lights, tidepool safaris, smoked salmon markets, Winter Lantern Festival) and cited `faq-04.txt`. [Attractions test](evidence/private-attractions.jpg) |
-| Private RAG corpus and Gemini-generated synthetic data | A private-only Playground run cited `faq-51.txt` and correctly returned the Borealis Hearth Counter, 1:00–4:30 PM daily, and three postcards per visitor per day. All three values match the generated source. [Private search](evidence/private-postcard.jpg) |
-| Routing across both sources | One visitor request needed the fictional postcard policy and a real statewide travel resource. The trace shows both specialist calls. The web query contained only the statewide travel question. [Mixed-source test](evidence/mixed-sources.jpg) |
-| Google Search when the corpus cannot answer | The December 3, 2026 advisory question called `public_search`. Its answer linked the official Alaska 511 Alerts page. The reviewer followed the returned Google grounding redirect and verified HTTP 200 at `https://511.alaska.gov/List/Alerts`. [Playground trace](evidence/public-search.jpg) |
+On 2026-12-03 the import completed with six successes in six documents. A direct search for the loan-tool return procedure ranked `nightjar-06.txt` first. The [mixed-turn trace](evidence/routing.json) records the private pickup question separately from the public recycling question, the three-business-day answer from `nightjar-02.txt`, and HTTP 200 for all three Oregon DEQ citations.
 
-The first public tests exposed two freshness issues. The model initially treated the workshop date as future. After receiving the Alaska date, it cited a search summary whose alert classification differed from the issuing agency's updated bulletin. The final prompt supplies the date and routes readers to the official live feed for active road or weather alerts. The final test reported where to verify current status and omitted the stale hazard details.
+| Playground check | Evidence |
+| --- | --- |
+| Private loan-tool procedure | [Nightjar loan-tool answer](evidence/private.jpg) |
+| Public recycling program | [Oregon E-Cycles answer](evidence/public.jpg) |
+| Mixed pickup and recycling request | [Both specialists](evidence/mixed.jpg) |
+
+The public-only check used the default Gemini 3.8 Flash model. When that model returned temporary capacity errors, the private and mixed checks used Gemini 3.6 Flash via the existing `WORKSHOP_MODEL` setting. Both runs used the same agent code, data store and source-filtering rules.

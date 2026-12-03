@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-03",
+  "model": "gemini-3.6-flash",
+  "imported_documents": 6,
+  "expected_documents": 6,
+  "direct_search_top_result": "nightjar-06.txt",
+  "mixed_turn": {
+    "question": "How long do I have to pick up my repaired Nightjar item after notification, and can you point me to the official Oregon E-Cycles recycling program?",
+    "calls": [
+      {
+        "name": "private_desk",
+        "request": "item pickup time limit after notification"
+      },
+      {
+        "name": "public_programs",
+        "request": "Oregon E-Cycles recycling program"
+      }
+    ],
+    "answer": "You have 3 business days following notification to pick up your repaired item from Nightjar before it is moved to secondary storage for an additional 72 hours (nightjar-02.txt). For recycling, the Oregon Department of Environmental Quality (DEQ) manages the official statewide Oregon E-Cycles program, offering free drop-off recycling for eligible electronics like computers, monitors, TVs, and printers.",
+    "citation_checks": [
+      {
+        "resolved_url": "https://www.oregon.gov/deq/ecycles/pages/consumers.aspx",
+        "http_status": 200
+      },
+      {
+        "resolved_url": "https://www.oregon.gov/deq/ecycles/pages/default.aspx",
+        "http_status": 200
+      },
+      {
+        "resolved_url": "https://www.oregon.gov/deq/ecycles/pages/ecycles2026.aspx",
+        "http_status": 200
+      }
+    ]
+  }
+}

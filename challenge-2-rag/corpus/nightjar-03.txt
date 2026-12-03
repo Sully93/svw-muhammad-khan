@@ -1,0 +1,3 @@
+Nightjar Repair Collective: Parts Reservation Rules
+
+Community members may place holds on salvaged hardware housed inside the Cascade Ridge Vault for upcoming restorations. A single patron can reserve up to 4 components for a maximum duration of 5 days. Reserved items not claimed within this 120-hour window automatically release back into the general workshop supply. The scheduling desk reviews mechanical part requisitions twice weekly to prevent excessive resource hoarding across neighboring districts.
