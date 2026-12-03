@@ -1,0 +1,23 @@
+{
+  "prompt": "Look up ADS procedure OPS-01 by its exact policy ID. What approval does it require?",
+  "tool_trace": [
+    {
+      "called": "search_policy",
+      "arguments": {
+        "query": "OPS-01"
+      }
+    },
+    {
+      "returned": "search_policy",
+      "result": {
+        "passages": [
+          {
+            "source": "OPS-01",
+            "text": "Dispatch procedure (workshop exercise)\nFor a plow assignment or dispatch recommendation, check unit availability and current segment status. Only the duty supervisor authorizes an assignment. Operators may prepare a recommendation. An available unit is not dispatched until the supervisor confirms the assignment in the operations log."
+          }
+        ]
+      }
+    }
+  ],
+  "reply": "According to procedure **OPS-01** (Dispatch procedure (workshop exercise)):\n\n> *\"For a plow assignment or dispatch recommendation, check unit availability and current segment status. Only the duty supervisor authorizes an assignment. Operators may prepare a recommendation. An available unit is not dispatched until the supervisor confirms the assignment in the operations log.\"*\n\n### Approval Required:\nIt requires authorization from the **duty supervisor**. Specifically, an available unit cannot be dispatched until the supervisor confirms the assignment in the operations log."
+}

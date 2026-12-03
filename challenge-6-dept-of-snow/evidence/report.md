@@ -24,3 +24,9 @@ The six cases cover a small exercise dataset. Maps authorization and changing we
 [Baseline replies and scores](baseline.json) · [Revised replies and scores](revised.json) · [MCP results](mcp.json)
 
 Google Maps tool discovery succeeded locally, but the student OAuth credential received HTTP 403 for place search due to insufficient scopes. The deployed agent requested the Maps-specific OAuth scope with its attached runtime identity. In a direct Agent Runtime invocation for the Alaska Native Heritage Center, the MCP endpoint returned HTTP 200 with one content item. The persisted session recorded the service status, the specialist's place link and the operator-facing response. The lookup supplied coordinates and a Maps link. The response correctly identified the street address as unavailable. [Deployed Maps evidence](maps-runtime.json)
+
+## Workshop review follow-up · 2026-12-03
+
+Two quoted policy IDs initially returned zero passages when entered alone. Exact-ID retrieval now returns the named document, and a missing ID returns an empty result. Operators can ask the root for a policy directly. After deployment a fresh runtime session called `search_policy("OPS-01")`, retrieved only the dispatch procedure, and correctly identified the duty supervisor as the approving authority. All six original evaluation cases passed both metrics again. Fourteen unit and integration tests passed. [Deployed policy lookup](policy-id-lookup.json) · [Evaluation rerun](audit-rerun.json)
+
+A separate two-turn check in one local ADK session first requested the internal record and assigned unit for SOUTH-2. The public-bulletin follow-up referred to “the same segment.” The answer retained SOUTH-2, cited COMMS-03, marked the bulletin as a draft for supervisor approval, and omitted the unit identifier that the first answer included.

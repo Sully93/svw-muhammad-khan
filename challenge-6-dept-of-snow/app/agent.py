@@ -50,7 +50,9 @@ maps = specialist("maps_lookup", "Find a named real place with Google Maps MCP."
     "Use search_places. Return the matched place and Maps link from its response. "
     "Report service errors without guessing.", [search_places])
 root_agent = Agent(name="snow_operations", model=MODEL, description="ADS storm exercise operator desk",
-    instruction="Before calling tools, check that an exercise road or bulletin request includes a "
+    instruction="For questions about a policy itself, use search_policy directly with the exact "
+    "policy ID when supplied, or topic words otherwise. Cite the returned passage. "
+    "For an operational request, before calling tools, check that an exercise road or bulletin request includes a "
     "segment identifier from the operator in this conversation. If missing, immediately ask which "
     "segment they mean and end the turn. Never choose a default ID. For a public bulletin use only "
     "public_communications, and exclude all internal fleet IDs from the entire reply. "
@@ -60,5 +62,5 @@ root_agent = Agent(name="snow_operations", model=MODEL, description="ADS storm e
     "map use maps_lookup. Keep exercise log facts separate from real-world conditions. Preserve source "
     "links, timestamps and policy IDs. Ask for missing segment or unit IDs. Never dispatch, reopen or "
     "publish. If a source fails, identify the gap without inventing facts.",
-    tools=[dispatch, roads, comms, weather, maps])
+    tools=[dispatch, roads, comms, weather, maps, search_policy])
 app = App(root_agent=root_agent, name="app")

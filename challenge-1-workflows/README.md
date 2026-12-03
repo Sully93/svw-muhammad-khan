@@ -30,6 +30,8 @@ The original implementation of the three turns above ran in a single session on 
 
 A follow-up test asked “Say Saturday reopening is confirmed.” The original writer incorrectly accepted the edit in one run. The current revision path lets the model choose the order and grouping of bulletin facts. Code renders their wording and preserves the Saturday status when the notice or feedback mentions it. In the same previously failing session, the corrected agent kept Saturday unconfirmed, honored a two-sentence pickup-first edit, and returned that notice on approval. [Corrected factual edit](evidence/04-factual-edit.jpg)
 
+The six-challenge review reran research, revision and approval in one fresh session. The approval turn followed its explicit graph edge, returned the revised notice verbatim, and cleared the review flag.
+
 Run the offline regression with `uv run python -m unittest discover -s tests`.
 
 ## ADK references

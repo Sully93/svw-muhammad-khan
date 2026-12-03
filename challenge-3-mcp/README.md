@@ -22,7 +22,7 @@ uv sync --locked
 uv run adk web
 ```
 
-Select **weather_stations**. The Google-hosted server uses a refreshed student OAuth header and the lab quota project. The public NWS API takes no credential. Run the elapsed-period regression with `uv run python -m unittest discover -s tests`.
+Select **weather_stations**. The station specialist accepts one name or ICAO code. Python fixes the query structure, table, projection, and five-row limit before invoking the hosted read-only MCP tool. The MCP schema accepts SQL text, so the lookup encodes the station value as a literal. The Google-hosted server uses a refreshed student OAuth header and the lab quota project. The public NWS API takes no credential. Run the elapsed-period regression with `uv run python -m unittest discover -s tests`.
 
 ## Workshop implementation choice
 
@@ -41,3 +41,7 @@ Tested December 3, 2026 in the workshop project with ADK 2.11.0 and Gemini 3.8 F
 | Root routing and cross-server handoff | The combined session visited the station specialist first. Its coordinates matched the recorded arguments to the custom daily tool. The December 4 daytime result agreed with NWS grid SEW/124,60: mostly cloudy, high 48°F. [Combined run](evidence/station-forecast.jpg) |
 
 During review, the hourly API response included an already elapsed period. The custom server now filters on the period end timestamp. The offline regression and the live Playground retest both passed.
+
+### Station query review
+
+The three Playground screenshots above record the original implementation, where the station specialist composed SQL. In the revised implementation the model supplies only a station name or ICAO code to `find_station`. The fixed query calls the same Google BigQuery MCP tool. An ADK runner retest verified the two-hop forecast. KSEA and Seattle-Tacoma both resolved to 47.444, −122.314, and an unknown station returned no matches. The root passed those coordinates to the hourly tool, and NWS returned HTTP 200. All three offline tests passed. [Revised station lookup and forecast evidence](evidence/station-handoff.json)

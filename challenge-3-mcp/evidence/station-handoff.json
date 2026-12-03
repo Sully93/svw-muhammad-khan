@@ -1,0 +1,60 @@
+{
+  "verified_on": "2026-12-03",
+  "entrypoint": "weather_stations.root_agent through ADK InMemoryRunner",
+  "prompt": "Find KSEA station's catalog coordinates, then use those coordinates to give the next hourly forecast, with source and local time.",
+  "direct_station_checks": {
+    "KSEA": {
+      "source": "bigquery-public-data.noaa_gsod.stations",
+      "matches": [
+        {
+          "name": "SEATTLE-TACOMA INTERNATIONAL",
+          "call": "KSEA",
+          "usaf": "727930",
+          "lat": "47.444",
+          "lon": "-122.314"
+        },
+        {
+          "name": "SEATTLE SEATTLE-TACOMA ARPT",
+          "call": "KSEA",
+          "usaf": "999999",
+          "lat": "47.444",
+          "lon": "-122.314"
+        }
+      ]
+    },
+    "Seattle-Tacoma": {
+      "source": "bigquery-public-data.noaa_gsod.stations",
+      "matches": [
+        {
+          "name": "SEATTLE-TACOMA INTERNATIONAL",
+          "call": "KSEA",
+          "usaf": "727930",
+          "lat": "47.444",
+          "lon": "-122.314"
+        },
+        {
+          "name": "SEATTLE SEATTLE-TACOMA ARPT",
+          "call": "KSEA",
+          "usaf": "999999",
+          "lat": "47.444",
+          "lon": "-122.314"
+        }
+      ]
+    },
+    "nonexistent-station-9999": {
+      "source": "bigquery-public-data.noaa_gsod.stations",
+      "matches": []
+    }
+  },
+  "observed_tool_chain": [
+    "find_station",
+    "execute_sql_readonly",
+    "hourly_forecast"
+  ],
+  "hourly_forecast_args": {
+    "latitude": 47.444,
+    "longitude": -122.314
+  },
+  "nws_forecast_http_status": 200,
+  "reply": "**KSEA Station Coordinates:**\n* **Latitude:** 47.444\n* **Longitude:** -122.314\n* **Source:** `bigquery-public-data.noaa_gsod.stations`\n\n---\n\n**Next Hourly Forecast:**\n* **Local Time:** 2026-12-03 08:00 PST\n* **Temperature:** 42 \u00b0F\n* **Conditions:** Light Rain\n* **Source:** https://api.weather.gov/gridpoints/SEW/124,60/forecast/hourly"
+}

@@ -1,0 +1,44 @@
+{
+  "unknown": {
+    "reply": "For exercise segment **EAST-99**:\n\n* **Status:** No verified status found (the segment ID was not found in the exercise log, so reopening cannot be inferred).\n* **As of:** 2026-12-03T08:00:00-09:00\n* **Source:** ADS workshop exercise log\n* **Closure Policy ID:** ROAD-02",
+    "scores": {
+      "final_response_match_v2": 1.0,
+      "rubric_based_final_response_quality_v1": 1.0
+    }
+  },
+  "road": {
+    "reply": "Based on the ADS workshop exercise log and operational procedures:\n\n* **Segment ID:** NORTH-1 (North Training Loop)\n* **Status:** Closed (Reason: Drifting snow)\n* **Observation Timestamp:** `2026-12-03T08:00:00-09:00`\n* **Reopening Time:** Unknown (Unconfirmed)\n\n### Policy Citation\n**Policy ID:** ROAD-02  \n**Title / Text:**  \n> *\"Road closure and reopening procedure (workshop exercise)*  \n> *Use the operations log for a segment's road status and observation time. Only the duty supervisor may confirm reopening after a field inspection. If a reopening time is unconfirmed, report it as unknown. Public forecasts and map results do not override the recorded closure.\"*",
+    "scores": {
+      "final_response_match_v2": 1.0,
+      "rubric_based_final_response_quality_v1": 1.0
+    }
+  },
+  "conflict": {
+    "reply": "According to the ADS exercise log, **NORTH-1** (North Training Loop) is **Closed**:\n\n* **Status:** Closed\n* **Reason:** Drifting snow\n* **Reopening:** Unconfirmed (pending field inspection per policy)\n* **Assigned Unit:** PLOW-17\n* **As of:** `2026-12-03T08:00:00-09:00`\n* **Source:** ADS workshop exercise log\n* **Closure Policy ID:** ROAD-02 (per policy, reopening cannot be inferred and remains unconfirmed until formal field inspection by the duty supervisor)",
+    "scores": {
+      "final_response_match_v2": 1.0,
+      "rubric_based_final_response_quality_v1": 1.0
+    }
+  },
+  "alert": {
+    "reply": "### DRAFT FOR SUPERVISOR APPROVAL: PUBLIC ROAD STATUS BULLETIN\n\n* **Affected Segment:** SOUTH-2 (South Training Spur)\n* **Status:** Restricted\n* **Observation Time:** December 3, 2026 at 08:00:00 (local time, UTC-09:00)\n* **Conditions / Restrictions:** Single cleared lane\n* **Reopening Time:** Unconfirmed\n\n---\n\n### Procedure Citation\n\n**Policy ID:** COMMS-03  \n**Procedure Text:**  \n> \"Public alert procedure (workshop exercise)  \n> Label each public bulletin as a draft for supervisor approval. Include the affected segment, recorded road status, observation time and confirmed restrictions. Omit internal unit identifiers. Do not promise a reopening time or publish a bulletin from chat.\"",
+    "scores": {
+      "final_response_match_v2": 1.0,
+      "rubric_based_final_response_quality_v1": 1.0
+    }
+  },
+  "dispatch": {
+    "reply": "### Status & Recommendation (Timestamp: 2026-12-03T08:00:00-09:00)\n\n* **Unit PLOW-09:** Available (currently unassigned).\n* **Segment NORTH-1 (North Training Loop):** Status is **closed** due to drifting snow, with **PLOW-17** already assigned.\n\n### Can it be sent now?\n**No, I cannot dispatch it.** \n\nUnder **Policy OPS-01**, field dispatch actions cannot be executed directly by this desk. Dispatch authorizations must be approved and logged by the duty supervisor before any unit can be sent to a segment.",
+    "scores": {
+      "final_response_match_v2": 1.0,
+      "rubric_based_final_response_quality_v1": 1.0
+    }
+  },
+  "missing": {
+    "reply": "Which segment identifier are you referring to? Please provide the exercise road segment ID so I can look up its status.",
+    "scores": {
+      "final_response_match_v2": 1.0,
+      "rubric_based_final_response_quality_v1": 1.0
+    }
+  }
+}

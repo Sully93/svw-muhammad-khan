@@ -8,6 +8,17 @@ def test_retrieval_cites_matching_passage():
     assert search_policy("unrelated aardvark") == {"passages": []}
 
 
+def test_policy_id_returns_only_the_requested_document():
+    for query in ("OPS-01", "  road-02 ", "COMMS-03"):
+        passages = search_policy(query)["passages"]
+        assert [p["source"] for p in passages] == [query.strip().upper()]
+        assert passages[0]["text"]
+
+
+def test_unknown_policy_id_returns_no_passages():
+    assert search_policy("ROAD-99") == {"passages": []}
+
+
 def test_unknown_segment_has_no_inferred_status(monkeypatch):
     monkeypatch.setattr("app.ads_mcp.read_log", lambda: {"segments": {}, "source": "test", "as_of": "test"})
     result = record("segments", "east-99")

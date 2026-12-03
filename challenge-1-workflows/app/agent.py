@@ -87,14 +87,18 @@ def route(node_input: str, ctx):
     message = node_input.strip()
     if ctx.state.get("reviewing"):
         if message.casefold() == "approve":
-            ctx.state["reviewing"] = False
-            return reply("Approved notice:\n" + ctx.state["notice"])
+            return Event(actions=EventActions(route="approved"))
         ctx.state["feedback"] = message
         return Event(actions=EventActions(route="revision"))
     ctx.state["request"] = message
     ctx.state["feedback"] = ""
     ctx.state["notice"] = ""
     return Event(actions=EventActions(route="new"))
+
+
+def approve_notice(ctx):
+    ctx.state["reviewing"] = False
+    return reply("Approved notice:\n" + ctx.state["notice"])
 
 
 def research_request(ctx):
@@ -125,7 +129,7 @@ def request_review(ctx):
 root_agent = Workflow(
     name="challenge_1_workflows",
     edges=[
-        (START, route, {"new": research_request, "revision": revision_brief}),
+        (START, route, {"new": research_request, "revision": revision_brief, "approved": approve_notice}),
         (research_request, research, check_findings, validate, drafting_brief),
         (drafting_brief, refine, request_review),
         (revision_brief, layout_editor, render_revision, request_review),

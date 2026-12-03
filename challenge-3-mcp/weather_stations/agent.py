@@ -4,27 +4,16 @@ import os
 import sys
 from pathlib import Path
 
-import google.auth
-from google.auth.transport.requests import Request
 from google.adk.agents import Agent
 from google.adk.tools.agent_tool import AgentTool
 from google.adk.tools.mcp_tool import McpToolset
-from google.adk.tools.mcp_tool.mcp_session_manager import (
-    StdioConnectionParams,
-    StreamableHTTPConnectionParams,
-)
+from google.adk.tools.mcp_tool.mcp_session_manager import StdioConnectionParams
 from mcp import StdioServerParameters
 
+from .station_lookup import find_station
+
 MODEL = os.getenv("WORKSHOP_MODEL", "gemini-3.8-flash")
-PROJECT = os.environ["GOOGLE_CLOUD_PROJECT"]
-credentials, _ = google.auth.default()
 SERVER = Path(__file__).resolve().parents[1] / "nws_server.py"
-
-
-def bigquery_headers(context):
-    headers = {"X-Goog-User-Project": PROJECT}
-    credentials.before_request(Request(), "POST", "https://bigquery.googleapis.com/mcp", headers)
-    return headers
 
 
 def trace_call(tool, args, tool_context, tool_response):
@@ -35,14 +24,10 @@ def trace_call(tool, args, tool_context, tool_response):
 stations = Agent(
     name="station_specialist", model=MODEL,
     description="Locate US NOAA weather stations by name or ICAO call sign using Google BigQuery.",
-    instruction=f"Use execute_sql_readonly with projectId={PROJECT}. Read only "
-    "`bigquery-public-data.noaa_gsod.stations`. Select name, call, usaf, lat, lon. "
-    "Filter by the requested call sign or station name and country='US', exclude null coordinates, "
-    "order by `end` descending and limit to five. Return the catalog name, call sign, exact decimal "
-    "coordinates and the table name. If no identifiable match exists, ask for a station or coordinates.",
-    tools=[McpToolset(connection_params=StreamableHTTPConnectionParams(
-        url="https://bigquery.googleapis.com/mcp", timeout=30),
-        header_provider=bigquery_headers, tool_filter=["execute_sql_readonly"])],
+    instruction="Use find_station with a station name or call sign, such as KSEA. Report the matching "
+    "catalog name, call sign, exact coordinates and source. If several candidates could fit "
+    "the question, ask the user which one they mean. If no match exists, ask for a station or coordinates.",
+    tools=[find_station],
     after_tool_callback=trace_call,
 )
 weather = Agent(

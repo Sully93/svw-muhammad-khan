@@ -12,7 +12,7 @@ A storm-response desk for a fictional Alaska agency. An operator can check an ex
 | Current conditions | Uses ADK's built-in Google Search grounding. Real-world conditions and exercise road status are reported separately. |
 | Place lookup | Invokes Google's hosted Maps MCP `search_places` method with a Maps-scoped application credential where supported. Reports unavailable lookups explicitly. |
 
-The [root agent](app/agent.py) routes requests using ADK AgentTool. The [stdio MCP server](app/ads_mcp.py) reads the current object from a dedicated Cloud Storage bucket on every request. An operator can update [the synthetic log](backend/operations.json) independently of deployment. The [policy retriever](app/policy.py) uses SQLite FTS5 with stemming and BM25 ranking over the [three exercise procedures](app/policies). Each passage includes its policy ID. No tool can dispatch plows, change road status, or publish a notice.
+The [root agent](app/agent.py) routes requests using ADK AgentTool. The [stdio MCP server](app/ads_mcp.py) reads the current object from a dedicated Cloud Storage bucket on every request. An operator can update [the synthetic log](backend/operations.json) independently of deployment. The [policy retriever](app/policy.py) uses SQLite FTS5 with stemming and BM25 ranking over the [three exercise procedures](app/policies). Each passage includes its policy ID. A question such as “What approval does OPS-01 require?” goes directly to the retriever, which resolves the ID to the named document. No tool can dispatch plows, change road status, or publish a notice.
 
 ## Run in the workshop project
 
