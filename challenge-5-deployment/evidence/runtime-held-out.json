@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-03",
+  "interface": "Agent Runtime session events",
+  "turns": [
+    {
+      "role": "user",
+      "text": "My clearance jacket arrived damaged 14 days ago. Can I get my money back, and what would a rush replacement cost?"
+    },
+    {
+      "role": "model",
+      "text": "Clearance items are final sale, so we aren't able to issue a refund. However, because your jacket arrived damaged 14 days ago, it qualifies for a free replacement under our defective merchandise policy, which covers replacements only. \n\nAs for the cost of a rush replacement, I'd like to give you an estimate, but our policy doesn't list a price or delivery time for expedited replacement shipping."
+    }
+  ]
+}

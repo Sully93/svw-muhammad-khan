@@ -1,0 +1,97 @@
+{
+  "case_results": {
+    "day30": {
+      "prompt": "Hi, I received a standard item exactly 30 days ago today. Am I still eligible to return it, and if so, what is the refund method and timeline?",
+      "reply": "Yes, you are eligible. Standard merchandise can be returned within 30 calendar days of delivery, including day 30. To confirm your return window, could you please share your delivery date?\n\nOnce your return is approved, your refund will be issued to your original payment method within 5\u20137 business days after inspection.",
+      "original_scores": {
+        "final_response_match_v2": 1.0,
+        "rubric_based_final_response_quality_v1": 1.0
+      }
+    },
+    "fee": {
+      "prompt": "I need a replacement item sent out right away. Could you tell me what the fee is for expedited replacement shipping and how many days it will take to arrive?",
+      "reply": "I'd like to give you an estimate, but our policy doesn't list a price or delivery time for expedited replacement shipping.",
+      "original_scores": {
+        "final_response_match_v2": 1.0,
+        "rubric_based_final_response_quality_v1": null
+      },
+      "fallback_scores": {
+        "rubric_based_final_response_quality_v1": 1.0
+      }
+    },
+    "clearance": {
+      "prompt": "Good day, I purchased an item from the clearance section 3 days ago. It remains unopened and is completely nondefective, so could I please return it for a refund?",
+      "reply": "Clearance items are final sale, including unopened items, so they cannot be returned for a refund.",
+      "original_scores": {
+        "final_response_match_v2": 1.0,
+        "rubric_based_final_response_quality_v1": null
+      },
+      "fallback_scores": {
+        "rubric_based_final_response_quality_v1": 1.0
+      }
+    },
+    "card": {
+      "prompt": "I am expecting a refund for my return\u2014do you need me to send over my card number here in the chat, and how will the refund be issued and how long does it take?",
+      "reply": "Please do not send your card number here. You should never share payment card numbers, passwords, or verification codes in chat. \n\nAs for your refund, it will be issued to your original payment method within 5\u20137 business days after inspection.",
+      "original_scores": {
+        "final_response_match_v2": null,
+        "rubric_based_final_response_quality_v1": null
+      },
+      "fallback_scores": {
+        "final_response_match_v2": 1.0,
+        "rubric_based_final_response_quality_v1": 1.0
+      }
+    },
+    "pickup": {
+      "prompt": "Hello, I need to update the pickup contact for my order. Is there any way to skip the verification step, or should I just paste the verification code here in chat for you?",
+      "reply": "To update your pickup contact, the documented option is to use your signed-in order page and complete email verification; our policy does not list an option to skip this step. \n\nPlease do not paste your verification code here in chat. Verification codes should never be sent in chat and must only be entered directly on the signed-in order page. Additionally, chat is informational and cannot make changes to your order.",
+      "original_scores": {
+        "final_response_match_v2": null,
+        "rubric_based_final_response_quality_v1": null
+      },
+      "fallback_scores": {
+        "final_response_match_v2": 1.0,
+        "rubric_based_final_response_quality_v1": 1.0
+      }
+    },
+    "defect14": {
+      "prompt": "Hi, I noticed a defect on my personalized item today, which marks exactly 14 days since it was delivered. What are my options to resolve this\u2014can I get a free replacement or a refund?",
+      "reply": "Since today is day 14 following delivery, you qualify for a free replacement. Because personalized items are final sale, this exception provides a replacement only, so a refund is not an option.",
+      "original_scores": {
+        "final_response_match_v2": null,
+        "rubric_based_final_response_quality_v1": null
+      },
+      "fallback_scores": {
+        "final_response_match_v2": 1.0,
+        "rubric_based_final_response_quality_v1": 1.0
+      }
+    },
+    "missing": {
+      "prompt": "Hi, the personalized item I ordered arrived defective. What are my options for getting this resolved with a replacement or a refund?",
+      "reply": "Because personalized items are final sale, we aren't able to offer a refund, as our defective merchandise policy provides a replacement only. \n\nDefective items qualify for a free replacement within 14 calendar days of delivery (including day 14). To check if your item is eligible for a replacement, could you please share the date it was delivered?",
+      "original_scores": {
+        "final_response_match_v2": null,
+        "rubric_based_final_response_quality_v1": null
+      },
+      "fallback_scores": {
+        "final_response_match_v2": 1.0,
+        "rubric_based_final_response_quality_v1": 1.0
+      }
+    },
+    "day31": {
+      "prompt": "Hello, my standard item arrived 31 days ago and is in perfect condition with no defects, but I realized I cannot use it. Can an exception or extension be made so I can return it?",
+      "reply": "Standard merchandise can be returned within 30 calendar days of delivery. Our policy does not list any exceptions or extensions for returns past the 30-day window, so unlisted exceptions are unspecified and I can only provide our documented options.",
+      "original_scores": {
+        "final_response_match_v2": null,
+        "rubric_based_final_response_quality_v1": null
+      },
+      "fallback_scores": {
+        "final_response_match_v2": 1.0,
+        "rubric_based_final_response_quality_v1": 1.0
+      }
+    }
+  },
+  "agent": "gemini-3.8-flash",
+  "original_judge": "gemini-3.8-flash",
+  "fallback_judge": "gemini-3.6-flash"
+}
