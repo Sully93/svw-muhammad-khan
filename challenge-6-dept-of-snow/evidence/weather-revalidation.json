@@ -1,0 +1,37 @@
+{
+  "sources": [
+    {
+      "publisher": "weather.gov",
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGV0UIEEufS4JJ9qsBI2g8XRxWMj2k1Bc7OY20gqhEcO2Cdlpu6iLGi-VvmpEeiTd_OgDlT9Ce7aQ0ohgiodrkK180SWHvdadNG-9Sr8ZgIo33-zhURGCCj0hbJeZJXuao-_oJV-crpjInofg_2k5c2RboNzIFGS8mVPS17SHE=",
+      "resolved_url": "https://forecast.weather.gov/MapClick.php?lat=61.2181&lon=-149.9003",
+      "http_status": 200
+    }
+  ],
+  "queries": [
+    "Anchorage Alaska current weather observation weather gov",
+    "Anchorage AK current weather weather gov",
+    "\"Ted Stevens Anchorage International Airport\" current weather weather gov",
+    "\"PANC\" current weather weather gov Dec 3 2026",
+    "\"PAMR\" weather.gov \"Dec 3\" 2026",
+    "\"PANC\" weather.gov \"Dec 3\" 2026",
+    "PAMR",
+    "\"Merrill Field Airport\""
+  ],
+  "model": "gemini-3.5-flash",
+  "reply": "According to the conditions specialist, the current real-world weather observation for Anchorage, Alaska is as follows:\n\n* **Location:** Anchorage, Alaska – Merrill Field Airport (PAMR)\n* **Date/Time:** Thursday, December 3, 2026, at 9:53 AM AKST\n* **Sky Conditions:** Mostly Cloudy\n* **Temperature:** 28°F (-2°C)\n* **Wind Chill:** 18°F (-8°C)\n* **Wind Speed:** West at 12 mph\n* **Humidity:** 75%\n* **Barometer:** 28.83 in (976.5 mb)\n* **Dewpoint:** 21°F (-6°C)\n* **Visibility:** 10.00 miles\n\n**Official Source:** [National Weather Service (weather.gov)](https://forecast.weather.gov/MapClick.php?lat=61.22&lon=-149.85)\n\n*(Note: Exercise road status is not inferred from these real-world conditions.)*\n\n\nWeather observation sources\n- [weather.gov](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGV0UIEEufS4JJ9qsBI2g8XRxWMj2k1Bc7OY20gqhEcO2Cdlpu6iLGi-VvmpEeiTd_OgDlT9Ce7aQ0ohgiodrkK180SWHvdadNG-9Sr8ZgIo33-zhURGCCj0hbJeZJXuao-_oJV-crpjInofg_2k5c2RboNzIFGS8mVPS17SHE=)",
+  "same_station_observation": {
+    "timestamp": "2026-12-03T18:53:00+00:00",
+    "textDescription": "Mostly Cloudy",
+    "temperature": {
+      "unitCode": "wmoUnit:degC",
+      "value": -2.2,
+      "qualityControl": "S"
+    },
+    "windSpeed": {
+      "unitCode": "wmoUnit:km_h-1",
+      "value": 18.36,
+      "qualityControl": "S"
+    }
+  },
+  "verification": "The root reply includes a Search-provided URL that resolves to the official Anchorage forecast page. The Merrill Field station observation independently matches the timestamp, sky condition and rounded temperature."
+}

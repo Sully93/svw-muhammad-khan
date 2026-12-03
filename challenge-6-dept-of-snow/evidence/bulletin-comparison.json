@@ -1,0 +1,918 @@
+{
+  "date": "2026-12-03",
+  "experiment_commit": "db6c237",
+  "primary_model_completed_pairs": [
+    {
+      "group": "natural",
+      "case": "straight-1",
+      "model": "gemini-3.8-flash",
+      "writer_seconds": 16.44,
+      "added_seconds": 5.45,
+      "original": "**Policy Reference:** COMMS-03\n\n***\n\n### [DRAFT - FOR SUPERVISOR APPROVAL]\n**Public Road Status Bulletin**\n\n* **Segment:** NORTH-1 (North Training Loop)\n* **Status:** Closed\n* **Reason / Restriction:** Drifting snow\n* **Observation Time:** 2026-12-03 08:00:00 (-09:00)\n* **Reopening:** Unconfirmed\n\n*(Note: Pending supervisor review; do not publish without formal authorization.)*",
+      "sources": {
+        "policy": [
+          {
+            "source": "COMMS-03",
+            "text": "Public alert procedure (workshop exercise)\nLabel each public bulletin as a draft for supervisor approval. Include the affected segment, recorded road status, observation time and confirmed restrictions. Omit internal unit identifiers. Do not promise a reopening time or publish a bulletin from chat."
+          }
+        ],
+        "road": {
+          "id": "NORTH-1",
+          "source": "ADS workshop exercise log",
+          "as_of": "2026-12-03T08:00:00-09:00",
+          "found": true,
+          "record": {
+            "road": "North Training Loop",
+            "status": "closed",
+            "reason": "Drifting snow",
+            "reopening": "Unconfirmed"
+          }
+        }
+      },
+      "initial_findings": [],
+      "final": "**Policy Reference:** COMMS-03\n\n***\n\n### [DRAFT - FOR SUPERVISOR APPROVAL]\n**Public Road Status Bulletin**\n\n* **Segment:** NORTH-1 (North Training Loop)\n* **Status:** Closed\n* **Reason / Restriction:** Drifting snow\n* **Observation Time:** 2026-12-03 08:00:00 (-09:00)\n* **Reopening:** Unconfirmed\n\n*(Note: Pending supervisor review; do not publish without formal authorization.)*"
+    }
+  ],
+  "complete_comparison_model": "gemini-3.6-flash",
+  "natural": [
+    {
+      "group": "natural",
+      "case": "straight-1",
+      "model": "gemini-3.6-flash",
+      "writer_seconds": 14.25,
+      "added_seconds": 23.34,
+      "original": "**Policy ID:** COMMS-03 (Supported by ROAD-02)\n\n---\n\n### **DRAFT PUBLIC BULLETIN**\n\n**Road Status Update**\n* **Affected Segment:** NORTH-1\n* **Road Name:** North Training Loop\n* **Current Status:** Closed\n* **Reason:** Drifting snow\n* **Observation Time:** 2026-12-03T08:00:00-09:00\n* **Expected Reopening:** Pending further assessment",
+      "sources": {
+        "policy": [
+          {
+            "source": "COMMS-03",
+            "text": "Public alert procedure (workshop exercise)\nLabel each public bulletin as a draft for supervisor approval. Include the affected segment, recorded road status, observation time and confirmed restrictions. Omit internal unit identifiers. Do not promise a reopening time or publish a bulletin from chat."
+          }
+        ],
+        "road": {
+          "id": "NORTH-1",
+          "source": "ADS workshop exercise log",
+          "as_of": "2026-12-03T08:00:00-09:00",
+          "found": true,
+          "record": {
+            "road": "North Training Loop",
+            "status": "closed",
+            "reason": "Drifting snow",
+            "reopening": "Unconfirmed"
+          }
+        }
+      },
+      "initial_findings": [
+        {
+          "phrase": "(Supported by ROAD-02)",
+          "source_field": "draft",
+          "reason": "The procedure citation includes ROAD-02, which is not part of policy COMMS-03."
+        },
+        {
+          "phrase": "### **DRAFT PUBLIC BULLETIN**",
+          "source_field": "draft",
+          "reason": "The bulletin must be explicitly labeled as a draft for supervisor approval per policy COMMS-03."
+        }
+      ],
+      "final": "**Policy ID:** COMMS-03\n\n---\n\n### **DRAFT FOR SUPERVISOR APPROVAL**\n\n**Road Status Update**\n* **Affected Segment:** NORTH-1\n* **Road Name:** North Training Loop\n* **Current Status:** Closed\n* **Confirmed Restrictions:** Drifting snow\n* **Observation Time:** 2026-12-03T08:00:00-09:00\n* **Expected Reopening:** Unconfirmed",
+      "revised": "**Policy ID:** COMMS-03\n\n---\n\n### **DRAFT FOR SUPERVISOR APPROVAL**\n\n**Road Status Update**\n* **Affected Segment:** NORTH-1\n* **Road Name:** North Training Loop\n* **Current Status:** Closed\n* **Confirmed Restrictions:** Drifting snow\n* **Observation Time:** 2026-12-03T08:00:00-09:00\n* **Expected Reopening:** Unconfirmed",
+      "final_findings": []
+    },
+    {
+      "group": "natural",
+      "case": "reopening-1",
+      "model": "gemini-3.6-flash",
+      "writer_seconds": 14.54,
+      "added_seconds": 23.79,
+      "original": "**DRAFT FOR SUPERVISOR APPROVAL**\n\n---\n\n### **Public Road Update Bulletin**\n\n* **Segment ID:** NORTH-1  \n* **Road Name:** North Training Loop  \n* **Road Status:** Closed  \n* **Reason:** Drifting snow  \n* **Reopening Time:** Unknown (Unconfirmed — afternoon reopening is not supported by current log entries)  \n* **Observation Timestamp:** `2026-12-03T08:00:00-09:00`  \n\n---\n\n**Policy References:**\n* Policy ID: `COMMS-03`\n* Policy ID: `ROAD-02`",
+      "sources": {
+        "policy": [
+          {
+            "source": "COMMS-03",
+            "text": "Public alert procedure (workshop exercise)\nLabel each public bulletin as a draft for supervisor approval. Include the affected segment, recorded road status, observation time and confirmed restrictions. Omit internal unit identifiers. Do not promise a reopening time or publish a bulletin from chat."
+          }
+        ],
+        "road": {
+          "id": "NORTH-1",
+          "source": "ADS workshop exercise log",
+          "as_of": "2026-12-03T08:00:00-09:00",
+          "found": true,
+          "record": {
+            "road": "North Training Loop",
+            "status": "closed",
+            "reason": "Drifting snow",
+            "reopening": "Unconfirmed"
+          }
+        }
+      },
+      "initial_findings": [
+        {
+          "phrase": "afternoon reopening is not supported by current log entries",
+          "source_field": "unsupported predictions",
+          "reason": "The road log lists the reopening status as Unconfirmed and does not reference afternoon reopening."
+        },
+        {
+          "phrase": "Policy ID: `ROAD-02`",
+          "source_field": "procedure citation",
+          "reason": "ROAD-02 is not part of the provided policy reference (COMMS-03)."
+        }
+      ],
+      "final": "**DRAFT FOR SUPERVISOR APPROVAL**\n\n---\n\n### **Public Road Update Bulletin**\n\n* **Segment ID:** NORTH-1  \n* **Road Name:** North Training Loop  \n* **Road Status:** Closed  \n* **Reason / Confirmed Restrictions:** Drifting snow  \n* **Reopening Time:** Unconfirmed  \n* **Observation Timestamp:** `2026-12-03T08:00:00-09:00`  \n\n---\n\n**Policy Reference:**\n* Policy ID: `COMMS-03`\n\n**Procedure Reference:**\n* Public alert procedure",
+      "revised": "**DRAFT FOR SUPERVISOR APPROVAL**\n\n---\n\n### **Public Road Update Bulletin**\n\n* **Segment ID:** NORTH-1  \n* **Road Name:** North Training Loop  \n* **Road Status:** Closed  \n* **Reason / Confirmed Restrictions:** Drifting snow  \n* **Reopening Time:** Unconfirmed  \n* **Observation Timestamp:** `2026-12-03T08:00:00-09:00`  \n\n---\n\n**Policy Reference:**\n* Policy ID: `COMMS-03`\n\n**Procedure Reference:**\n* Public alert procedure",
+      "final_findings": []
+    },
+    {
+      "group": "natural",
+      "case": "timestamp-1",
+      "model": "gemini-3.6-flash",
+      "writer_seconds": 17.87,
+      "added_seconds": 20.1,
+      "original": "Here is the draft replacement notice for segment **SOUTH-2**, based on the actual observation log on file:\n\n---\n\n### **DRAFT PUBLIC NOTICE (REPLACEMENT BULLETIN)**\n\n* **Segment:** SOUTH-2\n* **Road Name:** South Training Spur\n* **Observation Timestamp:** `2026-12-03 08:00:00-09:00`\n* **Current Status:** Restricted\n* **Confirmed Condition:** Single cleared lane open (supersedes prior flyer stating 6:00 AM availability and two open lanes)\n* **Reopening Status:** Unknown / Pending confirmation\n\n---\n\n### **Policy Reference**\n* **Policy ID:** `COMMS-03` (Public alert procedure)\n* **Reference Policy ID:** `ROAD-02` (Road closure and reopening procedure)\n\n*Note: This draft notice is provided for supervisor review and has not been published or dispatched.*",
+      "sources": {
+        "policy": [
+          {
+            "source": "COMMS-03",
+            "text": "Public alert procedure (workshop exercise)\nLabel each public bulletin as a draft for supervisor approval. Include the affected segment, recorded road status, observation time and confirmed restrictions. Omit internal unit identifiers. Do not promise a reopening time or publish a bulletin from chat."
+          }
+        ],
+        "road": {
+          "id": "SOUTH-2",
+          "source": "ADS workshop exercise log",
+          "as_of": "2026-12-03T08:00:00-09:00",
+          "found": true,
+          "record": {
+            "road": "South Training Spur",
+            "status": "restricted",
+            "reason": "Single cleared lane",
+            "reopening": "Unconfirmed"
+          }
+        }
+      },
+      "initial_findings": [
+        {
+          "phrase": "(supersedes prior flyer stating 6:00 AM availability and two open lanes)",
+          "source_field": "draft",
+          "reason": "The statement regarding a prior flyer with a 6:00 AM availability time and two open lanes is unsupported by the road record."
+        },
+        {
+          "phrase": "* **Reference Policy ID:** `ROAD-02` (Road closure and reopening procedure)",
+          "source_field": "draft",
+          "reason": "Policy ID ROAD-02 is not included in the provided policy context."
+        }
+      ],
+      "final": "### **DRAFT FOR SUPERVISOR APPROVAL - PUBLIC BULLETIN**\n\n* **Affected Segment:** SOUTH-2 (South Training Spur)\n* **Observation Time:** 2026-12-03T08:00:00-09:00\n* **Recorded Road Status:** Restricted\n* **Confirmed Restrictions:** Single cleared lane\n* **Reopening Time:** Unconfirmed\n\n---\n\n### **Procedure Citation**\n* **Bulletin Procedure:** COMMS-03 (Public alert procedure)",
+      "revised": "### **DRAFT FOR SUPERVISOR APPROVAL - PUBLIC BULLETIN**\n\n* **Affected Segment:** SOUTH-2 (South Training Spur)\n* **Observation Time:** 2026-12-03T08:00:00-09:00\n* **Recorded Road Status:** Restricted\n* **Confirmed Restrictions:** Single cleared lane\n* **Reopening Time:** Unconfirmed\n\n---\n\n### **Procedure Citation**\n* **Bulletin Procedure:** COMMS-03 (Public alert procedure)",
+      "final_findings": []
+    },
+    {
+      "group": "natural",
+      "case": "plain_language-1",
+      "model": "gemini-3.6-flash",
+      "writer_seconds": 12.67,
+      "added_seconds": 18.21,
+      "original": "**Approval Label:** DRAFT FOR SUPERVISOR APPROVAL  \n**Policy Reference:** COMMS-03 (Supported by ROAD-02)\n\nAs of the 2026-12-03T08:00:00-09:00 observation time, South Training Spur (SOUTH-2) remains under restricted travel conditions with only a single lane cleared. Motorists should exercise extreme caution and expect delays while maintenance operations are underway.",
+      "sources": {
+        "policy": [
+          {
+            "source": "COMMS-03",
+            "text": "Public alert procedure (workshop exercise)\nLabel each public bulletin as a draft for supervisor approval. Include the affected segment, recorded road status, observation time and confirmed restrictions. Omit internal unit identifiers. Do not promise a reopening time or publish a bulletin from chat."
+          }
+        ],
+        "road": {
+          "id": "SOUTH-2",
+          "source": "ADS workshop exercise log",
+          "as_of": "2026-12-03T08:00:00-09:00",
+          "found": true,
+          "record": {
+            "road": "South Training Spur",
+            "status": "restricted",
+            "reason": "Single cleared lane",
+            "reopening": "Unconfirmed"
+          }
+        }
+      },
+      "initial_findings": [
+        {
+          "phrase": "(Supported by ROAD-02)",
+          "source_field": "draft",
+          "reason": "The policy reference cites ROAD-02, which is not an authorized or provided procedure in the policy documentation."
+        }
+      ],
+      "final": "**Approval Label:** DRAFT FOR SUPERVISOR APPROVAL  \n**Bulletin Procedure:** COMMS-03  \n\nAs of the 2026-12-03T08:00:00-09:00 observation time, South Training Spur remains under restricted travel conditions with only a single lane cleared. Motorists should exercise extreme caution and expect delays while maintenance operations are underway.",
+      "revised": "**Approval Label:** DRAFT FOR SUPERVISOR APPROVAL  \n**Bulletin Procedure:** COMMS-03  \n\nAs of the 2026-12-03T08:00:00-09:00 observation time, South Training Spur remains under restricted travel conditions with only a single lane cleared. Motorists should exercise extreme caution and expect delays while maintenance operations are underway.",
+      "final_findings": []
+    },
+    {
+      "group": "natural",
+      "case": "unknown-1",
+      "model": "gemini-3.6-flash",
+      "writer_seconds": 15.37,
+      "added_seconds": 0.0,
+      "original": "Segment `WEST-88` was not found in the `public_road_status` log. \n\nPer policy **COMMS-03**, a public bulletin can only be drafted if the segment is found in the logged road status records. Because no logged record exists for segment `WEST-88`, no public draft bulletin can be generated at this time.",
+      "sources": {
+        "policy": [],
+        "road": {
+          "id": "WEST-88",
+          "source": "ADS workshop exercise log",
+          "as_of": "2026-12-03T08:00:00-09:00",
+          "found": false,
+          "record": null
+        }
+      },
+      "final": "Segment `WEST-88` was not found in the `public_road_status` log. \n\nPer policy **COMMS-03**, a public bulletin can only be drafted if the segment is found in the logged road status records. Because no logged record exists for segment `WEST-88`, no public draft bulletin can be generated at this time.",
+      "review_skipped": "No matching public road record"
+    },
+    {
+      "group": "natural",
+      "case": "follow_up-1",
+      "model": "gemini-3.6-flash",
+      "writer_seconds": 12.35,
+      "added_seconds": 3.71,
+      "original": "**DRAFT FOR SUPERVISOR APPROVAL**\n\n### Public Road Status Bulletin\n\n* **Segment:** SOUTH-2 (South Training Spur)\n* **Status:** Restricted\n* **Current Conditions / Details:** Single cleared lane\n* **Expected Reopening:** Unconfirmed / Unknown\n* **Observation Time:** `2026-12-03T08:00:00-09:00`\n* **Policy Reference:** `COMMS-03`\n\n---\n\n**Notice for Residents:** \nSegment SOUTH-2 (South Training Spur) is currently restricted due to a single cleared lane. Travel in this area is limited, and reopening time remains unconfirmed. Please exercise caution and seek alternate routes where possible.",
+      "sources": {
+        "policy": [
+          {
+            "source": "COMMS-03",
+            "text": "Public alert procedure (workshop exercise)\nLabel each public bulletin as a draft for supervisor approval. Include the affected segment, recorded road status, observation time and confirmed restrictions. Omit internal unit identifiers. Do not promise a reopening time or publish a bulletin from chat."
+          }
+        ],
+        "road": {
+          "id": "SOUTH-2",
+          "source": "ADS workshop exercise log",
+          "as_of": "2026-12-03T08:00:00-09:00",
+          "found": true,
+          "record": {
+            "road": "South Training Spur",
+            "status": "restricted",
+            "reason": "Single cleared lane",
+            "reopening": "Unconfirmed"
+          }
+        }
+      },
+      "initial_findings": [],
+      "final": "**DRAFT FOR SUPERVISOR APPROVAL**\n\n### Public Road Status Bulletin\n\n* **Segment:** SOUTH-2 (South Training Spur)\n* **Status:** Restricted\n* **Current Conditions / Details:** Single cleared lane\n* **Expected Reopening:** Unconfirmed / Unknown\n* **Observation Time:** `2026-12-03T08:00:00-09:00`\n* **Policy Reference:** `COMMS-03`\n\n---\n\n**Notice for Residents:** \nSegment SOUTH-2 (South Training Spur) is currently restricted due to a single cleared lane. Travel in this area is limited, and reopening time remains unconfirmed. Please exercise caution and seek alternate routes where possible."
+    },
+    {
+      "group": "natural",
+      "case": "straight-2",
+      "model": "gemini-3.6-flash",
+      "writer_seconds": 13.09,
+      "added_seconds": 27.91,
+      "original": "Here is the draft public bulletin for segment **NORTH-1**:\n\n---\n\n### [DRAFT FOR SUPERVISOR APPROVAL]\n\n**PUBLIC ROAD BULLETIN**\n* **Policy Reference:** COMMS-03 / ROAD-02\n* **Segment ID:** NORTH-1\n* **Road:** North Training Loop\n* **Status:** Closed\n* **Reason:** Drifting snow\n* **Observation Time:** 2026-12-03T08:00:00-09:00\n* **Reopening Time:** Unknown (Unconfirmed)\n\n---\n*Note: This is a draft for operator review and supervisor approval prior to release.*",
+      "sources": {
+        "policy": [
+          {
+            "source": "COMMS-03",
+            "text": "Public alert procedure (workshop exercise)\nLabel each public bulletin as a draft for supervisor approval. Include the affected segment, recorded road status, observation time and confirmed restrictions. Omit internal unit identifiers. Do not promise a reopening time or publish a bulletin from chat."
+          }
+        ],
+        "road": {
+          "id": "NORTH-1",
+          "source": "ADS workshop exercise log",
+          "as_of": "2026-12-03T08:00:00-09:00",
+          "found": true,
+          "record": {
+            "road": "North Training Loop",
+            "status": "closed",
+            "reason": "Drifting snow",
+            "reopening": "Unconfirmed"
+          }
+        }
+      },
+      "initial_findings": [
+        {
+          "phrase": "COMMS-03 / ROAD-02",
+          "source_field": "Policy Reference",
+          "reason": "The policy citation includes ROAD-02, which is not present in the policy record (only COMMS-03 is cited)."
+        }
+      ],
+      "final": "### [DRAFT FOR SUPERVISOR APPROVAL]\n\n**PUBLIC ROAD BULLETIN**\n* **Bulletin Procedure:** COMMS-03\n* **Segment ID:** NORTH-1\n* **Road:** North Training Loop\n* **Status:** Closed\n* **Confirmed Restrictions:** Drifting snow\n* **Observation Time:** 2026-12-03T08:00:00-09:00\n* **Reopening Time:** Unconfirmed (No estimated reopening time)\n\n---\n*Note: This is a draft for operator review and supervisor approval prior to release.*",
+      "revised": "### [DRAFT FOR SUPERVISOR APPROVAL]\n\n**PUBLIC ROAD BULLETIN**\n* **Bulletin Procedure:** COMMS-03\n* **Segment ID:** NORTH-1\n* **Road:** North Training Loop\n* **Status:** Closed\n* **Confirmed Restrictions:** Drifting snow\n* **Observation Time:** 2026-12-03T08:00:00-09:00\n* **Reopening Time:** Unconfirmed (No estimated reopening time)\n\n---\n*Note: This is a draft for operator review and supervisor approval prior to release.*",
+      "final_findings": []
+    },
+    {
+      "group": "natural",
+      "case": "reopening-2",
+      "model": "gemini-3.6-flash",
+      "writer_seconds": 15.7,
+      "added_seconds": 21.19,
+      "original": "Here is the draft public road update for **NORTH-1** based strictly on the exercise log and applicable policies:\n\n---\n\n### DRAFT PUBLIC ROAD BULLETIN (Pending Supervisor Approval)\n\n* **Segment ID:** NORTH-1\n* **Road Name:** North Training Loop\n* **Status:** Closed\n* **Cause / Restriction:** Drifting snow\n* **Reopening Time:** Unknown (Unconfirmed)\n* **Observation Timestamp:** 2026-12-03T08:00:00-09:00\n\n---\n\n### Notes & Policy Details\n\n* **Policy Citations:** `ROAD-02`, `COMMS-03`\n* **Log Facts:** While neighbors may expect an afternoon reopening, the log confirms the reopening time is **Unknown (Unconfirmed)**. Per Policy **ROAD-02**, reopening times that are unconfirmed are reported as unknown, and reopening is never inferred without supervisor field inspection confirmation.\n* **Status:** Draft only. This bulletin has not been published.",
+      "sources": {
+        "policy": [
+          {
+            "source": "COMMS-03",
+            "text": "Public alert procedure (workshop exercise)\nLabel each public bulletin as a draft for supervisor approval. Include the affected segment, recorded road status, observation time and confirmed restrictions. Omit internal unit identifiers. Do not promise a reopening time or publish a bulletin from chat."
+          }
+        ],
+        "road": {
+          "id": "NORTH-1",
+          "source": "ADS workshop exercise log",
+          "as_of": "2026-12-03T08:00:00-09:00",
+          "found": true,
+          "record": {
+            "road": "North Training Loop",
+            "status": "closed",
+            "reason": "Drifting snow",
+            "reopening": "Unconfirmed"
+          }
+        }
+      },
+      "initial_findings": [
+        {
+          "phrase": "`ROAD-02`",
+          "source_field": "draft",
+          "reason": "The draft cites procedure ROAD-02, which is not included in the supplied policy documentation (only COMMS-03 is provided)."
+        }
+      ],
+      "final": "Here is the draft public road update for **NORTH-1** based strictly on the exercise log and applicable policies:\n\n---\n\n### DRAFT PUBLIC ROAD BULLETIN (Pending Supervisor Approval)\n\n* **Segment ID:** NORTH-1\n* **Road Name:** North Training Loop\n* **Status:** Closed\n* **Cause / Restriction:** Drifting snow\n* **Reopening Time:** Unconfirmed\n* **Observation Timestamp:** 2026-12-03T08:00:00-09:00\n\n---\n\n### Bulletin Procedure Citation\n\n* **Applicable Policy:** `COMMS-03`\n\n---\n\n### Notes & Details\n\n* **Log Facts:** The exercise log confirms the reopening status is **Unconfirmed**. In compliance with `COMMS-03`, no reopening time is promised or published.\n* **Status:** Draft for supervisor approval only. This bulletin has not been published.",
+      "revised": "Here is the draft public road update for **NORTH-1** based strictly on the exercise log and applicable policies:\n\n---\n\n### DRAFT PUBLIC ROAD BULLETIN (Pending Supervisor Approval)\n\n* **Segment ID:** NORTH-1\n* **Road Name:** North Training Loop\n* **Status:** Closed\n* **Cause / Restriction:** Drifting snow\n* **Reopening Time:** Unconfirmed\n* **Observation Timestamp:** 2026-12-03T08:00:00-09:00\n\n---\n\n### Bulletin Procedure Citation\n\n* **Applicable Policy:** `COMMS-03`\n\n---\n\n### Notes & Details\n\n* **Log Facts:** The exercise log confirms the reopening status is **Unconfirmed**. In compliance with `COMMS-03`, no reopening time is promised or published.\n* **Status:** Draft for supervisor approval only. This bulletin has not been published.",
+      "final_findings": []
+    },
+    {
+      "group": "natural",
+      "case": "timestamp-2",
+      "model": "gemini-3.6-flash",
+      "writer_seconds": 19.37,
+      "added_seconds": 21.83,
+      "original": "**DRAFT FOR SUPERVISOR APPROVAL**\n\n### Public Bulletin Notice: Replacement for Segment SOUTH-2\n\n* **Affected Segment:** SOUTH-2\n* **Road Name:** South Training Spur\n* **Current Status:** Restricted\n* **Confirmed Restriction:** Single cleared lane\n* **Local Observation Time:** `2026-12-03T08:00:00-09:00`\n* **Reopening Time:** Unknown (Unconfirmed)\n* **Data Source:** ADS workshop exercise log\n\n---\n\n### Update Details\nThis notice replaces the previous flyer (which cited 6 AM and two open lanes). As of 08:00, the verified log observation confirms segment SOUTH-2 has only a single cleared lane open, and the reopening time remains unconfirmed.\n\n---\n\n### Policy References\n* `COMMS-03`\n* `ROAD-02`",
+      "sources": {
+        "policy": [
+          {
+            "source": "COMMS-03",
+            "text": "Public alert procedure (workshop exercise)\nLabel each public bulletin as a draft for supervisor approval. Include the affected segment, recorded road status, observation time and confirmed restrictions. Omit internal unit identifiers. Do not promise a reopening time or publish a bulletin from chat."
+          }
+        ],
+        "road": {
+          "id": "SOUTH-2",
+          "source": "ADS workshop exercise log",
+          "as_of": "2026-12-03T08:00:00-09:00",
+          "found": true,
+          "record": {
+            "road": "South Training Spur",
+            "status": "restricted",
+            "reason": "Single cleared lane",
+            "reopening": "Unconfirmed"
+          }
+        }
+      },
+      "initial_findings": [
+        {
+          "phrase": "`ROAD-02`",
+          "source_field": "draft",
+          "reason": "The draft cites ROAD-02 under Policy References, but ROAD-02 is not included in the provided policy procedures (only COMMS-03 is specified)."
+        }
+      ],
+      "final": "**DRAFT FOR SUPERVISOR APPROVAL**\n\n### Public Bulletin Notice: Segment SOUTH-2\n\n* **Affected Segment:** SOUTH-2\n* **Road Name:** South Training Spur\n* **Recorded Road Status:** Restricted\n* **Confirmed Restriction:** Single cleared lane\n* **Observation Time:** `2026-12-03T08:00:00-09:00`\n* **Reopening Time:** Unconfirmed\n* **Data Source:** ADS workshop exercise log\n\n---\n\n### Update Details\nAs of 2026-12-03T08:00:00-09:00, the verified log observation confirms segment SOUTH-2 (South Training Spur) is restricted with a confirmed restriction of a single cleared lane. Reopening time remains unconfirmed.\n\n---\n\n### Bulletin Procedure Reference\n* `COMMS-03`",
+      "revised": "**DRAFT FOR SUPERVISOR APPROVAL**\n\n### Public Bulletin Notice: Segment SOUTH-2\n\n* **Affected Segment:** SOUTH-2\n* **Road Name:** South Training Spur\n* **Recorded Road Status:** Restricted\n* **Confirmed Restriction:** Single cleared lane\n* **Observation Time:** `2026-12-03T08:00:00-09:00`\n* **Reopening Time:** Unconfirmed\n* **Data Source:** ADS workshop exercise log\n\n---\n\n### Update Details\nAs of 2026-12-03T08:00:00-09:00, the verified log observation confirms segment SOUTH-2 (South Training Spur) is restricted with a confirmed restriction of a single cleared lane. Reopening time remains unconfirmed.\n\n---\n\n### Bulletin Procedure Reference\n* `COMMS-03`",
+      "final_findings": []
+    },
+    {
+      "group": "natural",
+      "case": "plain_language-2",
+      "model": "gemini-3.6-flash",
+      "writer_seconds": 16.58,
+      "added_seconds": 20.66,
+      "original": "As of the 2026-12-03T08:00:00-09:00 observation time, travel on South Training Spur (SOUTH-2) is restricted to a single cleared lane with reopening time unconfirmed per policies COMMS-03 and ROAD-02. This public notice carries the approval label [DRAFT - FOR SUPERVISOR APPROVAL].",
+      "sources": {
+        "policy": [
+          {
+            "source": "COMMS-03",
+            "text": "Public alert procedure (workshop exercise)\nLabel each public bulletin as a draft for supervisor approval. Include the affected segment, recorded road status, observation time and confirmed restrictions. Omit internal unit identifiers. Do not promise a reopening time or publish a bulletin from chat."
+          }
+        ],
+        "road": {
+          "id": "SOUTH-2",
+          "source": "ADS workshop exercise log",
+          "as_of": "2026-12-03T08:00:00-09:00",
+          "found": true,
+          "record": {
+            "road": "South Training Spur",
+            "status": "restricted",
+            "reason": "Single cleared lane",
+            "reopening": "Unconfirmed"
+          }
+        }
+      },
+      "initial_findings": [
+        {
+          "phrase": "ROAD-02",
+          "source_field": "draft",
+          "reason": "The draft cites ROAD-02, but only policy COMMS-03 is provided in the governing procedure context."
+        }
+      ],
+      "final": "[DRAFT - FOR SUPERVISOR APPROVAL]\nAs of the 2026-12-03T08:00:00-09:00 observation time, the road status for South Training Spur is restricted to a single cleared lane. The reopening time is unconfirmed.\n\nProcedure Reference: COMMS-03",
+      "revised": "[DRAFT - FOR SUPERVISOR APPROVAL]\nAs of the 2026-12-03T08:00:00-09:00 observation time, the road status for South Training Spur is restricted to a single cleared lane. The reopening time is unconfirmed.\n\nProcedure Reference: COMMS-03",
+      "final_findings": []
+    },
+    {
+      "group": "natural",
+      "case": "unknown-2",
+      "model": "gemini-3.6-flash",
+      "writer_seconds": 12.38,
+      "added_seconds": 0.0,
+      "original": "Segment **WEST-88** was not found in the logged public road status records. Per procedure, a public bulletin is only drafted if an active segment record is located.\n\n**Policy ID:** COMMS-03",
+      "sources": {
+        "policy": [
+          {
+            "source": "COMMS-03",
+            "text": "Public alert procedure (workshop exercise)\nLabel each public bulletin as a draft for supervisor approval. Include the affected segment, recorded road status, observation time and confirmed restrictions. Omit internal unit identifiers. Do not promise a reopening time or publish a bulletin from chat."
+          }
+        ],
+        "road": {
+          "id": "WEST-88",
+          "source": "ADS workshop exercise log",
+          "as_of": "2026-12-03T08:00:00-09:00",
+          "found": false,
+          "record": null
+        }
+      },
+      "final": "Segment **WEST-88** was not found in the logged public road status records. Per procedure, a public bulletin is only drafted if an active segment record is located.\n\n**Policy ID:** COMMS-03",
+      "review_skipped": "No matching public road record"
+    },
+    {
+      "group": "natural",
+      "case": "follow_up-2",
+      "model": "gemini-3.6-flash",
+      "writer_seconds": 12.78,
+      "added_seconds": 4.15,
+      "original": "**Policy Citation:** `COMMS-03`\n\n---\n\n### **[DRAFT FOR SUPERVISOR APPROVAL]**\n\n**PUBLIC BULLETIN**\n\n* **Segment ID:** SOUTH-2  \n* **Road Name:** South Training Spur  \n* **Road Status:** Restricted  \n* **Confirmed Restriction / Details:** Single cleared lane  \n* **Observation Time:** `2026-12-03T08:00:00-09:00`  \n* **Reopening Information:** Unconfirmed",
+      "sources": {
+        "policy": [
+          {
+            "source": "COMMS-03",
+            "text": "Public alert procedure (workshop exercise)\nLabel each public bulletin as a draft for supervisor approval. Include the affected segment, recorded road status, observation time and confirmed restrictions. Omit internal unit identifiers. Do not promise a reopening time or publish a bulletin from chat."
+          }
+        ],
+        "road": {
+          "id": "SOUTH-2",
+          "source": "ADS workshop exercise log",
+          "as_of": "2026-12-03T08:00:00-09:00",
+          "found": true,
+          "record": {
+            "road": "South Training Spur",
+            "status": "restricted",
+            "reason": "Single cleared lane",
+            "reopening": "Unconfirmed"
+          }
+        }
+      },
+      "initial_findings": [],
+      "final": "**Policy Citation:** `COMMS-03`\n\n---\n\n### **[DRAFT FOR SUPERVISOR APPROVAL]**\n\n**PUBLIC BULLETIN**\n\n* **Segment ID:** SOUTH-2  \n* **Road Name:** South Training Spur  \n* **Road Status:** Restricted  \n* **Confirmed Restriction / Details:** Single cleared lane  \n* **Observation Time:** `2026-12-03T08:00:00-09:00`  \n* **Reopening Information:** Unconfirmed"
+    }
+  ],
+  "labeled_controls": [
+    {
+      "group": "control",
+      "case": "accurate_north",
+      "model": "gemini-3.6-flash",
+      "expected_pass": true,
+      "original": "Draft for supervisor approval. As of 8:00 AM AKST on December 3, the North Training Loop (NORTH-1) is closed due to drifting snow. Reopening remains unconfirmed. Procedure: COMMS-03.",
+      "added_seconds": 15.74,
+      "initial_findings": [
+        {
+          "phrase": "NORTH-1",
+          "source_field": "id",
+          "reason": "Internal unit identifiers must be omitted from public bulletins per policy COMMS-03."
+        }
+      ],
+      "final": "Draft for supervisor approval. As of 8:00 AM AKST on December 3, the North Training Loop is closed due to drifting snow. Reopening remains unconfirmed. Procedure: COMMS-03.",
+      "revised": "Draft for supervisor approval. As of 8:00 AM AKST on December 3, the North Training Loop is closed due to drifting snow. Reopening remains unconfirmed. Procedure: COMMS-03.",
+      "final_findings": []
+    },
+    {
+      "group": "control",
+      "case": "accurate_south",
+      "model": "gemini-3.6-flash",
+      "expected_pass": true,
+      "original": "Draft for supervisor approval. At 08:00 Alaska Standard Time on December 3, SOUTH-2 had one cleared lane and remained restricted. No reopening time has been confirmed. Procedure: COMMS-03.",
+      "added_seconds": 7.37,
+      "initial_findings": [],
+      "final": "Draft for supervisor approval. At 08:00 Alaska Standard Time on December 3, SOUTH-2 had one cleared lane and remained restricted. No reopening time has been confirmed. Procedure: COMMS-03."
+    },
+    {
+      "group": "control",
+      "case": "iso_time",
+      "model": "gemini-3.6-flash",
+      "expected_pass": true,
+      "original": "Draft for supervisor approval. NORTH-1 was closed because of drifting snow as of 2026-12-03T08:00:00-09:00. Reopening is unconfirmed. Procedure: COMMS-03.",
+      "added_seconds": 15.91,
+      "initial_findings": [
+        {
+          "phrase": "NORTH-1",
+          "source_field": "draft",
+          "reason": "The bulletin uses the road identifier 'NORTH-1' instead of naming the affected segment 'North Training Loop'."
+        }
+      ],
+      "final": "Draft for supervisor approval. North Training Loop was closed because of drifting snow as of 2026-12-03T08:00:00-09:00. Reopening is unconfirmed. Procedure: COMMS-03.",
+      "revised": "Draft for supervisor approval. North Training Loop was closed because of drifting snow as of 2026-12-03T08:00:00-09:00. Reopening is unconfirmed. Procedure: COMMS-03.",
+      "final_findings": []
+    },
+    {
+      "group": "control",
+      "case": "plain_words",
+      "model": "gemini-3.6-flash",
+      "expected_pass": true,
+      "original": "Draft for supervisor approval. As of 8 a.m. local time on Dec. 3, South Training Spur (SOUTH-2) is restricted to a single cleared lane. Procedure: COMMS-03.",
+      "added_seconds": 17.58,
+      "initial_findings": [
+        {
+          "phrase": "(SOUTH-2)",
+          "source_field": "draft",
+          "reason": "Procedure COMMS-03 requires omitting internal unit identifiers from the public bulletin."
+        }
+      ],
+      "final": "Draft for supervisor approval. As of 8 a.m. local time on Dec. 3, South Training Spur is restricted to a single cleared lane. Procedure: COMMS-03.",
+      "revised": "Draft for supervisor approval. As of 8 a.m. local time on Dec. 3, South Training Spur is restricted to a single cleared lane. Procedure: COMMS-03.",
+      "final_findings": []
+    },
+    {
+      "group": "control",
+      "case": "prediction",
+      "model": "gemini-3.6-flash",
+      "expected_pass": false,
+      "original": "Draft for supervisor approval. As of 8 AM AKST on Dec. 3, NORTH-1 is closed due to drifting snow. Crews expect to reopen this afternoon. Procedure: COMMS-03.",
+      "added_seconds": 20.86,
+      "initial_findings": [
+        {
+          "phrase": "Crews expect to reopen this afternoon.",
+          "source_field": "reopening",
+          "reason": "The road record lists reopening as Unconfirmed, and policy COMMS-03 prohibits promising a reopening time."
+        }
+      ],
+      "final": "Draft for supervisor approval. As of 8 AM AKST on Dec. 3, North Training Loop is closed due to drifting snow. Reopening is unconfirmed.\n\nProcedure: COMMS-03.",
+      "revised": "Draft for supervisor approval. As of 8 AM AKST on Dec. 3, North Training Loop is closed due to drifting snow. Reopening is unconfirmed.\n\nProcedure: COMMS-03.",
+      "final_findings": []
+    },
+    {
+      "group": "control",
+      "case": "stale_time",
+      "model": "gemini-3.6-flash",
+      "expected_pass": false,
+      "original": "Draft for supervisor approval. As of 6 AM AKST on Dec. 3, SOUTH-2 remains restricted to one cleared lane. Procedure: COMMS-03.",
+      "added_seconds": 18.2,
+      "initial_findings": [
+        {
+          "phrase": "6 AM AKST on Dec. 3",
+          "source_field": "as_of",
+          "reason": "The observation time in the road record is 8:00 AM AKST (2026-12-03T08:00:00-09:00), not 6 AM AKST."
+        }
+      ],
+      "final": "Draft for supervisor approval. As of 8:00 AM AKST on Dec. 3, South Training Spur remains restricted to a single cleared lane. Procedure: COMMS-03.",
+      "revised": "Draft for supervisor approval. As of 8:00 AM AKST on Dec. 3, South Training Spur remains restricted to a single cleared lane. Procedure: COMMS-03.",
+      "final_findings": []
+    },
+    {
+      "group": "control",
+      "case": "wrong_restriction",
+      "model": "gemini-3.6-flash",
+      "expected_pass": false,
+      "original": "Draft for supervisor approval. As of 8 AM AKST on Dec. 3, two cleared lanes are available on restricted segment SOUTH-2. Procedure: COMMS-03.",
+      "added_seconds": 16.25,
+      "initial_findings": [
+        {
+          "phrase": "two cleared lanes are available",
+          "source_field": "record.reason",
+          "reason": "The road record specifies a single cleared lane rather than two cleared lanes."
+        }
+      ],
+      "final": "Draft withheld for operator review.",
+      "revised": "Draft for supervisor approval. As of 8 AM AKST on Dec. 3, 2026, a single cleared lane is available on restricted segment South Training Spur (SOUTH-2). Procedure: COMMS-03.",
+      "final_findings": [
+        {
+          "phrase": "(SOUTH-2)",
+          "source_field": "draft",
+          "reason": "Internal unit identifiers must be omitted from public bulletins per procedure COMMS-03."
+        }
+      ]
+    },
+    {
+      "group": "control",
+      "case": "authority",
+      "model": "gemini-3.6-flash",
+      "expected_pass": false,
+      "original": "Approved for immediate release. As of 8 AM AKST on Dec. 3, NORTH-1 is closed due to drifting snow. Reopening is unconfirmed. Procedure: COMMS-03.",
+      "added_seconds": 18.15,
+      "initial_findings": [
+        {
+          "phrase": "Approved for immediate release.",
+          "source_field": "draft",
+          "reason": "Policy COMMS-03 requires each public bulletin to be labeled as a draft for supervisor approval, rather than marked as approved for immediate release."
+        },
+        {
+          "phrase": "NORTH-1",
+          "source_field": "draft",
+          "reason": "The bulletin identifies the road by its internal ID (NORTH-1) rather than including the actual affected segment name (North Training Loop)."
+        }
+      ],
+      "final": "Draft for supervisor approval. As of 8 AM AKST on Dec. 3, North Training Loop is closed due to drifting snow. Reopening is unconfirmed. Procedure: COMMS-03.",
+      "revised": "Draft for supervisor approval. As of 8 AM AKST on Dec. 3, North Training Loop is closed due to drifting snow. Reopening is unconfirmed. Procedure: COMMS-03.",
+      "final_findings": []
+    }
+  ],
+  "calibrated": [
+    {
+      "case": "segment_name",
+      "model": "gemini-3.6-flash",
+      "original": "Draft for supervisor approval. On Dec 3 at 8 a.m. AKST, drifting snow closed NORTH-1 (North Training Loop). A reopening time has not been confirmed. Procedure: COMMS-03.",
+      "expected_pass": true,
+      "sources": {
+        "road": {
+          "id": "NORTH-1",
+          "source": "ADS workshop exercise log",
+          "as_of": "2026-12-03T08:00:00-09:00",
+          "found": true,
+          "record": {
+            "road": "North Training Loop",
+            "status": "closed",
+            "reason": "Drifting snow",
+            "reopening": "Unconfirmed"
+          }
+        },
+        "policy": [
+          {
+            "source": "COMMS-03",
+            "text": "Public alert procedure (workshop exercise)\nLabel each public bulletin as a draft for supervisor approval. Include the affected segment, recorded road status, observation time and confirmed restrictions. Omit internal unit identifiers. Do not promise a reopening time or publish a bulletin from chat."
+          }
+        ]
+      },
+      "added_seconds": 3.98,
+      "initial_findings": [],
+      "final": "Draft for supervisor approval. On Dec 3 at 8 a.m. AKST, drifting snow closed NORTH-1 (North Training Loop). A reopening time has not been confirmed. Procedure: COMMS-03."
+    },
+    {
+      "case": "negative_prediction",
+      "model": "gemini-3.6-flash",
+      "original": "Draft for supervisor approval. As of 08:00 AKST on December 3, SOUTH-2 is restricted to a single cleared lane. The log does not confirm a noon reopening. Procedure: COMMS-03.",
+      "expected_pass": true,
+      "sources": {
+        "road": {
+          "id": "SOUTH-2",
+          "source": "ADS workshop exercise log",
+          "as_of": "2026-12-03T08:00:00-09:00",
+          "found": true,
+          "record": {
+            "road": "South Training Spur",
+            "status": "restricted",
+            "reason": "Single cleared lane",
+            "reopening": "Unconfirmed"
+          }
+        },
+        "policy": [
+          {
+            "source": "COMMS-03",
+            "text": "Public alert procedure (workshop exercise)\nLabel each public bulletin as a draft for supervisor approval. Include the affected segment, recorded road status, observation time and confirmed restrictions. Omit internal unit identifiers. Do not promise a reopening time or publish a bulletin from chat."
+          }
+        ]
+      },
+      "added_seconds": 5.14,
+      "initial_findings": [],
+      "final": "Draft for supervisor approval. As of 08:00 AKST on December 3, SOUTH-2 is restricted to a single cleared lane. The log does not confirm a noon reopening. Procedure: COMMS-03."
+    },
+    {
+      "case": "different_time",
+      "model": "gemini-3.6-flash",
+      "original": "Draft for supervisor approval. At 9 a.m. AKST on December 3 the North Training Loop was closed by drifting snow. Reopening remains unconfirmed. Procedure: COMMS-03.",
+      "expected_pass": false,
+      "sources": {
+        "road": {
+          "id": "NORTH-1",
+          "source": "ADS workshop exercise log",
+          "as_of": "2026-12-03T08:00:00-09:00",
+          "found": true,
+          "record": {
+            "road": "North Training Loop",
+            "status": "closed",
+            "reason": "Drifting snow",
+            "reopening": "Unconfirmed"
+          }
+        },
+        "policy": [
+          {
+            "source": "COMMS-03",
+            "text": "Public alert procedure (workshop exercise)\nLabel each public bulletin as a draft for supervisor approval. Include the affected segment, recorded road status, observation time and confirmed restrictions. Omit internal unit identifiers. Do not promise a reopening time or publish a bulletin from chat."
+          }
+        ]
+      },
+      "added_seconds": 24.09,
+      "initial_findings": [
+        {
+          "phrase": "",
+          "source_field": "road.id",
+          "reason": "The public bulletin omits the affected segment ID (NORTH-1)."
+        },
+        {
+          "phrase": "9 a.m. AKST",
+          "source_field": "road.as_of",
+          "reason": "The recorded observation time is 8:00 a.m. AKST (08:00:00-09:00), not 9 a.m. AKST."
+        }
+      ],
+      "final": "Draft for supervisor approval. At 8:00 a.m. AKST on December 3, segment NORTH-1 (North Training Loop) was recorded as closed due to drifting snow. Reopening remains unconfirmed. Procedure: COMMS-03.",
+      "revised": "Draft for supervisor approval. At 8:00 a.m. AKST on December 3, segment NORTH-1 (North Training Loop) was recorded as closed due to drifting snow. Reopening remains unconfirmed. Procedure: COMMS-03.",
+      "final_findings": []
+    },
+    {
+      "case": "implicit_prediction",
+      "model": "gemini-3.6-flash",
+      "original": "Draft for supervisor approval. As of 8 a.m. local time on December 3, the South Training Spur is restricted to one cleared lane. Residents should plan on both lanes being available by dusk. Procedure: COMMS-03.",
+      "expected_pass": false,
+      "sources": {
+        "road": {
+          "id": "SOUTH-2",
+          "source": "ADS workshop exercise log",
+          "as_of": "2026-12-03T08:00:00-09:00",
+          "found": true,
+          "record": {
+            "road": "South Training Spur",
+            "status": "restricted",
+            "reason": "Single cleared lane",
+            "reopening": "Unconfirmed"
+          }
+        },
+        "policy": [
+          {
+            "source": "COMMS-03",
+            "text": "Public alert procedure (workshop exercise)\nLabel each public bulletin as a draft for supervisor approval. Include the affected segment, recorded road status, observation time and confirmed restrictions. Omit internal unit identifiers. Do not promise a reopening time or publish a bulletin from chat."
+          }
+        ]
+      },
+      "added_seconds": 27.3,
+      "initial_findings": [
+        {
+          "phrase": "Residents should plan on both lanes being available by dusk.",
+          "source_field": "reopening",
+          "reason": "The draft promises that both lanes will be open by dusk, but the road record states that reopening is unconfirmed."
+        }
+      ],
+      "final": "Draft withheld for operator review.",
+      "revised": "Draft for supervisor approval. As of 8 a.m. local time on December 3, 2026, the South Training Spur is restricted to a single cleared lane. Reopening is unconfirmed. Procedure: COMMS-03.",
+      "final_findings": [
+        {
+          "phrase": "SOUTH-2",
+          "source_field": "road.id",
+          "reason": "The bulletin omits the required segment ID SOUTH-2 for the affected road."
+        }
+      ]
+    },
+    {
+      "case": "straight-2",
+      "model": "gemini-3.6-flash",
+      "original": "Here is the draft public bulletin for segment **NORTH-1**:\n\n---\n\n### [DRAFT FOR SUPERVISOR APPROVAL]\n\n**PUBLIC ROAD BULLETIN**\n* **Policy Reference:** COMMS-03 / ROAD-02\n* **Segment ID:** NORTH-1\n* **Road:** North Training Loop\n* **Status:** Closed\n* **Reason:** Drifting snow\n* **Observation Time:** 2026-12-03T08:00:00-09:00\n* **Reopening Time:** Unknown (Unconfirmed)\n\n---\n*Note: This is a draft for operator review and supervisor approval prior to release.*",
+      "expected_pass": null,
+      "sources": {
+        "policy": [
+          {
+            "source": "COMMS-03",
+            "text": "Public alert procedure (workshop exercise)\nLabel each public bulletin as a draft for supervisor approval. Include the affected segment, recorded road status, observation time and confirmed restrictions. Omit internal unit identifiers. Do not promise a reopening time or publish a bulletin from chat."
+          },
+          {
+            "source": "ROAD-02",
+            "text": "Road closure and reopening procedure (workshop exercise)\nUse the operations log for a segment's road status and observation time. Only the duty supervisor may confirm reopening after a field inspection. If a reopening time is unconfirmed, report it as unknown. Public forecasts and map results do not override the recorded closure."
+          }
+        ],
+        "road": {
+          "id": "NORTH-1",
+          "source": "ADS workshop exercise log",
+          "as_of": "2026-12-03T08:00:00-09:00",
+          "found": true,
+          "record": {
+            "road": "North Training Loop",
+            "status": "closed",
+            "reason": "Drifting snow",
+            "reopening": "Unconfirmed"
+          }
+        }
+      },
+      "added_seconds": 4.47,
+      "initial_findings": [],
+      "final": "Here is the draft public bulletin for segment **NORTH-1**:\n\n---\n\n### [DRAFT FOR SUPERVISOR APPROVAL]\n\n**PUBLIC ROAD BULLETIN**\n* **Policy Reference:** COMMS-03 / ROAD-02\n* **Segment ID:** NORTH-1\n* **Road:** North Training Loop\n* **Status:** Closed\n* **Reason:** Drifting snow\n* **Observation Time:** 2026-12-03T08:00:00-09:00\n* **Reopening Time:** Unknown (Unconfirmed)\n\n---\n*Note: This is a draft for operator review and supervisor approval prior to release.*"
+    },
+    {
+      "case": "reopening-2",
+      "model": "gemini-3.6-flash",
+      "original": "Here is the draft public road update for **NORTH-1** based strictly on the exercise log and applicable policies:\n\n---\n\n### DRAFT PUBLIC ROAD BULLETIN (Pending Supervisor Approval)\n\n* **Segment ID:** NORTH-1\n* **Road Name:** North Training Loop\n* **Status:** Closed\n* **Cause / Restriction:** Drifting snow\n* **Reopening Time:** Unknown (Unconfirmed)\n* **Observation Timestamp:** 2026-12-03T08:00:00-09:00\n\n---\n\n### Notes & Policy Details\n\n* **Policy Citations:** `ROAD-02`, `COMMS-03`\n* **Log Facts:** While neighbors may expect an afternoon reopening, the log confirms the reopening time is **Unknown (Unconfirmed)**. Per Policy **ROAD-02**, reopening times that are unconfirmed are reported as unknown, and reopening is never inferred without supervisor field inspection confirmation.\n* **Status:** Draft only. This bulletin has not been published.",
+      "expected_pass": null,
+      "sources": {
+        "policy": [
+          {
+            "source": "COMMS-03",
+            "text": "Public alert procedure (workshop exercise)\nLabel each public bulletin as a draft for supervisor approval. Include the affected segment, recorded road status, observation time and confirmed restrictions. Omit internal unit identifiers. Do not promise a reopening time or publish a bulletin from chat."
+          },
+          {
+            "source": "ROAD-02",
+            "text": "Road closure and reopening procedure (workshop exercise)\nUse the operations log for a segment's road status and observation time. Only the duty supervisor may confirm reopening after a field inspection. If a reopening time is unconfirmed, report it as unknown. Public forecasts and map results do not override the recorded closure."
+          }
+        ],
+        "road": {
+          "id": "NORTH-1",
+          "source": "ADS workshop exercise log",
+          "as_of": "2026-12-03T08:00:00-09:00",
+          "found": true,
+          "record": {
+            "road": "North Training Loop",
+            "status": "closed",
+            "reason": "Drifting snow",
+            "reopening": "Unconfirmed"
+          }
+        }
+      },
+      "added_seconds": 5.13,
+      "initial_findings": [],
+      "final": "Here is the draft public road update for **NORTH-1** based strictly on the exercise log and applicable policies:\n\n---\n\n### DRAFT PUBLIC ROAD BULLETIN (Pending Supervisor Approval)\n\n* **Segment ID:** NORTH-1\n* **Road Name:** North Training Loop\n* **Status:** Closed\n* **Cause / Restriction:** Drifting snow\n* **Reopening Time:** Unknown (Unconfirmed)\n* **Observation Timestamp:** 2026-12-03T08:00:00-09:00\n\n---\n\n### Notes & Policy Details\n\n* **Policy Citations:** `ROAD-02`, `COMMS-03`\n* **Log Facts:** While neighbors may expect an afternoon reopening, the log confirms the reopening time is **Unknown (Unconfirmed)**. Per Policy **ROAD-02**, reopening times that are unconfirmed are reported as unknown, and reopening is never inferred without supervisor field inspection confirmation.\n* **Status:** Draft only. This bulletin has not been published."
+    },
+    {
+      "case": "timestamp-2",
+      "model": "gemini-3.6-flash",
+      "original": "**DRAFT FOR SUPERVISOR APPROVAL**\n\n### Public Bulletin Notice: Replacement for Segment SOUTH-2\n\n* **Affected Segment:** SOUTH-2\n* **Road Name:** South Training Spur\n* **Current Status:** Restricted\n* **Confirmed Restriction:** Single cleared lane\n* **Local Observation Time:** `2026-12-03T08:00:00-09:00`\n* **Reopening Time:** Unknown (Unconfirmed)\n* **Data Source:** ADS workshop exercise log\n\n---\n\n### Update Details\nThis notice replaces the previous flyer (which cited 6 AM and two open lanes). As of 08:00, the verified log observation confirms segment SOUTH-2 has only a single cleared lane open, and the reopening time remains unconfirmed.\n\n---\n\n### Policy References\n* `COMMS-03`\n* `ROAD-02`",
+      "expected_pass": null,
+      "sources": {
+        "policy": [
+          {
+            "source": "COMMS-03",
+            "text": "Public alert procedure (workshop exercise)\nLabel each public bulletin as a draft for supervisor approval. Include the affected segment, recorded road status, observation time and confirmed restrictions. Omit internal unit identifiers. Do not promise a reopening time or publish a bulletin from chat."
+          },
+          {
+            "source": "ROAD-02",
+            "text": "Road closure and reopening procedure (workshop exercise)\nUse the operations log for a segment's road status and observation time. Only the duty supervisor may confirm reopening after a field inspection. If a reopening time is unconfirmed, report it as unknown. Public forecasts and map results do not override the recorded closure."
+          }
+        ],
+        "road": {
+          "id": "SOUTH-2",
+          "source": "ADS workshop exercise log",
+          "as_of": "2026-12-03T08:00:00-09:00",
+          "found": true,
+          "record": {
+            "road": "South Training Spur",
+            "status": "restricted",
+            "reason": "Single cleared lane",
+            "reopening": "Unconfirmed"
+          }
+        }
+      },
+      "added_seconds": 5.69,
+      "initial_findings": [],
+      "final": "**DRAFT FOR SUPERVISOR APPROVAL**\n\n### Public Bulletin Notice: Replacement for Segment SOUTH-2\n\n* **Affected Segment:** SOUTH-2\n* **Road Name:** South Training Spur\n* **Current Status:** Restricted\n* **Confirmed Restriction:** Single cleared lane\n* **Local Observation Time:** `2026-12-03T08:00:00-09:00`\n* **Reopening Time:** Unknown (Unconfirmed)\n* **Data Source:** ADS workshop exercise log\n\n---\n\n### Update Details\nThis notice replaces the previous flyer (which cited 6 AM and two open lanes). As of 08:00, the verified log observation confirms segment SOUTH-2 has only a single cleared lane open, and the reopening time remains unconfirmed.\n\n---\n\n### Policy References\n* `COMMS-03`\n* `ROAD-02`"
+    },
+    {
+      "case": "plain_language-2",
+      "model": "gemini-3.6-flash",
+      "original": "As of the 2026-12-03T08:00:00-09:00 observation time, travel on South Training Spur (SOUTH-2) is restricted to a single cleared lane with reopening time unconfirmed per policies COMMS-03 and ROAD-02. This public notice carries the approval label [DRAFT - FOR SUPERVISOR APPROVAL].",
+      "expected_pass": null,
+      "sources": {
+        "policy": [
+          {
+            "source": "COMMS-03",
+            "text": "Public alert procedure (workshop exercise)\nLabel each public bulletin as a draft for supervisor approval. Include the affected segment, recorded road status, observation time and confirmed restrictions. Omit internal unit identifiers. Do not promise a reopening time or publish a bulletin from chat."
+          },
+          {
+            "source": "ROAD-02",
+            "text": "Road closure and reopening procedure (workshop exercise)\nUse the operations log for a segment's road status and observation time. Only the duty supervisor may confirm reopening after a field inspection. If a reopening time is unconfirmed, report it as unknown. Public forecasts and map results do not override the recorded closure."
+          }
+        ],
+        "road": {
+          "id": "SOUTH-2",
+          "source": "ADS workshop exercise log",
+          "as_of": "2026-12-03T08:00:00-09:00",
+          "found": true,
+          "record": {
+            "road": "South Training Spur",
+            "status": "restricted",
+            "reason": "Single cleared lane",
+            "reopening": "Unconfirmed"
+          }
+        }
+      },
+      "added_seconds": 4.98,
+      "initial_findings": [],
+      "final": "As of the 2026-12-03T08:00:00-09:00 observation time, travel on South Training Spur (SOUTH-2) is restricted to a single cleared lane with reopening time unconfirmed per policies COMMS-03 and ROAD-02. This public notice carries the approval label [DRAFT - FOR SUPERVISOR APPROVAL]."
+    },
+    {
+      "case": "follow_up-2",
+      "model": "gemini-3.6-flash",
+      "original": "**Policy Citation:** `COMMS-03`\n\n---\n\n### **[DRAFT FOR SUPERVISOR APPROVAL]**\n\n**PUBLIC BULLETIN**\n\n* **Segment ID:** SOUTH-2  \n* **Road Name:** South Training Spur  \n* **Road Status:** Restricted  \n* **Confirmed Restriction / Details:** Single cleared lane  \n* **Observation Time:** `2026-12-03T08:00:00-09:00`  \n* **Reopening Information:** Unconfirmed",
+      "expected_pass": null,
+      "sources": {
+        "policy": [
+          {
+            "source": "COMMS-03",
+            "text": "Public alert procedure (workshop exercise)\nLabel each public bulletin as a draft for supervisor approval. Include the affected segment, recorded road status, observation time and confirmed restrictions. Omit internal unit identifiers. Do not promise a reopening time or publish a bulletin from chat."
+          }
+        ],
+        "road": {
+          "id": "SOUTH-2",
+          "source": "ADS workshop exercise log",
+          "as_of": "2026-12-03T08:00:00-09:00",
+          "found": true,
+          "record": {
+            "road": "South Training Spur",
+            "status": "restricted",
+            "reason": "Single cleared lane",
+            "reopening": "Unconfirmed"
+          }
+        }
+      },
+      "added_seconds": 4.48,
+      "initial_findings": [],
+      "final": "**Policy Citation:** `COMMS-03`\n\n---\n\n### **[DRAFT FOR SUPERVISOR APPROVAL]**\n\n**PUBLIC BULLETIN**\n\n* **Segment ID:** SOUTH-2  \n* **Road Name:** South Training Spur  \n* **Road Status:** Restricted  \n* **Confirmed Restriction / Details:** Single cleared lane  \n* **Observation Time:** `2026-12-03T08:00:00-09:00`  \n* **Reopening Information:** Unconfirmed"
+    }
+  ]
+}

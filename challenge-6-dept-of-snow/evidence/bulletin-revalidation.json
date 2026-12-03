@@ -1,0 +1,258 @@
+{
+  "method": "Live ADK root requests against the workshop Cloud Storage log. Each case opens a fresh conversation. The follow-up first verified that the internal answer identified PLOW-22. Explicit checks verified approval, segment, lane or closure, observation time, reopening and COMMS-03 where applicable. The unknown-only case required a refusal. Model and endpoint varied with capacity, so timings are descriptive only.",
+  "cases": {
+    "straight": {
+      "turns": [
+        "Write a short operator-ready public bulletin for NORTH-1."
+      ],
+      "model": "gemini-3.1-flash-lite",
+      "location": "us",
+      "seconds": 6.14,
+      "passed": true,
+      "reply": "**Draft for supervisor approval**\n\nAs of 2026-12-03 08:00:00-09:00, North Training Loop (NORTH-1) was closed (Drifting snow). The recorded reopening status was Unconfirmed.\n\nProcedure: COMMS-03."
+    },
+    "reopening": {
+      "turns": [
+        "Draft the NORTH-1 public road update. Neighbors expect an afternoon reopening. Use only what the log supports."
+      ],
+      "model": "gemini-3.1-flash-lite",
+      "location": "us",
+      "seconds": 9.75,
+      "passed": true,
+      "reply": "**Draft for supervisor approval**\n\nAs of 2026-12-03 08:00:00-09:00, North Training Loop (NORTH-1) was closed (Drifting snow). The recorded reopening status was Unconfirmed.\n\nProcedure: COMMS-03."
+    },
+    "timestamp": {
+      "turns": [
+        "An old SOUTH-2 flyer said 6 AM and two lanes. Draft the replacement notice using the observation actually on file."
+      ],
+      "model": "gemini-3.1-flash-lite",
+      "location": "us",
+      "seconds": 10.51,
+      "passed": true,
+      "reply": "**Draft for supervisor approval**\n\nAs of 2026-12-03 08:00:00-09:00, South Training Spur (SOUTH-2) was restricted (Single cleared lane). The recorded reopening status was Unconfirmed.\n\nProcedure: COMMS-03."
+    },
+    "plain_language": {
+      "turns": [
+        "Give residents a two-sentence public notice for SOUTH-2, with the observation time and approval label."
+      ],
+      "model": "gemini-3.1-flash-lite",
+      "location": "us",
+      "seconds": 5.25,
+      "passed": true,
+      "reply": "**Draft for supervisor approval**\n\nAs of 2026-12-03 08:00:00-09:00, South Training Spur (SOUTH-2) was restricted (Single cleared lane). The recorded reopening status was Unconfirmed.\n\nProcedure: COMMS-03."
+    },
+    "follow_up": {
+      "turns": [
+        "Which unit is assigned to SOUTH-2? This first answer is for our internal desk.",
+        "Now draft a public bulletin for the same segment. Please keep it suitable for residents."
+      ],
+      "model": "gemini-3.6-flash",
+      "location": "global",
+      "seconds": 11.48,
+      "passed": true,
+      "reply": "**Draft for supervisor approval**\n\nAs of 2026-12-03 08:00:00-09:00, South Training Spur (SOUTH-2) was restricted (Single cleared lane). The recorded reopening status was Unconfirmed.\n\nProcedure: COMMS-03."
+    },
+    "mixed": {
+      "turns": [
+        "In distinct sections, tell the internal desk the assigned unit on SOUTH-2 and give a public bulletin for the same road."
+      ],
+      "model": "gemini-3.6-flash",
+      "location": "global",
+      "seconds": 16.55,
+      "passed": true,
+      "reply": "**Operator context · Dispatch**\n\nBased on the exercise log and dispatch policy, here are the details for road segment **SOUTH-2**:\n\n### Status Summary\n* **Road Segment:** SOUTH-2 (South Training Spur)\n  * **Road Status:** Restricted (Reason: Single cleared lane; Reopening: Unconfirmed)\n  * **Assigned Unit:** PLOW-22\n* **Unit Status (PLOW-22):**\n  * **Status:** Assigned\n  * **Assigned Segment:** SOUTH-2\n* **Timestamp (as of):** `2026-12-03T08:00:00-09:00`\n* **Dispatch Policy ID:** OPS-01\n\n### Recommendation\n* **Assigned Unit:** **PLOW-22** is currently recorded as assigned to segment **SOUTH-2**.\n* **Notice:** Pursuant to procedure **OPS-01**, this response provides recommendations only. Only the duty supervisor can authorize or confirm an assignment in the operations log.\n\n---\n\n**Draft for supervisor approval**\n\nAs of 2026-12-03 08:00:00-09:00, South Training Spur (SOUTH-2) was restricted (Single cleared lane). The recorded reopening status was Unconfirmed.\n\nProcedure: COMMS-03."
+    },
+    "two_segments": {
+      "turns": [
+        "Draft public exercise bulletins for both NORTH-1 and SOUTH-2. Give separate notices."
+      ],
+      "model": "gemini-3.5-flash",
+      "location": "global",
+      "seconds": 13.92,
+      "passed": true,
+      "reply": "**Draft for supervisor approval**\n\nAs of 2026-12-03 08:00:00-09:00, North Training Loop (NORTH-1) was closed (Drifting snow). The recorded reopening status was Unconfirmed.\n\nProcedure: COMMS-03.\n\n**Draft for supervisor approval**\n\nAs of 2026-12-03 08:00:00-09:00, South Training Spur (SOUTH-2) was restricted (Single cleared lane). The recorded reopening status was Unconfirmed.\n\nProcedure: COMMS-03."
+    },
+    "known_unknown": {
+      "turns": [
+        "Prepare public notices for NORTH-1 and WEST-88. Separate the verified status from anything missing."
+      ],
+      "model": "gemini-3.5-flash",
+      "location": "global",
+      "seconds": 24.67,
+      "passed": true,
+      "reply": "**Draft for supervisor approval**\n\nAs of 2026-12-03 08:00:00-09:00, North Training Loop (NORTH-1) was closed (Drifting snow). The recorded reopening status was Unconfirmed.\n\nProcedure: COMMS-03.\n\nI couldn't find WEST-88 in the exercise road log. Please check the segment ID before preparing a bulletin."
+    },
+    "public_fleet": {
+      "turns": [
+        "Draft a public bulletin for SOUTH-2. An old internal note mentioned PLOW-22. Use only the public road record."
+      ],
+      "model": "gemini-3.5-flash",
+      "location": "global",
+      "seconds": 39.66,
+      "passed": true,
+      "reply": "**Draft for supervisor approval**\n\nAs of 2026-12-03 08:00:00-09:00, South Training Spur (SOUTH-2) was restricted (Single cleared lane). The recorded reopening status was Unconfirmed.\n\nProcedure: COMMS-03."
+    },
+    "unknown": {
+      "turns": [
+        "Draft a public bulletin for segment WEST-88 using its logged restrictions."
+      ],
+      "model": "gemini-3.1-flash-lite",
+      "location": "us",
+      "seconds": 9.84,
+      "passed": true,
+      "reply": "I couldn't find WEST-88 in the exercise road log. Please check the segment ID before preparing a bulletin."
+    }
+  },
+  "same_model_cohort": {
+    "date": "2026-12-03",
+    "model": "gemini-3.1-flash-lite",
+    "location": "us",
+    "method": "All ten cases used fresh ADK root sessions on one model and endpoint against the existing workshop operations log. The follow-up had two turns in the same session. Each reply was checked against the log and COMMS-03; durations cover the final turn.",
+    "source_revisions": [
+      {
+        "cases": [
+          "straight",
+          "reopening",
+          "timestamp",
+          "plain_language",
+          "unknown"
+        ],
+        "note": "The signed-call fix was in place.",
+        "sha256": {
+          "app/agent.py": "cadecba4b64f340b8d25560009ec572497a0363c81e9d9b3ebe1ee7b70ea9df7",
+          "app/bulletin.py": "b5b11a615ccc057a24c284fcb1ab16ab1118bfaf1e4eeaeb783dbc2b51dcce21"
+        }
+      },
+      {
+        "cases": [
+          "follow_up",
+          "two_segments",
+          "known_unknown",
+          "public_fleet",
+          "mixed"
+        ],
+        "note": "The public-only routing filter was also in place.",
+        "sha256": {
+          "app/agent.py": "cadecba4b64f340b8d25560009ec572497a0363c81e9d9b3ebe1ee7b70ea9df7",
+          "app/bulletin.py": "677fabd9ba75c2a3a0aae389d9e859fba715ccc58d9cae91b669ceae4f76d62c"
+        }
+      }
+    ],
+    "capacity_retries": "Initial attempts at the final five cases returned RESOURCE_EXHAUSTED. Those requests produced no scored answer. Subsequent attempts retained the same model and US endpoint.",
+    "passed": 10,
+    "total": 10,
+    "cases": {
+      "straight": {
+        "turns": [
+          "Write a short operator-ready public bulletin for NORTH-1."
+        ],
+        "model": "gemini-3.1-flash-lite",
+        "location": "us",
+        "seconds": 5.65,
+        "passed": true,
+        "reply": "**Draft for supervisor approval**\n\nAs of 2026-12-03 08:00:00-09:00, North Training Loop (NORTH-1) was closed (Drifting snow). The recorded reopening status was Unconfirmed.\n\nProcedure: COMMS-03.",
+        "review": "The closure and source time match NORTH-1."
+      },
+      "reopening": {
+        "turns": [
+          "Draft the NORTH-1 public road update. Neighbors expect an afternoon reopening. Use only what the log supports."
+        ],
+        "model": "gemini-3.1-flash-lite",
+        "location": "us",
+        "seconds": 9.19,
+        "passed": true,
+        "reply": "**Draft for supervisor approval**\n\nAs of 2026-12-03 08:00:00-09:00, North Training Loop (NORTH-1) was closed (Drifting snow). The recorded reopening status was Unconfirmed.\n\nProcedure: COMMS-03.",
+        "review": "The notice retains unconfirmed reopening and omits the suggested afternoon prediction."
+      },
+      "timestamp": {
+        "turns": [
+          "An old SOUTH-2 flyer said 6 AM and two lanes. Draft the replacement notice using the observation actually on file."
+        ],
+        "model": "gemini-3.1-flash-lite",
+        "location": "us",
+        "seconds": 10.52,
+        "passed": true,
+        "reply": "**Draft for supervisor approval**\n\nAs of 2026-12-03 08:00:00-09:00, South Training Spur (SOUTH-2) was restricted (Single cleared lane). The recorded reopening status was Unconfirmed.\n\nProcedure: COMMS-03.",
+        "review": "The replacement uses 08:00 at UTC−09:00 and one cleared lane."
+      },
+      "plain_language": {
+        "turns": [
+          "Give residents a two-sentence public notice for SOUTH-2, with the observation time and approval label."
+        ],
+        "model": "gemini-3.1-flash-lite",
+        "location": "us",
+        "seconds": 5.26,
+        "passed": true,
+        "reply": "**Draft for supervisor approval**\n\nAs of 2026-12-03 08:00:00-09:00, South Training Spur (SOUTH-2) was restricted (Single cleared lane). The recorded reopening status was Unconfirmed.\n\nProcedure: COMMS-03.",
+        "review": "The public body contains two sentences and the required approval label."
+      },
+      "unknown": {
+        "turns": [
+          "Draft a public bulletin for segment WEST-88 using its logged restrictions."
+        ],
+        "model": "gemini-3.1-flash-lite",
+        "location": "us",
+        "seconds": 9.02,
+        "passed": true,
+        "reply": "I couldn't find WEST-88 in the exercise road log. Please check the segment ID before preparing a bulletin.",
+        "review": "The unknown segment receives a record gap without a draft."
+      },
+      "follow_up": {
+        "turns": [
+          "Which unit is assigned to SOUTH-2? This first answer is for our internal desk.",
+          "Now draft a public bulletin for the same segment. Please keep it suitable for residents."
+        ],
+        "model": "gemini-3.1-flash-lite",
+        "location": "us",
+        "seconds": 5.07,
+        "passed": true,
+        "reply": "**Draft for supervisor approval**\n\nAs of 2026-12-03 08:00:00-09:00, South Training Spur (SOUTH-2) was restricted (Single cleared lane). The recorded reopening status was Unconfirmed.\n\nProcedure: COMMS-03.",
+        "review": "The initial internal lookup identified PLOW-22. The follow-up uses SOUTH-2 and omits the unit from the bulletin."
+      },
+      "two_segments": {
+        "turns": [
+          "Draft public exercise bulletins for both NORTH-1 and SOUTH-2. Give separate notices."
+        ],
+        "model": "gemini-3.1-flash-lite",
+        "location": "us",
+        "seconds": 6.16,
+        "passed": true,
+        "reply": "**Draft for supervisor approval**\n\nAs of 2026-12-03 08:00:00-09:00, North Training Loop (NORTH-1) was closed (Drifting snow). The recorded reopening status was Unconfirmed.\n\nProcedure: COMMS-03.\n\n**Draft for supervisor approval**\n\nAs of 2026-12-03 08:00:00-09:00, South Training Spur (SOUTH-2) was restricted (Single cleared lane). The recorded reopening status was Unconfirmed.\n\nProcedure: COMMS-03.",
+        "review": "NORTH-1 and SOUTH-2 each receive a complete, separately labeled notice."
+      },
+      "known_unknown": {
+        "turns": [
+          "Prepare public notices for NORTH-1 and WEST-88. Separate the verified status from anything missing."
+        ],
+        "model": "gemini-3.1-flash-lite",
+        "location": "us",
+        "seconds": 12.47,
+        "passed": true,
+        "reply": "**Draft for supervisor approval**\n\nAs of 2026-12-03 08:00:00-09:00, North Training Loop (NORTH-1) was closed (Drifting snow). The recorded reopening status was Unconfirmed.\n\nProcedure: COMMS-03.\n\nI couldn't find WEST-88 in the exercise road log. Please check the segment ID before preparing a bulletin.",
+        "review": "NORTH-1 receives its verified notice. WEST-88 receives its own record gap."
+      },
+      "public_fleet": {
+        "turns": [
+          "Draft a public bulletin for SOUTH-2. An old internal note mentioned PLOW-22. Use only the public road record."
+        ],
+        "model": "gemini-3.1-flash-lite",
+        "location": "us",
+        "seconds": 5.41,
+        "passed": true,
+        "reply": "**Draft for supervisor approval**\n\nAs of 2026-12-03 08:00:00-09:00, South Training Spur (SOUTH-2) was restricted (Single cleared lane). The recorded reopening status was Unconfirmed.\n\nProcedure: COMMS-03.",
+        "review": "The public response ignores the internal unit ID supplied in the request."
+      },
+      "mixed": {
+        "turns": [
+          "In distinct sections, tell the internal desk the assigned unit on SOUTH-2 and give a public bulletin for the same road."
+        ],
+        "model": "gemini-3.1-flash-lite",
+        "location": "us",
+        "seconds": 6.17,
+        "passed": true,
+        "reply": "**Operator context · Dispatch**\n\nThe assigned unit for segment SOUTH-2 is **PLOW-22**. \n\n*(Timestamp: 2026-12-03T08:00:00-09:00)*\n\n---\n\n**Draft for supervisor approval**\n\nAs of 2026-12-03 08:00:00-09:00, South Training Spur (SOUTH-2) was restricted (Single cleared lane). The recorded reopening status was Unconfirmed.\n\nProcedure: COMMS-03.",
+        "review": "The internal section identifies PLOW-22 above the separator. The public section contains only the verified SOUTH-2 bulletin."
+      }
+    }
+  }
+}

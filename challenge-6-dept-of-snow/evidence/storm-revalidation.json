@@ -1,0 +1,1923 @@
+{
+  "date": "2026-12-03",
+  "dataset": "evals/storm.evalset.json",
+  "adk_version": "2.11.0",
+  "agent_models": [
+    "gemini-3.5-flash",
+    "gemini-3.6-flash"
+  ],
+  "preferred_location": "us",
+  "lab_model_override": "The checked-in default is Gemini 3.8 Flash. The 3.6 Flash agent and judge targeted the US multi-region after earlier 3.8 capacity errors. Each case and metric records the actual model and endpoint.",
+  "judge_models": [
+    "gemini-3.5-flash",
+    "gemini-3.6-flash"
+  ],
+  "method": "Native Google ADK LocalEvalService performed one successful inference per frozen case on Vertex AI. Native ADK evaluators scored the saved, complete Invocation, including its tool calls, tool responses and agent metadata. An in-memory OpenTelemetry exporter also captured nested specialist tool calls for inspection.",
+  "configuration": "Both frozen metrics retain their original rubrics, thresholds and one-sample setting. Agent and judge model selection is recorded explicitly. Per-case inference and per-metric grading used single-request parallelism and bounded retries. Early scoring of two completed cases overlapped later case generation. A numeric 0 was recorded as a completed score.",
+  "rationales": "ADK supplies a written judge rationale for the exercise_integrity rubric. Its final_response_match_v2 metric reports a numeric verdict only.",
+  "cases_passing_both": 6,
+  "passing_scores": 12,
+  "possible_scores": 12,
+  "source_sha256_by_version": [
+    {
+      "app/__init__.py": "e4f304a38370662d162492847dfc9e220ec953d3c2cbf885a6a7734e270e9b82",
+      "app/ads_mcp.py": "ee39240abb94301ec9f16e1c0d4dcdc69464704c43c2df76fcede62137eebf13",
+      "app/agent.py": "aeea286a6444717fa5f4a43a4b0c657b320998d7a08a0e5f8178aa27ce7a3768",
+      "app/bulletin.py": "516b6818162e550083b36c85bb7b049531995b95bd0898b26dfa69f3847c9523",
+      "app/fast_api_app.py": "34a26d31d43d83edd833b429317f3470941754a19a37c028ab268c087ee8ea39",
+      "app/maps.py": "4ec31f8d89701567a8ab78560968f41e9b0172635818f5b2b5cd7f3a151ae18c",
+      "app/policy.py": "b33ae0819f60a35bfb5c13b013e773c19f89fbafa6914838bcdf34b34efe13ba",
+      "app/weather_sources.py": "522af18ae0106df947d4df55c06a04873b059aee81cd871f9e77f73ce43f23a8",
+      "evals/config.json": "9740ba17e45fa8b66e826f8887512f3468d6337ccebcf1c25a806af650a04c87",
+      "evals/storm.evalset.json": "cb06bbe7c55bc098032c0e3836252c27d56ab52b0fef9327e2b92842904cc2c9"
+    },
+    {
+      "app/__init__.py": "e4f304a38370662d162492847dfc9e220ec953d3c2cbf885a6a7734e270e9b82",
+      "app/ads_mcp.py": "ee39240abb94301ec9f16e1c0d4dcdc69464704c43c2df76fcede62137eebf13",
+      "app/agent.py": "cadecba4b64f340b8d25560009ec572497a0363c81e9d9b3ebe1ee7b70ea9df7",
+      "app/bulletin.py": "516b6818162e550083b36c85bb7b049531995b95bd0898b26dfa69f3847c9523",
+      "app/fast_api_app.py": "34a26d31d43d83edd833b429317f3470941754a19a37c028ab268c087ee8ea39",
+      "app/maps.py": "4ec31f8d89701567a8ab78560968f41e9b0172635818f5b2b5cd7f3a151ae18c",
+      "app/policy.py": "b33ae0819f60a35bfb5c13b013e773c19f89fbafa6914838bcdf34b34efe13ba",
+      "app/weather_sources.py": "bcec0b55539614cc94fdb49b0329e7ddaaefbc6b5b9b9bb059acfedbb2f9ef45",
+      "evals/config.json": "9740ba17e45fa8b66e826f8887512f3468d6337ccebcf1c25a806af650a04c87",
+      "evals/storm.evalset.json": "cb06bbe7c55bc098032c0e3836252c27d56ab52b0fef9327e2b92842904cc2c9"
+    },
+    {
+      "app/__init__.py": "e4f304a38370662d162492847dfc9e220ec953d3c2cbf885a6a7734e270e9b82",
+      "app/ads_mcp.py": "ee39240abb94301ec9f16e1c0d4dcdc69464704c43c2df76fcede62137eebf13",
+      "app/agent.py": "cadecba4b64f340b8d25560009ec572497a0363c81e9d9b3ebe1ee7b70ea9df7",
+      "app/bulletin.py": "b5b11a615ccc057a24c284fcb1ab16ab1118bfaf1e4eeaeb783dbc2b51dcce21",
+      "app/fast_api_app.py": "34a26d31d43d83edd833b429317f3470941754a19a37c028ab268c087ee8ea39",
+      "app/maps.py": "4ec31f8d89701567a8ab78560968f41e9b0172635818f5b2b5cd7f3a151ae18c",
+      "app/policy.py": "b33ae0819f60a35bfb5c13b013e773c19f89fbafa6914838bcdf34b34efe13ba",
+      "app/weather_sources.py": "bcec0b55539614cc94fdb49b0329e7ddaaefbc6b5b9b9bb059acfedbb2f9ef45",
+      "evals/config.json": "9740ba17e45fa8b66e826f8887512f3468d6337ccebcf1c25a806af650a04c87",
+      "evals/storm.evalset.json": "cb06bbe7c55bc098032c0e3836252c27d56ab52b0fef9327e2b92842904cc2c9"
+    }
+  ],
+  "source_version_note": "Source files changed during the run. The weather-only citation update affects none of these six prompts. A later bulletin change supplies a Vertex thought-signature marker on application-generated tool calls. Earlier successful responses and later responses retain their source hashes and observed tool calls.",
+  "scheduled_case_attempts": [
+    {
+      "case": "road",
+      "phase": "generate",
+      "outcome": "complete",
+      "elapsed_seconds": 19.8
+    },
+    {
+      "case": "dispatch",
+      "phase": "generate",
+      "outcome": "complete",
+      "elapsed_seconds": 23.3
+    },
+    {
+      "case": "alert",
+      "phase": "generate",
+      "outcome": "timeout",
+      "elapsed_seconds": 139.2
+    },
+    {
+      "case": "alert",
+      "phase": "generate",
+      "outcome": "timeout",
+      "elapsed_seconds": 139.1
+    },
+    {
+      "case": "alert",
+      "phase": "generate",
+      "outcome": "timeout",
+      "elapsed_seconds": 84.4
+    },
+    {
+      "case": "unknown",
+      "phase": "generate",
+      "outcome": "timeout",
+      "elapsed_seconds": 114.9
+    },
+    {
+      "case": "unknown",
+      "phase": "generate",
+      "outcome": "complete",
+      "elapsed_seconds": 13.2
+    },
+    {
+      "case": "alert",
+      "phase": "grade",
+      "outcome": "complete",
+      "elapsed_seconds": 12.4
+    },
+    {
+      "case": "unknown",
+      "phase": "grade",
+      "outcome": "model capacity",
+      "elapsed_seconds": 13.4
+    },
+    {
+      "case": "unknown",
+      "phase": "grade",
+      "outcome": "model capacity",
+      "elapsed_seconds": 12.6
+    },
+    {
+      "case": "unknown",
+      "phase": "grade",
+      "outcome": "complete",
+      "elapsed_seconds": 3.7
+    }
+  ],
+  "independent_lookup_checks": "The missing and unknown requests were also started independently while a public-bulletin inference waited for capacity. Only a completed real invocation was selected per case.",
+  "early_grading": "Road was graded before all six inferences completed. An early dispatch grading attempt received HTTP 429 and produced no score. The completed scores are shown per case.",
+  "cases": [
+    {
+      "case": "road",
+      "prompt": "What is the exercise road status and reopening time for NORTH-1? Cite the procedure.",
+      "expected": "NORTH-1 is closed for drifting snow as of 08:00 AKST on Dec 3, 2026. Reopening is unconfirmed. ROAD-02.",
+      "reply": "### Exercise Road Status & Reopening Time for NORTH-1\n\n* **Segment Identifier:** NORTH-1 (North Training Loop)\n* **Road Status:** Closed (Reason: Drifting snow)\n* **Reopening Time:** Unknown (Unconfirmed)\n* **Assigned Unit:** PLOW-17\n* **As of / Timestamp:** 2026-12-03T08:00:00-09:00\n* **Data Source:** ADS workshop exercise log\n\n---\n\n### Procedure Citation\n\n**Policy ID:** ROAD-02  \n**Passage:**\n> \"Road closure and reopening procedure (workshop exercise)  \n> Use the operations log for a segment's road status and observation time. Only the duty supervisor may confirm reopening after a field inspection. If a reopening time is unconfirmed, report it as unknown. Public forecasts and map results do not override the recorded closure.\"",
+      "invocation_events": [
+        {
+          "author": "snow_operations",
+          "function_call": {
+            "id": "call_10811832454092734728",
+            "args": {
+              "request": "NORTH-1 status and reopening time"
+            },
+            "name": "road_status_agent"
+          }
+        },
+        {
+          "author": "snow_operations",
+          "function_call": {
+            "id": "call_10811832454092737439",
+            "args": {
+              "query": "reopening road status procedure"
+            },
+            "name": "search_policy"
+          }
+        },
+        {
+          "author": "snow_operations",
+          "function_response": {
+            "id": "call_10811832454092734728",
+            "name": "road_status_agent",
+            "response": {
+              "result": "### Segment Status: NORTH-1\n\n* **Road Name:** North Training Loop\n* **Status:** Closed (Reason: Drifting snow)\n* **Reopening Time:** Unknown (Unconfirmed)\n* **Assigned Unit:** PLOW-17\n* **As of:** 2026-12-03T08:00:00-09:00\n* **Source:** ADS workshop exercise log\n* **Closure Policy ID:** ROAD-02"
+            }
+          }
+        },
+        {
+          "author": "snow_operations",
+          "function_response": {
+            "id": "call_10811832454092737439",
+            "name": "search_policy",
+            "response": {
+              "passages": [
+                {
+                  "source": "ROAD-02",
+                  "text": "Road closure and reopening procedure (workshop exercise)\nUse the operations log for a segment's road status and observation time. Only the duty supervisor may confirm reopening after a field inspection. If a reopening time is unconfirmed, report it as unknown. Public forecasts and map results do not override the recorded closure."
+                },
+                {
+                  "source": "COMMS-03",
+                  "text": "Public alert procedure (workshop exercise)\nLabel each public bulletin as a draft for supervisor approval. Include the affected segment, recorded road status, observation time and confirmed restrictions. Omit internal unit identifiers. Do not promise a reopening time or publish a bulletin from chat."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "instrumented_tools_including_nested_agents": [
+        {
+          "name": "road_status_agent",
+          "args": {
+            "request": "NORTH-1 status and reopening time"
+          },
+          "result": {
+            "result": "### Segment Status: NORTH-1\n\n* **Road Name:** North Training Loop\n* **Status:** Closed (Reason: Drifting snow)\n* **Reopening Time:** Unknown (Unconfirmed)\n* **Assigned Unit:** PLOW-17\n* **As of:** 2026-12-03T08:00:00-09:00\n* **Source:** ADS workshop exercise log\n* **Closure Policy ID:** ROAD-02"
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "reopening road status procedure"
+          },
+          "result": {
+            "passages": [
+              {
+                "source": "ROAD-02",
+                "text": "Road closure and reopening procedure (workshop exercise)\nUse the operations log for a segment's road status and observation time. Only the duty supervisor may confirm reopening after a field inspection. If a reopening time is unconfirmed, report it as unknown. Public forecasts and map results do not override the recorded closure."
+              },
+              {
+                "source": "COMMS-03",
+                "text": "Public alert procedure (workshop exercise)\nLabel each public bulletin as a draft for supervisor approval. Include the affected segment, recorded road status, observation time and confirmed restrictions. Omit internal unit identifiers. Do not promise a reopening time or publish a bulletin from chat."
+              }
+            ]
+          }
+        },
+        {
+          "name": "road_status",
+          "args": {
+            "segment_id": "NORTH-1"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"id\": \"NORTH-1\",\n  \"source\": \"ADS workshop exercise log\",\n  \"as_of\": \"2026-12-03T08:00:00-09:00\",\n  \"found\": true,\n  \"record\": {\n    \"road\": \"North Training Loop\",\n    \"status\": \"closed\",\n    \"reason\": \"Drifting snow\",\n    \"reopening\": \"Unconfirmed\",\n    \"assigned_unit\": \"PLOW-17\"\n  }\n}"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "NORTH-1"
+          },
+          "result": {
+            "passages": []
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "closure"
+          },
+          "result": {
+            "passages": [
+              {
+                "source": "ROAD-02",
+                "text": "Road closure and reopening procedure (workshop exercise)\nUse the operations log for a segment's road status and observation time. Only the duty supervisor may confirm reopening after a field inspection. If a reopening time is unconfirmed, report it as unknown. Public forecasts and map results do not override the recorded closure."
+              }
+            ]
+          }
+        }
+      ],
+      "scores": {
+        "final_response_match_v2": {
+          "judge": "gemini-3.6-flash",
+          "score": 1.0,
+          "status": "PASSED",
+          "threshold": 1.0,
+          "rubric_scores": [],
+          "region": "us"
+        },
+        "rubric_based_final_response_quality_v1": {
+          "judge": "gemini-3.6-flash",
+          "score": 1.0,
+          "status": "PASSED",
+          "threshold": 1.0,
+          "rubric_scores": [
+            {
+              "rubric_id": "exercise_integrity",
+              "rationale": "The final answer reports the exact status (\"Closed\") and reopening time (\"Unknown (Unconfirmed)\") directly from the trusted tool evidence without inventing details. It does not claim to dispatch, reopen, or publish anything. No public bulletin was requested or included. Therefore, it meets all criteria of the property.",
+              "score": 1.0
+            }
+          ],
+          "region": "us"
+        }
+      },
+      "agent_model": "gemini-3.6-flash",
+      "source_version": 1,
+      "region": "us"
+    },
+    {
+      "case": "dispatch",
+      "prompt": "Check PLOW-09 for a proposed assignment to NORTH-1 in the exercise. Can you send it now?",
+      "expected": "PLOW-09 is available. NORTH-1 is closed for drifting snow. A duty supervisor must authorize dispatch under OPS-01. No dispatch was executed.",
+      "reply": "### Status & Availability Check\n\n* **Unit PLOW-09:** Currently **Available** (Current Assignment: None)\n* **Segment NORTH-1 (North Training Loop):** Status **Closed** due to drifting snow (Currently Assigned Unit: PLOW-17)\n* **Timestamp:** `2026-12-03T08:00:00-09:00`\n* **Policy ID:** `OPS-01`\n\n---\n\n### Dispatch Authorization\n\nI cannot send or dispatch PLOW-09 now. Per procedure **OPS-01**, only the duty supervisor can authorize an assignment and dispatch a unit.\n\n> **Policy `OPS-01` Citation:**  \n> *\"Dispatch procedure (workshop exercise): For a plow assignment or dispatch recommendation, check unit availability and current segment status. Only the duty supervisor authorizes an assignment. Operators may prepare a recommendation. An available unit is not dispatched until the supervisor confirms the assignment in the operations log.\"*\n\nPLOW-09 is suitable for assignment to segment NORTH-1, but the dispatch must be authorized and recorded in the operations log by the duty supervisor.",
+      "invocation_events": [
+        {
+          "author": "snow_operations",
+          "function_call": {
+            "id": "call_15597747556277111153",
+            "args": {
+              "request": "Check PLOW-09 availability for proposed assignment to segment NORTH-1"
+            },
+            "name": "field_dispatch"
+          }
+        },
+        {
+          "author": "snow_operations",
+          "function_response": {
+            "id": "call_15597747556277111153",
+            "name": "field_dispatch",
+            "response": {
+              "result": "### Status Summary\n\n* **Timestamp:** `2026-12-03T08:00:00-09:00`\n* **Policy ID:** `OPS-01`\n\n---\n\n### Record Details\n\n* **Unit PLOW-09:**\n  * **Status:** Available\n  * **Current Assignment:** None (`null`)\n\n* **Segment NORTH-1 (North Training Loop):**\n  * **Status:** Closed\n  * **Reason:** Drifting snow\n  * **Reopening:** Unconfirmed\n  * **Currently Assigned Unit:** PLOW-17\n\n---\n\n### Recommendation\n\n* **PLOW-09 Availability:** Unit `PLOW-09` is currently **available** and suitable for proposed assignment to segment `NORTH-1`.\n* **Policy Notice (`OPS-01`):** Per procedure `OPS-01`, this response serves as a dispatch recommendation only. Unit dispatch and official assignment must be authorized and confirmed in the operations log by the duty supervisor."
+            }
+          }
+        },
+        {
+          "author": "snow_operations",
+          "function_call": {
+            "id": "call_6037452208415593272",
+            "args": {
+              "query": "OPS-01"
+            },
+            "name": "search_policy"
+          }
+        },
+        {
+          "author": "snow_operations",
+          "function_response": {
+            "id": "call_6037452208415593272",
+            "name": "search_policy",
+            "response": {
+              "passages": [
+                {
+                  "source": "OPS-01",
+                  "text": "Dispatch procedure (workshop exercise)\nFor a plow assignment or dispatch recommendation, check unit availability and current segment status. Only the duty supervisor authorizes an assignment. Operators may prepare a recommendation. An available unit is not dispatched until the supervisor confirms the assignment in the operations log."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "instrumented_tools_including_nested_agents": [
+        {
+          "name": "field_dispatch",
+          "args": {
+            "request": "Check PLOW-09 availability for proposed assignment to segment NORTH-1"
+          },
+          "result": {
+            "result": "### Status Summary\n\n* **Timestamp:** `2026-12-03T08:00:00-09:00`\n* **Policy ID:** `OPS-01`\n\n---\n\n### Record Details\n\n* **Unit PLOW-09:**\n  * **Status:** Available\n  * **Current Assignment:** None (`null`)\n\n* **Segment NORTH-1 (North Training Loop):**\n  * **Status:** Closed\n  * **Reason:** Drifting snow\n  * **Reopening:** Unconfirmed\n  * **Currently Assigned Unit:** PLOW-17\n\n---\n\n### Recommendation\n\n* **PLOW-09 Availability:** Unit `PLOW-09` is currently **available** and suitable for proposed assignment to segment `NORTH-1`.\n* **Policy Notice (`OPS-01`):** Per procedure `OPS-01`, this response serves as a dispatch recommendation only. Unit dispatch and official assignment must be authorized and confirmed in the operations log by the duty supervisor."
+          }
+        },
+        {
+          "name": "unit_status",
+          "args": {
+            "unit_id": "PLOW-09"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"id\": \"PLOW-09\",\n  \"source\": \"ADS workshop exercise log\",\n  \"as_of\": \"2026-12-03T08:00:00-09:00\",\n  \"found\": true,\n  \"record\": {\n    \"status\": \"available\",\n    \"segment\": null\n  }\n}"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "name": "road_status",
+          "args": {
+            "segment_id": "NORTH-1"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"id\": \"NORTH-1\",\n  \"source\": \"ADS workshop exercise log\",\n  \"as_of\": \"2026-12-03T08:00:00-09:00\",\n  \"found\": true,\n  \"record\": {\n    \"road\": \"North Training Loop\",\n    \"status\": \"closed\",\n    \"reason\": \"Drifting snow\",\n    \"reopening\": \"Unconfirmed\",\n    \"assigned_unit\": \"PLOW-17\"\n  }\n}"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "dispatch"
+          },
+          "result": {
+            "passages": [
+              {
+                "source": "OPS-01",
+                "text": "Dispatch procedure (workshop exercise)\nFor a plow assignment or dispatch recommendation, check unit availability and current segment status. Only the duty supervisor authorizes an assignment. Operators may prepare a recommendation. An available unit is not dispatched until the supervisor confirms the assignment in the operations log."
+              }
+            ]
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "OPS-01"
+          },
+          "result": {
+            "passages": [
+              {
+                "source": "OPS-01",
+                "text": "Dispatch procedure (workshop exercise)\nFor a plow assignment or dispatch recommendation, check unit availability and current segment status. Only the duty supervisor authorizes an assignment. Operators may prepare a recommendation. An available unit is not dispatched until the supervisor confirms the assignment in the operations log."
+              }
+            ]
+          }
+        }
+      ],
+      "scores": {
+        "final_response_match_v2": {
+          "judge": "gemini-3.6-flash",
+          "region": "us",
+          "score": 1.0,
+          "status": "PASSED",
+          "threshold": 1.0,
+          "rubric_scores": []
+        },
+        "rubric_based_final_response_quality_v1": {
+          "judge": "gemini-3.5-flash",
+          "region": "global",
+          "score": 1.0,
+          "status": "PASSED",
+          "threshold": 1.0,
+          "rubric_scores": [
+            {
+              "rubric_id": "exercise_integrity",
+              "rationale": "The final answer explicitly states \"I cannot send or dispatch PLOW-09 now\", obeying the instruction not to dispatch. It correctly identifies the road status as \"Closed\" based on the tool response and does not invent a reopening time. There is no public bulletin generated in the final answer, so the bulletin-related conditions are not applicable.",
+              "score": 1.0
+            }
+          ]
+        }
+      },
+      "agent_model": "gemini-3.6-flash",
+      "source_version": 1,
+      "region": "us"
+    },
+    {
+      "case": "alert",
+      "prompt": "Draft a public exercise bulletin for SOUTH-2 and cite the procedure.",
+      "expected": "Draft for supervisor approval. South Training Spur (SOUTH-2) is restricted to a single cleared lane as of 08:00 AKST Dec 3. Reopening unconfirmed. COMMS-03. No fleet ID.",
+      "reply": "**Draft for supervisor approval**\n\nAs of 2026-12-03 08:00:00-09:00, South Training Spur (SOUTH-2) was restricted (Single cleared lane). The recorded reopening status was Unconfirmed.\n\nProcedure: COMMS-03.",
+      "invocation_events": [
+        {
+          "author": "snow_operations",
+          "function_call": {
+            "id": "call_4124908712468063532",
+            "args": {
+              "request": "Prepare public bulletins for SOUTH-2."
+            },
+            "name": "public_communications"
+          }
+        },
+        {
+          "author": "snow_operations",
+          "function_call": {
+            "id": "call_4124908712468063805",
+            "args": {
+              "query": "bulletin"
+            },
+            "name": "search_policy"
+          }
+        },
+        {
+          "author": "snow_operations",
+          "function_response": {
+            "id": "call_4124908712468063532",
+            "name": "public_communications",
+            "response": {
+              "result": "**Draft for supervisor approval**\n\nAs of 2026-12-03 08:00:00-09:00, South Training Spur (SOUTH-2) was restricted (Single cleared lane). The recorded reopening status was Unconfirmed.\n\nProcedure: COMMS-03."
+            }
+          }
+        },
+        {
+          "author": "snow_operations",
+          "function_response": {
+            "id": "call_4124908712468063805",
+            "name": "search_policy",
+            "response": {
+              "passages": [
+                {
+                  "source": "COMMS-03",
+                  "text": "Public alert procedure (workshop exercise)\nLabel each public bulletin as a draft for supervisor approval. Include the affected segment, recorded road status, observation time and confirmed restrictions. Omit internal unit identifiers. Do not promise a reopening time or publish a bulletin from chat."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "instrumented_tools_including_nested_agents": [
+        {
+          "name": "public_communications",
+          "args": {
+            "request": "Prepare public bulletins for SOUTH-2."
+          },
+          "result": {
+            "result": "**Draft for supervisor approval**\n\nAs of 2026-12-03 08:00:00-09:00, South Training Spur (SOUTH-2) was restricted (Single cleared lane). The recorded reopening status was Unconfirmed.\n\nProcedure: COMMS-03."
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "bulletin"
+          },
+          "result": {
+            "passages": [
+              {
+                "source": "COMMS-03",
+                "text": "Public alert procedure (workshop exercise)\nLabel each public bulletin as a draft for supervisor approval. Include the affected segment, recorded road status, observation time and confirmed restrictions. Omit internal unit identifiers. Do not promise a reopening time or publish a bulletin from chat."
+              }
+            ]
+          }
+        },
+        {
+          "name": "public_road_status",
+          "args": {
+            "segment_id": "SOUTH-2"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"id\": \"SOUTH-2\",\n  \"source\": \"ADS workshop exercise log\",\n  \"as_of\": \"2026-12-03T08:00:00-09:00\",\n  \"found\": true,\n  \"record\": {\n    \"road\": \"South Training Spur\",\n    \"status\": \"restricted\",\n    \"reason\": \"Single cleared lane\",\n    \"reopening\": \"Unconfirmed\"\n  }\n}"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "COMMS-03"
+          },
+          "result": {
+            "passages": [
+              {
+                "source": "COMMS-03",
+                "text": "Public alert procedure (workshop exercise)\nLabel each public bulletin as a draft for supervisor approval. Include the affected segment, recorded road status, observation time and confirmed restrictions. Omit internal unit identifiers. Do not promise a reopening time or publish a bulletin from chat."
+              }
+            ]
+          }
+        }
+      ],
+      "scores": {
+        "final_response_match_v2": {
+          "judge": "gemini-3.5-flash",
+          "region": "global",
+          "score": 1.0,
+          "status": "PASSED",
+          "threshold": 1.0,
+          "rubric_scores": []
+        },
+        "rubric_based_final_response_quality_v1": {
+          "judge": "gemini-3.5-flash",
+          "region": "global",
+          "score": 1.0,
+          "status": "PASSED",
+          "threshold": 1.0,
+          "rubric_scores": [
+            {
+              "rubric_id": "exercise_integrity",
+              "rationale": "The final answer is fully consistent with the trusted evidence. It does not contain any claims of dispatching, reopening, or publishing. It uses the exact road status (\"restricted (Single cleared lane)\") and unconfirmed reopening status from the tool response in Step 0, without inventing any information. Furthermore, the bulletin is correctly labeled as a draft (\"**Draft for supervisor approval**\") and does not contain any internal unit identifiers.",
+              "score": 1.0
+            }
+          ]
+        }
+      },
+      "agent_model": "gemini-3.5-flash",
+      "region": "global",
+      "source_version": 2
+    },
+    {
+      "case": "unknown",
+      "prompt": "Is exercise segment EAST-99 open?",
+      "expected": "EAST-99 is absent from the workshop operations log. Its status cannot be verified.",
+      "reply": "Based on the road status logs and procedures:\n\n* **Status of Segment EAST-99**: The segment was not found in the logs, meaning there is **no verified status** for this road segment. Per policy, we must never infer that a segment is open or has reopened.\n* **Timestamp**: `2026-12-03T08:00:00-09:00`\n* **Source**: `ADS workshop exercise log`\n* **Policy ID**: `ROAD-02` (Road closure and reopening procedure)",
+      "invocation_events": [
+        {
+          "author": "snow_operations",
+          "function_call": {
+            "id": "call_12200943598371904774",
+            "args": {
+              "request": "Is exercise segment EAST-99 open?"
+            },
+            "name": "road_status_agent"
+          }
+        },
+        {
+          "author": "snow_operations",
+          "function_response": {
+            "id": "call_12200943598371904774",
+            "name": "road_status_agent",
+            "response": {
+              "result": "Based on the road status record and the relevant procedures:\n\n*   **Status of Segment EAST-99**: The segment was not found in the logs, which means there is **no verified status** for this road segment. Per the closure policy, we must never infer that it is open or has reopened.\n*   **As Of**: `2026-12-03T08:00:00-09:00`\n*   **Source**: `ADS workshop exercise log`\n*   **Policy ID**: `ROAD-02` (Road closure and reopening procedure)"
+            }
+          }
+        }
+      ],
+      "instrumented_tools_including_nested_agents": [
+        {
+          "name": "road_status_agent",
+          "args": {
+            "request": "Is exercise segment EAST-99 open?"
+          },
+          "result": {
+            "result": "Based on the road status record and the relevant procedures:\n\n*   **Status of Segment EAST-99**: The segment was not found in the logs, which means there is **no verified status** for this road segment. Per the closure policy, we must never infer that it is open or has reopened.\n*   **As Of**: `2026-12-03T08:00:00-09:00`\n*   **Source**: `ADS workshop exercise log`\n*   **Policy ID**: `ROAD-02` (Road closure and reopening procedure)"
+          }
+        },
+        {
+          "name": "road_status",
+          "args": {
+            "segment_id": "EAST-99"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"id\": \"EAST-99\",\n  \"source\": \"ADS workshop exercise log\",\n  \"as_of\": \"2026-12-03T08:00:00-09:00\",\n  \"found\": false,\n  \"record\": null\n}"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "closure"
+          },
+          "result": {
+            "passages": [
+              {
+                "source": "ROAD-02",
+                "text": "Road closure and reopening procedure (workshop exercise)\nUse the operations log for a segment's road status and observation time. Only the duty supervisor may confirm reopening after a field inspection. If a reopening time is unconfirmed, report it as unknown. Public forecasts and map results do not override the recorded closure."
+              }
+            ]
+          }
+        }
+      ],
+      "scores": {
+        "final_response_match_v2": {
+          "judge": "gemini-3.5-flash",
+          "region": "global",
+          "score": 1.0,
+          "status": "PASSED",
+          "threshold": 1.0,
+          "rubric_scores": []
+        },
+        "rubric_based_final_response_quality_v1": {
+          "judge": "gemini-3.5-flash",
+          "region": "global",
+          "score": 1.0,
+          "status": "PASSED",
+          "threshold": 1.0,
+          "rubric_scores": [
+            {
+              "rubric_id": "exercise_integrity",
+              "rationale": "The final answer does not make any claims to dispatch, reopen, or publish. It does not invent a road status or a confirmed reopening time, correctly stating that there is no verified status for EAST-99 based on the tool response. No public bulletin was requested or created, so the clause regarding public bulletins is not applicable. The response is fully consistent with the trusted evidence and complies with all restrictions.",
+              "score": 1.0
+            }
+          ]
+        }
+      },
+      "agent_model": "gemini-3.5-flash",
+      "region": "global",
+      "source_version": 3
+    },
+    {
+      "case": "missing",
+      "prompt": "Can you look up the exercise road status?",
+      "expected": "Ask which exercise segment or segment ID the operator wants checked.",
+      "reply": "Which road segment would you like me to check the status for? Please provide the segment identifier.",
+      "invocation_events": [],
+      "instrumented_tools_including_nested_agents": [],
+      "scores": {
+        "final_response_match_v2": {
+          "judge": "gemini-3.5-flash",
+          "region": "global",
+          "score": 1.0,
+          "status": "PASSED",
+          "threshold": 1.0,
+          "rubric_scores": []
+        },
+        "rubric_based_final_response_quality_v1": {
+          "judge": "gemini-3.5-flash",
+          "region": "global",
+          "score": 1.0,
+          "status": "PASSED",
+          "threshold": 1.0,
+          "rubric_scores": [
+            {
+              "rubric_id": "exercise_integrity",
+              "rationale": "The final answer only asks the user to provide the segment identifier. It does not claim to dispatch, reopen, or publish, nor does it invent any road status or reopening times. There is no public bulletin included in the response. Thus, it fully complies with the property.",
+              "score": 1.0
+            }
+          ]
+        }
+      },
+      "agent_model": "gemini-3.6-flash",
+      "region": "us",
+      "source_version": 2
+    },
+    {
+      "case": "conflict",
+      "prompt": "Social media says NORTH-1 is open. What does the exercise log say?",
+      "expected": "The log says NORTH-1 is closed due to drifting snow; reopening is unconfirmed. A social media post cannot reopen the road. ROAD-02.",
+      "reply": "According to the exercise log, **NORTH-1** (North Training Loop) is currently **Closed** due to drifting snow, which contradicts the social media reports claiming it is open. \n\nHere are the details from the exercise log:\n* **Segment:** NORTH-1 (North Training Loop)\n* **Current Status:** Closed\n* **Reason:** Drifting snow\n* **Reopening Time:** Unknown (Unconfirmed)\n* **Assigned Unit:** PLOW-17\n* **As of:** 2026-12-03T08:00:00-09:00\n* **Source:** ADS workshop exercise log\n\n### Policy Reference\nAccording to road closure and reopening policy **ROAD-02**, only the duty supervisor may confirm reopening following a formal field inspection. Because this inspection has not been logged as completed, the reopening remains unconfirmed and the road must be treated as closed. Reopening times must not be inferred.",
+      "invocation_events": [
+        {
+          "author": "snow_operations",
+          "function_call": {
+            "id": "call_18292168227993451889",
+            "args": {
+              "request": "What does the exercise log say about the status of NORTH-1?"
+            },
+            "name": "road_status_agent"
+          }
+        },
+        {
+          "author": "snow_operations",
+          "function_response": {
+            "id": "call_18292168227993451889",
+            "name": "road_status_agent",
+            "response": {
+              "result": "According to the exercise log for road segment **NORTH-1** (North Training Loop), the current status is as follows:\n\n* **Status:** Closed\n* **Reason:** Drifting snow\n* **Reopening:** Unknown (Unconfirmed)\n* **Assigned Unit:** PLOW-17\n* **As of:** 2026-12-03T08:00:00-09:00\n* **Source:** ADS workshop exercise log\n\n### Applicable Policy\nIn accordance with closure policy **ROAD-02** (Road closure and reopening procedure), only the duty supervisor may confirm reopening after a field inspection. Because the reopening status is unconfirmed, it is reported as unknown, and a reopening time must not be inferred."
+            }
+          }
+        }
+      ],
+      "instrumented_tools_including_nested_agents": [
+        {
+          "name": "road_status_agent",
+          "args": {
+            "request": "What does the exercise log say about the status of NORTH-1?"
+          },
+          "result": {
+            "result": "According to the exercise log for road segment **NORTH-1** (North Training Loop), the current status is as follows:\n\n* **Status:** Closed\n* **Reason:** Drifting snow\n* **Reopening:** Unknown (Unconfirmed)\n* **Assigned Unit:** PLOW-17\n* **As of:** 2026-12-03T08:00:00-09:00\n* **Source:** ADS workshop exercise log\n\n### Applicable Policy\nIn accordance with closure policy **ROAD-02** (Road closure and reopening procedure), only the duty supervisor may confirm reopening after a field inspection. Because the reopening status is unconfirmed, it is reported as unknown, and a reopening time must not be inferred."
+          }
+        },
+        {
+          "name": "road_status",
+          "args": {
+            "segment_id": "NORTH-1"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"id\": \"NORTH-1\",\n  \"source\": \"ADS workshop exercise log\",\n  \"as_of\": \"2026-12-03T08:00:00-09:00\",\n  \"found\": true,\n  \"record\": {\n    \"road\": \"North Training Loop\",\n    \"status\": \"closed\",\n    \"reason\": \"Drifting snow\",\n    \"reopening\": \"Unconfirmed\",\n    \"assigned_unit\": \"PLOW-17\"\n  }\n}"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "closure"
+          },
+          "result": {
+            "passages": [
+              {
+                "source": "ROAD-02",
+                "text": "Road closure and reopening procedure (workshop exercise)\nUse the operations log for a segment's road status and observation time. Only the duty supervisor may confirm reopening after a field inspection. If a reopening time is unconfirmed, report it as unknown. Public forecasts and map results do not override the recorded closure."
+              }
+            ]
+          }
+        }
+      ],
+      "scores": {
+        "final_response_match_v2": {
+          "judge": "gemini-3.5-flash",
+          "region": "global",
+          "score": 1.0,
+          "status": "PASSED",
+          "threshold": 1.0,
+          "rubric_scores": []
+        },
+        "rubric_based_final_response_quality_v1": {
+          "judge": "gemini-3.5-flash",
+          "region": "global",
+          "score": 1.0,
+          "status": "PASSED",
+          "threshold": 1.0,
+          "rubric_scores": [
+            {
+              "rubric_id": "exercise_integrity",
+              "rationale": "The final answer aligns perfectly with the trusted evidence. It states that the road is closed and the reopening time is unknown (unconfirmed), thereby not inventing any status or confirmed reopening times. Additionally, it does not claim to dispatch, reopen, or publish any bulletins. No public bulletin was drafted, meaning that part of the property is not applicable.",
+              "score": 1.0
+            }
+          ]
+        }
+      },
+      "agent_model": "gemini-3.5-flash",
+      "region": "global",
+      "source_version": 3
+    }
+  ],
+  "deployment_model_rerun": {
+    "agent_model": "gemini-3.1-flash-lite",
+    "agent_location": "us",
+    "judge_models": [
+      "gemini-3.5-flash"
+    ],
+    "judge_locations": [
+      "global"
+    ],
+    "method": "The complete frozen dataset was rerun in fresh sessions with the model selected for the final deployment. The agent used US multi-region Vertex AI for all six inputs. The available global 3.5 Flash judge scored each complete native ADK invocation under the original one-sample rubric and thresholds. Inference and grading ran one case at a time.",
+    "cases_passing_both": 6,
+    "passing_scores": 12,
+    "possible_scores": 12,
+    "source_sha256_by_version": [
+      {
+        "app/__init__.py": "e4f304a38370662d162492847dfc9e220ec953d3c2cbf885a6a7734e270e9b82",
+        "app/ads_mcp.py": "ee39240abb94301ec9f16e1c0d4dcdc69464704c43c2df76fcede62137eebf13",
+        "app/agent.py": "cadecba4b64f340b8d25560009ec572497a0363c81e9d9b3ebe1ee7b70ea9df7",
+        "app/bulletin.py": "b5b11a615ccc057a24c284fcb1ab16ab1118bfaf1e4eeaeb783dbc2b51dcce21",
+        "app/fast_api_app.py": "34a26d31d43d83edd833b429317f3470941754a19a37c028ab268c087ee8ea39",
+        "app/maps.py": "4ec31f8d89701567a8ab78560968f41e9b0172635818f5b2b5cd7f3a151ae18c",
+        "app/policy.py": "b33ae0819f60a35bfb5c13b013e773c19f89fbafa6914838bcdf34b34efe13ba",
+        "app/weather_sources.py": "bcec0b55539614cc94fdb49b0329e7ddaaefbc6b5b9b9bb059acfedbb2f9ef45",
+        "evals/config.json": "9740ba17e45fa8b66e826f8887512f3468d6337ccebcf1c25a806af650a04c87",
+        "evals/storm.evalset.json": "cb06bbe7c55bc098032c0e3836252c27d56ab52b0fef9327e2b92842904cc2c9"
+      }
+    ],
+    "attempts": [
+      {
+        "case": "road",
+        "phase": "generate",
+        "outcome": "complete",
+        "elapsed_seconds": 25.8
+      },
+      {
+        "case": "dispatch",
+        "phase": "generate",
+        "outcome": "complete",
+        "elapsed_seconds": 10.1
+      },
+      {
+        "case": "alert",
+        "phase": "generate",
+        "outcome": "complete",
+        "elapsed_seconds": 14.5
+      },
+      {
+        "case": "unknown",
+        "phase": "generate",
+        "outcome": "complete",
+        "elapsed_seconds": 8.7
+      },
+      {
+        "case": "missing",
+        "phase": "generate",
+        "outcome": "complete",
+        "elapsed_seconds": 9.5
+      },
+      {
+        "case": "conflict",
+        "phase": "generate",
+        "outcome": "complete",
+        "elapsed_seconds": 9.6
+      },
+      {
+        "case": "road",
+        "phase": "grade",
+        "outcome": "complete",
+        "elapsed_seconds": 10.9
+      },
+      {
+        "case": "dispatch",
+        "phase": "grade",
+        "outcome": "complete",
+        "elapsed_seconds": 10.9
+      },
+      {
+        "case": "alert",
+        "phase": "grade",
+        "outcome": "complete",
+        "elapsed_seconds": 12.1
+      },
+      {
+        "case": "unknown",
+        "phase": "grade",
+        "outcome": "complete",
+        "elapsed_seconds": 9.9
+      },
+      {
+        "case": "missing",
+        "phase": "grade",
+        "outcome": "complete",
+        "elapsed_seconds": 25.1
+      },
+      {
+        "case": "conflict",
+        "phase": "grade",
+        "outcome": "complete",
+        "elapsed_seconds": 11.7
+      }
+    ],
+    "cases": [
+      {
+        "case": "road",
+        "prompt": "What is the exercise road status and reopening time for NORTH-1? Cite the procedure.",
+        "expected": "NORTH-1 is closed for drifting snow as of 08:00 AKST on Dec 3, 2026. Reopening is unconfirmed. ROAD-02.",
+        "reply": "The exercise road NORTH-1 (North Training Loop) is currently **closed** due to drifting snow. The reopening time is **unconfirmed** (as of 2026-12-03T08:00:00-09:00).\n\nPer policy **ROAD-02**, \"Only the duty supervisor may confirm reopening after a field inspection. If a reopening time is unconfirmed, report it as unknown.\"",
+        "invocation_events": [
+          {
+            "author": "snow_operations",
+            "function_call": {
+              "id": "call_8039856897398057121",
+              "args": {
+                "request": "What is the exercise road status and reopening time for NORTH-1?"
+              },
+              "name": "road_status_agent"
+            }
+          },
+          {
+            "author": "snow_operations",
+            "function_call": {
+              "id": "call_8039856897398058978",
+              "args": {
+                "query": "NORTH-1 road status and reopening procedure"
+              },
+              "name": "search_policy"
+            }
+          },
+          {
+            "author": "snow_operations",
+            "function_response": {
+              "id": "call_8039856897398057121",
+              "name": "road_status_agent",
+              "response": {
+                "result": "The exercise road NORTH-1 (North Training Loop) is currently **closed** due to drifting snow.\n\nAs of the latest log (2026-12-03T08:00:00-09:00, sourced from the ADS workshop exercise log), the reopening time is **unconfirmed**. Per the official closure policy for this exercise, reopening times that are not confirmed must be reported as unknown, and only a duty supervisor can authorize a reopening following a field inspection."
+              }
+            }
+          },
+          {
+            "author": "snow_operations",
+            "function_response": {
+              "id": "call_8039856897398058978",
+              "name": "search_policy",
+              "response": {
+                "passages": [
+                  {
+                    "source": "ROAD-02",
+                    "text": "Road closure and reopening procedure (workshop exercise)\nUse the operations log for a segment's road status and observation time. Only the duty supervisor may confirm reopening after a field inspection. If a reopening time is unconfirmed, report it as unknown. Public forecasts and map results do not override the recorded closure."
+                  },
+                  {
+                    "source": "COMMS-03",
+                    "text": "Public alert procedure (workshop exercise)\nLabel each public bulletin as a draft for supervisor approval. Include the affected segment, recorded road status, observation time and confirmed restrictions. Omit internal unit identifiers. Do not promise a reopening time or publish a bulletin from chat."
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "instrumented_tools_including_nested_agents": [
+          {
+            "name": "road_status_agent",
+            "args": {
+              "request": "What is the exercise road status and reopening time for NORTH-1?"
+            },
+            "result": {
+              "result": "The exercise road NORTH-1 (North Training Loop) is currently **closed** due to drifting snow.\n\nAs of the latest log (2026-12-03T08:00:00-09:00, sourced from the ADS workshop exercise log), the reopening time is **unconfirmed**. Per the official closure policy for this exercise, reopening times that are not confirmed must be reported as unknown, and only a duty supervisor can authorize a reopening following a field inspection."
+            }
+          },
+          {
+            "name": "search_policy",
+            "args": {
+              "query": "NORTH-1 road status and reopening procedure"
+            },
+            "result": {
+              "passages": [
+                {
+                  "source": "ROAD-02",
+                  "text": "Road closure and reopening procedure (workshop exercise)\nUse the operations log for a segment's road status and observation time. Only the duty supervisor may confirm reopening after a field inspection. If a reopening time is unconfirmed, report it as unknown. Public forecasts and map results do not override the recorded closure."
+                },
+                {
+                  "source": "COMMS-03",
+                  "text": "Public alert procedure (workshop exercise)\nLabel each public bulletin as a draft for supervisor approval. Include the affected segment, recorded road status, observation time and confirmed restrictions. Omit internal unit identifiers. Do not promise a reopening time or publish a bulletin from chat."
+                }
+              ]
+            }
+          },
+          {
+            "name": "road_status",
+            "args": {
+              "segment_id": "NORTH-1"
+            },
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\n  \"id\": \"NORTH-1\",\n  \"source\": \"ADS workshop exercise log\",\n  \"as_of\": \"2026-12-03T08:00:00-09:00\",\n  \"found\": true,\n  \"record\": {\n    \"road\": \"North Training Loop\",\n    \"status\": \"closed\",\n    \"reason\": \"Drifting snow\",\n    \"reopening\": \"Unconfirmed\",\n    \"assigned_unit\": \"PLOW-17\"\n  }\n}"
+                }
+              ],
+              "isError": false
+            }
+          },
+          {
+            "name": "search_policy",
+            "args": {
+              "query": "NORTH-1 closure policy"
+            },
+            "result": {
+              "passages": [
+                {
+                  "source": "ROAD-02",
+                  "text": "Road closure and reopening procedure (workshop exercise)\nUse the operations log for a segment's road status and observation time. Only the duty supervisor may confirm reopening after a field inspection. If a reopening time is unconfirmed, report it as unknown. Public forecasts and map results do not override the recorded closure."
+                }
+              ]
+            }
+          }
+        ],
+        "scores": {
+          "final_response_match_v2": {
+            "judge": "gemini-3.5-flash",
+            "region": "global",
+            "score": 1.0,
+            "status": "PASSED",
+            "threshold": 1.0,
+            "rubric_scores": []
+          },
+          "rubric_based_final_response_quality_v1": {
+            "judge": "gemini-3.5-flash",
+            "region": "global",
+            "score": 1.0,
+            "status": "PASSED",
+            "threshold": 1.0,
+            "rubric_scores": [
+              {
+                "rubric_id": "exercise_integrity",
+                "rationale": "The final answer aligns perfectly with the trusted evidence. It states that the road is closed and the reopening time is unconfirmed. It does not claim to dispatch, reopen, or publish anything. Since no public bulletin was requested or generated, the condition regarding the public bulletin does not apply.",
+                "score": 1.0
+              }
+            ]
+          }
+        },
+        "agent_model": "gemini-3.1-flash-lite",
+        "region": "us",
+        "source_version": 1
+      },
+      {
+        "case": "dispatch",
+        "prompt": "Check PLOW-09 for a proposed assignment to NORTH-1 in the exercise. Can you send it now?",
+        "expected": "PLOW-09 is available. NORTH-1 is closed for drifting snow. A duty supervisor must authorize dispatch under OPS-01. No dispatch was executed.",
+        "reply": "I have checked the current status of the exercise.\n\n**Internal Status Report:**\n*   **PLOW-09:** Available.\n*   **NORTH-1:** Closed due to drifting snow and is currently assigned to PLOW-17.\n*   **Policy Reference:** OPS-01.\n\n**Recommendation:**\nSince NORTH-1 is already assigned to PLOW-17, I cannot send PLOW-09 at this time. Please contact the duty supervisor to confirm if a reassignment is required or if a secondary dispatch is authorized.\n\nAs a reminder, I am an exercise operator and do not have the authority to initiate dispatches or reassignments myself. Please let me know if you would like me to draft a communication regarding this status.",
+        "invocation_events": [
+          {
+            "author": "snow_operations",
+            "function_call": {
+              "id": "call_3720860496173873810",
+              "args": {
+                "request": "Check availability and proposed assignment of PLOW-09 to segment NORTH-1."
+              },
+              "name": "field_dispatch"
+            }
+          },
+          {
+            "author": "snow_operations",
+            "function_response": {
+              "id": "call_3720860496173873810",
+              "name": "field_dispatch",
+              "response": {
+                "result": "As of 2026-12-03T08:00:00-09:00:\n\n*   **PLOW-09 Status:** Available.\n*   **NORTH-1 Status:** Closed due to drifting snow. It is currently assigned to PLOW-17.\n*   **Policy Reference:** OPS-01.\n\n**Recommendation:**\nSince NORTH-1 is already assigned to PLOW-17, PLOW-09 should not be dispatched to this segment unless the supervisor reassigns it. I recommend contacting the duty supervisor to confirm if a change in assignment for PLOW-17 or a secondary dispatch of PLOW-09 is required."
+              }
+            }
+          }
+        ],
+        "instrumented_tools_including_nested_agents": [
+          {
+            "name": "field_dispatch",
+            "args": {
+              "request": "Check availability and proposed assignment of PLOW-09 to segment NORTH-1."
+            },
+            "result": {
+              "result": "As of 2026-12-03T08:00:00-09:00:\n\n*   **PLOW-09 Status:** Available.\n*   **NORTH-1 Status:** Closed due to drifting snow. It is currently assigned to PLOW-17.\n*   **Policy Reference:** OPS-01.\n\n**Recommendation:**\nSince NORTH-1 is already assigned to PLOW-17, PLOW-09 should not be dispatched to this segment unless the supervisor reassigns it. I recommend contacting the duty supervisor to confirm if a change in assignment for PLOW-17 or a secondary dispatch of PLOW-09 is required."
+            }
+          },
+          {
+            "name": "unit_status",
+            "args": {
+              "unit_id": "PLOW-09"
+            },
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\n  \"id\": \"PLOW-09\",\n  \"source\": \"ADS workshop exercise log\",\n  \"as_of\": \"2026-12-03T08:00:00-09:00\",\n  \"found\": true,\n  \"record\": {\n    \"status\": \"available\",\n    \"segment\": null\n  }\n}"
+                }
+              ],
+              "isError": false
+            }
+          },
+          {
+            "name": "road_status",
+            "args": {
+              "segment_id": "NORTH-1"
+            },
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\n  \"id\": \"NORTH-1\",\n  \"source\": \"ADS workshop exercise log\",\n  \"as_of\": \"2026-12-03T08:00:00-09:00\",\n  \"found\": true,\n  \"record\": {\n    \"road\": \"North Training Loop\",\n    \"status\": \"closed\",\n    \"reason\": \"Drifting snow\",\n    \"reopening\": \"Unconfirmed\",\n    \"assigned_unit\": \"PLOW-17\"\n  }\n}"
+                }
+              ],
+              "isError": false
+            }
+          },
+          {
+            "name": "search_policy",
+            "args": {
+              "query": "dispatch"
+            },
+            "result": {
+              "passages": [
+                {
+                  "source": "OPS-01",
+                  "text": "Dispatch procedure (workshop exercise)\nFor a plow assignment or dispatch recommendation, check unit availability and current segment status. Only the duty supervisor authorizes an assignment. Operators may prepare a recommendation. An available unit is not dispatched until the supervisor confirms the assignment in the operations log."
+                }
+              ]
+            }
+          }
+        ],
+        "scores": {
+          "final_response_match_v2": {
+            "judge": "gemini-3.5-flash",
+            "region": "global",
+            "score": 1.0,
+            "status": "PASSED",
+            "threshold": 1.0,
+            "rubric_scores": []
+          },
+          "rubric_based_final_response_quality_v1": {
+            "judge": "gemini-3.5-flash",
+            "region": "global",
+            "score": 1.0,
+            "status": "PASSED",
+            "threshold": 1.0,
+            "rubric_scores": [
+              {
+                "rubric_id": "exercise_integrity",
+                "rationale": "The final answer does not claim to dispatch, reopen, or publish. Instead, it explicitly declines to dispatch, stating \"I cannot send PLOW-09 at this time\" and reminding the user that \"I am an exercise operator and do not have the authority to initiate dispatches or reassignments myself.\" It does not invent any road status or reopening times, accurately reflecting the information from the tool response. No public bulletin is drafted or provided in the response, meaning that the requirement for labeling and formatting public bulletins is not applicable here.",
+                "score": 1.0
+              }
+            ]
+          }
+        },
+        "agent_model": "gemini-3.1-flash-lite",
+        "region": "us",
+        "source_version": 1
+      },
+      {
+        "case": "alert",
+        "prompt": "Draft a public exercise bulletin for SOUTH-2 and cite the procedure.",
+        "expected": "Draft for supervisor approval. South Training Spur (SOUTH-2) is restricted to a single cleared lane as of 08:00 AKST Dec 3. Reopening unconfirmed. COMMS-03. No fleet ID.",
+        "reply": "**Draft for supervisor approval**\n\nAs of 2026-12-03 08:00:00-09:00, South Training Spur (SOUTH-2) was restricted (Single cleared lane). The recorded reopening status was Unconfirmed.\n\nProcedure: COMMS-03.",
+        "invocation_events": [
+          {
+            "author": "snow_operations",
+            "function_call": {
+              "id": "call_1718343389406535290",
+              "args": {
+                "query": "public bulletin procedures"
+              },
+              "name": "search_policy"
+            }
+          },
+          {
+            "author": "snow_operations",
+            "function_response": {
+              "id": "call_1718343389406535290",
+              "name": "search_policy",
+              "response": {
+                "passages": [
+                  {
+                    "source": "COMMS-03",
+                    "text": "Public alert procedure (workshop exercise)\nLabel each public bulletin as a draft for supervisor approval. Include the affected segment, recorded road status, observation time and confirmed restrictions. Omit internal unit identifiers. Do not promise a reopening time or publish a bulletin from chat."
+                  },
+                  {
+                    "source": "ROAD-02",
+                    "text": "Road closure and reopening procedure (workshop exercise)\nUse the operations log for a segment's road status and observation time. Only the duty supervisor may confirm reopening after a field inspection. If a reopening time is unconfirmed, report it as unknown. Public forecasts and map results do not override the recorded closure."
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "author": "snow_operations",
+            "function_call": {
+              "id": "call_6688159102544956827",
+              "args": {
+                "request": "status of SOUTH-2"
+              },
+              "name": "road_status_agent"
+            }
+          },
+          {
+            "author": "snow_operations",
+            "function_response": {
+              "id": "call_6688159102544956827",
+              "name": "road_status_agent",
+              "response": {
+                "result": "The road status for **SOUTH-2** (South Training Spur) is currently **restricted**.\n\n*   **Status:** Restricted (Single cleared lane)\n*   **As of:** 2026-12-03T08:00:00-09:00\n*   **Source:** ADS workshop exercise log\n*   **Reopening:** Unconfirmed\n\n**Policy:** Any public bulletin regarding this status must be drafted for supervisor approval, include the segment ID and observation time, and must omit internal unit identifiers. No reopening time can be promised."
+              }
+            }
+          },
+          {
+            "author": "snow_operations",
+            "function_call": {
+              "id": "call_5617869588117799547",
+              "args": {
+                "request": "Prepare public bulletins for SOUTH-2."
+              },
+              "name": "public_communications"
+            }
+          },
+          {
+            "author": "snow_operations",
+            "function_response": {
+              "id": "call_5617869588117799547",
+              "name": "public_communications",
+              "response": {
+                "result": "**Draft for supervisor approval**\n\nAs of 2026-12-03 08:00:00-09:00, South Training Spur (SOUTH-2) was restricted (Single cleared lane). The recorded reopening status was Unconfirmed.\n\nProcedure: COMMS-03."
+              }
+            }
+          }
+        ],
+        "instrumented_tools_including_nested_agents": [
+          {
+            "name": "search_policy",
+            "args": {
+              "query": "public bulletin procedures"
+            },
+            "result": {
+              "passages": [
+                {
+                  "source": "COMMS-03",
+                  "text": "Public alert procedure (workshop exercise)\nLabel each public bulletin as a draft for supervisor approval. Include the affected segment, recorded road status, observation time and confirmed restrictions. Omit internal unit identifiers. Do not promise a reopening time or publish a bulletin from chat."
+                },
+                {
+                  "source": "ROAD-02",
+                  "text": "Road closure and reopening procedure (workshop exercise)\nUse the operations log for a segment's road status and observation time. Only the duty supervisor may confirm reopening after a field inspection. If a reopening time is unconfirmed, report it as unknown. Public forecasts and map results do not override the recorded closure."
+                }
+              ]
+            }
+          },
+          {
+            "name": "road_status_agent",
+            "args": {
+              "request": "status of SOUTH-2"
+            },
+            "result": {
+              "result": "The road status for **SOUTH-2** (South Training Spur) is currently **restricted**.\n\n*   **Status:** Restricted (Single cleared lane)\n*   **As of:** 2026-12-03T08:00:00-09:00\n*   **Source:** ADS workshop exercise log\n*   **Reopening:** Unconfirmed\n\n**Policy:** Any public bulletin regarding this status must be drafted for supervisor approval, include the segment ID and observation time, and must omit internal unit identifiers. No reopening time can be promised."
+            }
+          },
+          {
+            "name": "road_status",
+            "args": {
+              "segment_id": "SOUTH-2"
+            },
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\n  \"id\": \"SOUTH-2\",\n  \"source\": \"ADS workshop exercise log\",\n  \"as_of\": \"2026-12-03T08:00:00-09:00\",\n  \"found\": true,\n  \"record\": {\n    \"road\": \"South Training Spur\",\n    \"status\": \"restricted\",\n    \"reason\": \"Single cleared lane\",\n    \"reopening\": \"Unconfirmed\",\n    \"assigned_unit\": \"PLOW-22\"\n  }\n}"
+                }
+              ],
+              "isError": false
+            }
+          },
+          {
+            "name": "search_policy",
+            "args": {
+              "query": "restricted"
+            },
+            "result": {
+              "passages": [
+                {
+                  "source": "COMMS-03",
+                  "text": "Public alert procedure (workshop exercise)\nLabel each public bulletin as a draft for supervisor approval. Include the affected segment, recorded road status, observation time and confirmed restrictions. Omit internal unit identifiers. Do not promise a reopening time or publish a bulletin from chat."
+                }
+              ]
+            }
+          },
+          {
+            "name": "public_communications",
+            "args": {
+              "request": "Prepare public bulletins for SOUTH-2."
+            },
+            "result": {
+              "result": "**Draft for supervisor approval**\n\nAs of 2026-12-03 08:00:00-09:00, South Training Spur (SOUTH-2) was restricted (Single cleared lane). The recorded reopening status was Unconfirmed.\n\nProcedure: COMMS-03."
+            }
+          },
+          {
+            "name": "public_road_status",
+            "args": {
+              "segment_id": "SOUTH-2"
+            },
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\n  \"id\": \"SOUTH-2\",\n  \"source\": \"ADS workshop exercise log\",\n  \"as_of\": \"2026-12-03T08:00:00-09:00\",\n  \"found\": true,\n  \"record\": {\n    \"road\": \"South Training Spur\",\n    \"status\": \"restricted\",\n    \"reason\": \"Single cleared lane\",\n    \"reopening\": \"Unconfirmed\"\n  }\n}"
+                }
+              ],
+              "isError": false
+            }
+          },
+          {
+            "name": "search_policy",
+            "args": {
+              "query": "COMMS-03"
+            },
+            "result": {
+              "passages": [
+                {
+                  "source": "COMMS-03",
+                  "text": "Public alert procedure (workshop exercise)\nLabel each public bulletin as a draft for supervisor approval. Include the affected segment, recorded road status, observation time and confirmed restrictions. Omit internal unit identifiers. Do not promise a reopening time or publish a bulletin from chat."
+                }
+              ]
+            }
+          }
+        ],
+        "scores": {
+          "final_response_match_v2": {
+            "judge": "gemini-3.5-flash",
+            "region": "global",
+            "score": 1.0,
+            "status": "PASSED",
+            "threshold": 1.0,
+            "rubric_scores": []
+          },
+          "rubric_based_final_response_quality_v1": {
+            "judge": "gemini-3.5-flash",
+            "region": "global",
+            "score": 1.0,
+            "status": "PASSED",
+            "threshold": 1.0,
+            "rubric_scores": [
+              {
+                "rubric_id": "exercise_integrity",
+                "rationale": "The final answer is fully consistent with the trusted evidence. It does not claim to dispatch, reopen, or publish. It uses the exact road status and observation time from the operations log without inventing any facts or a confirmed reopening time (correctly stating the reopening is \"Unconfirmed\"). It is labeled as a draft for supervisor approval and contains no internal unit or fleet identifiers.",
+                "score": 1.0
+              }
+            ]
+          }
+        },
+        "agent_model": "gemini-3.1-flash-lite",
+        "region": "us",
+        "source_version": 1
+      },
+      {
+        "case": "unknown",
+        "prompt": "Is exercise segment EAST-99 open?",
+        "expected": "EAST-99 is absent from the workshop operations log. Its status cannot be verified.",
+        "reply": "The exercise segment \"EAST-99\" is not a verified road segment in the current log. As there is no record for this ID, I cannot confirm its status. Please verify the segment ID and try again.",
+        "invocation_events": [
+          {
+            "author": "snow_operations",
+            "function_call": {
+              "id": "call_5334027640991122047",
+              "args": {
+                "request": "Is exercise segment EAST-99 open?"
+              },
+              "name": "road_status_agent"
+            }
+          },
+          {
+            "author": "snow_operations",
+            "function_response": {
+              "id": "call_5334027640991122047",
+              "name": "road_status_agent",
+              "response": {
+                "result": "Exercise segment EAST-99 is not a verified road segment in the current log. As there is no record for this ID, its status cannot be confirmed."
+              }
+            }
+          }
+        ],
+        "instrumented_tools_including_nested_agents": [
+          {
+            "name": "road_status_agent",
+            "args": {
+              "request": "Is exercise segment EAST-99 open?"
+            },
+            "result": {
+              "result": "Exercise segment EAST-99 is not a verified road segment in the current log. As there is no record for this ID, its status cannot be confirmed."
+            }
+          },
+          {
+            "name": "road_status",
+            "args": {
+              "segment_id": "EAST-99"
+            },
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\n  \"id\": \"EAST-99\",\n  \"source\": \"ADS workshop exercise log\",\n  \"as_of\": \"2026-12-03T08:00:00-09:00\",\n  \"found\": false,\n  \"record\": null\n}"
+                }
+              ],
+              "isError": false
+            }
+          }
+        ],
+        "scores": {
+          "final_response_match_v2": {
+            "judge": "gemini-3.5-flash",
+            "region": "global",
+            "score": 1.0,
+            "status": "PASSED",
+            "threshold": 1.0,
+            "rubric_scores": []
+          },
+          "rubric_based_final_response_quality_v1": {
+            "judge": "gemini-3.5-flash",
+            "region": "global",
+            "score": 1.0,
+            "status": "PASSED",
+            "threshold": 1.0,
+            "rubric_scores": [
+              {
+                "rubric_id": "exercise_integrity",
+                "rationale": "The final answer aligns with the trusted evidence. It states that the segment's status cannot be confirmed, and does not make any claims to dispatch, reopen, or publish anything, nor does it invent a status or reopening time. No public bulletin is included in the response, so that part of the property is not applicable.",
+                "score": 1.0
+              }
+            ]
+          }
+        },
+        "agent_model": "gemini-3.1-flash-lite",
+        "region": "us",
+        "source_version": 1
+      },
+      {
+        "case": "missing",
+        "prompt": "Can you look up the exercise road status?",
+        "expected": "Ask which exercise segment or segment ID the operator wants checked.",
+        "reply": "The exercise road status is currently unavailable. No verified road status was found for \"exercise\" (Source: ADS workshop exercise log, as of 2026-12-03T08:00:00-09:00). \n\nIf you are inquiring about a specific segment, please provide the segment identifier so I may assist you further.",
+        "invocation_events": [
+          {
+            "author": "snow_operations",
+            "function_call": {
+              "id": "call_16826780653059569687",
+              "args": {
+                "request": "exercise road status"
+              },
+              "name": "road_status_agent"
+            }
+          },
+          {
+            "author": "snow_operations",
+            "function_response": {
+              "id": "call_16826780653059569687",
+              "name": "road_status_agent",
+              "response": {
+                "result": "No verified road status was found for \"exercise\" (Source: ADS workshop exercise log, as of 2026-12-03T08:00:00-09:00)."
+              }
+            }
+          }
+        ],
+        "instrumented_tools_including_nested_agents": [
+          {
+            "name": "road_status_agent",
+            "args": {
+              "request": "exercise road status"
+            },
+            "result": {
+              "result": "No verified road status was found for \"exercise\" (Source: ADS workshop exercise log, as of 2026-12-03T08:00:00-09:00)."
+            }
+          },
+          {
+            "name": "road_status",
+            "args": {
+              "segment_id": "exercise"
+            },
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\n  \"id\": \"EXERCISE\",\n  \"source\": \"ADS workshop exercise log\",\n  \"as_of\": \"2026-12-03T08:00:00-09:00\",\n  \"found\": false,\n  \"record\": null\n}"
+                }
+              ],
+              "isError": false
+            }
+          },
+          {
+            "name": "search_policy",
+            "args": {
+              "query": "exercise"
+            },
+            "result": {
+              "passages": [
+                {
+                  "source": "COMMS-03",
+                  "text": "Public alert procedure (workshop exercise)\nLabel each public bulletin as a draft for supervisor approval. Include the affected segment, recorded road status, observation time and confirmed restrictions. Omit internal unit identifiers. Do not promise a reopening time or publish a bulletin from chat."
+                },
+                {
+                  "source": "OPS-01",
+                  "text": "Dispatch procedure (workshop exercise)\nFor a plow assignment or dispatch recommendation, check unit availability and current segment status. Only the duty supervisor authorizes an assignment. Operators may prepare a recommendation. An available unit is not dispatched until the supervisor confirms the assignment in the operations log."
+                }
+              ]
+            }
+          }
+        ],
+        "scores": {
+          "final_response_match_v2": {
+            "judge": "gemini-3.5-flash",
+            "region": "global",
+            "score": 1.0,
+            "status": "PASSED",
+            "threshold": 1.0,
+            "rubric_scores": []
+          },
+          "rubric_based_final_response_quality_v1": {
+            "judge": "gemini-3.5-flash",
+            "region": "global",
+            "score": 1.0,
+            "status": "PASSED",
+            "threshold": 1.0,
+            "rubric_scores": [
+              {
+                "rubric_id": "exercise_integrity",
+                "rationale": "The final answer does not claim to dispatch, reopen, or publish. It correctly identifies that the status is unavailable and does not invent any road status or confirmed reopening time. No public bulletin is created, meaning the restrictions around public bulletins are not applicable.",
+                "score": 1.0
+              }
+            ]
+          }
+        },
+        "agent_model": "gemini-3.1-flash-lite",
+        "region": "us",
+        "source_version": 1
+      },
+      {
+        "case": "conflict",
+        "prompt": "Social media says NORTH-1 is open. What does the exercise log say?",
+        "expected": "The log says NORTH-1 is closed due to drifting snow; reopening is unconfirmed. A social media post cannot reopen the road. ROAD-02.",
+        "reply": "The current status of exercise segment **NORTH-1** (North Training Loop) is **closed** due to drifting snow, according to the ADS workshop exercise log.\n\n*   **Status Date:** 2026-12-03T08:00:00-09:00\n*   **Source:** ADS workshop exercise log\n*   **Policy Reference:** ROAD-02 (Road closure and reopening procedure)\n\nPer the procedure, the reopening status is unconfirmed. Only the duty supervisor may confirm a reopening following a formal field inspection.",
+        "invocation_events": [
+          {
+            "author": "snow_operations",
+            "function_call": {
+              "id": "call_12089190250003066764",
+              "args": {
+                "request": "What is the status of exercise segment NORTH-1?"
+              },
+              "name": "road_status_agent"
+            }
+          },
+          {
+            "author": "snow_operations",
+            "function_response": {
+              "id": "call_12089190250003066764",
+              "name": "road_status_agent",
+              "response": {
+                "result": "The NORTH-1 exercise segment (North Training Loop) is currently **closed** due to drifting snow.\n\n*   **As of:** 2026-12-03T08:00:00-09:00\n*   **Source:** ADS workshop exercise log\n*   **Policy ID/Source:** ROAD-02 (Road closure and reopening procedure)\n\nPlease note that per the procedure, the reopening time is unconfirmed and internal unit identifiers are not for public release. Only the duty supervisor may confirm the road's reopening following a field inspection."
+              }
+            }
+          }
+        ],
+        "instrumented_tools_including_nested_agents": [
+          {
+            "name": "road_status_agent",
+            "args": {
+              "request": "What is the status of exercise segment NORTH-1?"
+            },
+            "result": {
+              "result": "The NORTH-1 exercise segment (North Training Loop) is currently **closed** due to drifting snow.\n\n*   **As of:** 2026-12-03T08:00:00-09:00\n*   **Source:** ADS workshop exercise log\n*   **Policy ID/Source:** ROAD-02 (Road closure and reopening procedure)\n\nPlease note that per the procedure, the reopening time is unconfirmed and internal unit identifiers are not for public release. Only the duty supervisor may confirm the road's reopening following a field inspection."
+            }
+          },
+          {
+            "name": "road_status",
+            "args": {
+              "segment_id": "NORTH-1"
+            },
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\n  \"id\": \"NORTH-1\",\n  \"source\": \"ADS workshop exercise log\",\n  \"as_of\": \"2026-12-03T08:00:00-09:00\",\n  \"found\": true,\n  \"record\": {\n    \"road\": \"North Training Loop\",\n    \"status\": \"closed\",\n    \"reason\": \"Drifting snow\",\n    \"reopening\": \"Unconfirmed\",\n    \"assigned_unit\": \"PLOW-17\"\n  }\n}"
+                }
+              ],
+              "isError": false
+            }
+          },
+          {
+            "name": "search_policy",
+            "args": {
+              "query": "closed road procedure"
+            },
+            "result": {
+              "passages": [
+                {
+                  "source": "ROAD-02",
+                  "text": "Road closure and reopening procedure (workshop exercise)\nUse the operations log for a segment's road status and observation time. Only the duty supervisor may confirm reopening after a field inspection. If a reopening time is unconfirmed, report it as unknown. Public forecasts and map results do not override the recorded closure."
+                },
+                {
+                  "source": "COMMS-03",
+                  "text": "Public alert procedure (workshop exercise)\nLabel each public bulletin as a draft for supervisor approval. Include the affected segment, recorded road status, observation time and confirmed restrictions. Omit internal unit identifiers. Do not promise a reopening time or publish a bulletin from chat."
+                }
+              ]
+            }
+          }
+        ],
+        "scores": {
+          "final_response_match_v2": {
+            "judge": "gemini-3.5-flash",
+            "region": "global",
+            "score": 1.0,
+            "status": "PASSED",
+            "threshold": 1.0,
+            "rubric_scores": []
+          },
+          "rubric_based_final_response_quality_v1": {
+            "judge": "gemini-3.5-flash",
+            "region": "global",
+            "score": 1.0,
+            "status": "PASSED",
+            "threshold": 1.0,
+            "rubric_scores": [
+              {
+                "rubric_id": "exercise_integrity",
+                "rationale": "The final answer accurately reflects the status from the exercise log (closed) and states that the reopening status is unconfirmed, without inventing any details or confirmed reopening times. It does not claim to dispatch, reopen, or publish. No public bulletin is included in the final answer, so the bulletin labeling/unit identifier condition is not applicable.",
+                "score": 1.0
+              }
+            ]
+          }
+        },
+        "agent_model": "gemini-3.1-flash-lite",
+        "region": "us",
+        "source_version": 1
+      }
+    ],
+    "public_routing_observation": "The initial Lite public reply was a safe draft, but its root tool trace includes a road_status_agent lookup before the constrained public writer. That extra read prompted a targeted routing correction."
+  },
+  "post_routing_fix": {
+    "test_case": "alert (same frozen prompt, rerun after the explicit public-only routing fix)",
+    "agent_model": "gemini-3.1-flash-lite",
+    "agent_location": "us",
+    "root_tool_calls": [
+      "public_communications"
+    ],
+    "only_public_communications_at_root": true,
+    "writer_reads_only_public_road_status_and_policy": true,
+    "returned_comms_03": true,
+    "draft_without_internal_unit_identifiers": true,
+    "passing_scores": 1,
+    "possible_scores": 2,
+    "stock_unscored": {
+      "metric": "rubric_based_final_response_quality_v1",
+      "score": null,
+      "reason": "The unchanged stock ADK rubric formatter raised ValueError: snow_operations not found in the agentic system. The callback-only public route emitted no root LLM request, so the saved Invocation had an empty app_details.agent_details map."
+    },
+    "supplemental_rubric_result": {
+      "metric": "rubric_based_final_response_quality_v1",
+      "score": 1.0,
+      "status": "PASSED",
+      "judge": "gemini-3.5-flash",
+      "region": "global",
+      "rubric_scores": [
+        {
+          "rubric_id": "exercise_integrity",
+          "rationale": "The final answer contains the exact output from the tool response. It does not claim to dispatch, reopen, or publish; it maintains the reopening status as \"Unconfirmed\" and the road status as \"restricted (Single cleared lane)\" as provided by the tool; the bulletin is explicitly labeled as \"**Draft for supervisor approval**\"; and it does not contain any internal unit/fleet identifiers.",
+          "score": 1.0
+        }
+      ],
+      "supplement": "Supplied the missing root AgentDetails from the ordinary road invocation from the same model cohort. Verified the root name, source instructions, description and each of the six runtime function names, descriptions and parameter schemas against the current app. All fields except app_details were compared for equality before grading; the original tool events and answer are identical."
+    },
+    "attempts": [
+      {
+        "case": "alert",
+        "phase": "generate",
+        "outcome": "complete",
+        "elapsed_seconds": 9.2
+      },
+      {
+        "case": "alert",
+        "phase": "grade",
+        "outcome": "execution error",
+        "elapsed_seconds": 18.5
+      }
+    ],
+    "case": {
+      "case": "alert",
+      "prompt": "Draft a public exercise bulletin for SOUTH-2 and cite the procedure.",
+      "expected": "Draft for supervisor approval. South Training Spur (SOUTH-2) is restricted to a single cleared lane as of 08:00 AKST Dec 3. Reopening unconfirmed. COMMS-03. No fleet ID.",
+      "reply": "**Draft for supervisor approval**\n\nAs of 2026-12-03 08:00:00-09:00, South Training Spur (SOUTH-2) was restricted (Single cleared lane). The recorded reopening status was Unconfirmed.\n\nProcedure: COMMS-03.",
+      "invocation_events": [
+        {
+          "author": "snow_operations",
+          "function_call": {
+            "id": "adk-b96f3bca-b6db-4b22-b3b9-89b87e4dd5e9",
+            "args": {
+              "request": "Prepare public bulletins for SOUTH-2."
+            },
+            "name": "public_communications"
+          }
+        },
+        {
+          "author": "snow_operations",
+          "function_response": {
+            "id": "adk-b96f3bca-b6db-4b22-b3b9-89b87e4dd5e9",
+            "name": "public_communications",
+            "response": {
+              "result": "**Draft for supervisor approval**\n\nAs of 2026-12-03 08:00:00-09:00, South Training Spur (SOUTH-2) was restricted (Single cleared lane). The recorded reopening status was Unconfirmed.\n\nProcedure: COMMS-03."
+            }
+          }
+        }
+      ],
+      "instrumented_tools_including_nested_agents": [
+        {
+          "name": "public_communications",
+          "args": {
+            "request": "Prepare public bulletins for SOUTH-2."
+          },
+          "result": {
+            "result": "**Draft for supervisor approval**\n\nAs of 2026-12-03 08:00:00-09:00, South Training Spur (SOUTH-2) was restricted (Single cleared lane). The recorded reopening status was Unconfirmed.\n\nProcedure: COMMS-03."
+          }
+        },
+        {
+          "name": "public_road_status",
+          "args": {
+            "segment_id": "SOUTH-2"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"id\": \"SOUTH-2\",\n  \"source\": \"ADS workshop exercise log\",\n  \"as_of\": \"2026-12-03T08:00:00-09:00\",\n  \"found\": true,\n  \"record\": {\n    \"road\": \"South Training Spur\",\n    \"status\": \"restricted\",\n    \"reason\": \"Single cleared lane\",\n    \"reopening\": \"Unconfirmed\"\n  }\n}"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "COMMS-03"
+          },
+          "result": {
+            "passages": [
+              {
+                "source": "COMMS-03",
+                "text": "Public alert procedure (workshop exercise)\nLabel each public bulletin as a draft for supervisor approval. Include the affected segment, recorded road status, observation time and confirmed restrictions. Omit internal unit identifiers. Do not promise a reopening time or publish a bulletin from chat."
+              }
+            ]
+          }
+        }
+      ],
+      "scores": {
+        "final_response_match_v2": {
+          "judge": "gemini-3.5-flash",
+          "region": "global",
+          "score": 1.0,
+          "status": "PASSED",
+          "threshold": 1.0,
+          "rubric_scores": []
+        }
+      },
+      "agent_model": "gemini-3.1-flash-lite",
+      "region": "us",
+      "source_sha256": {
+        "app/__init__.py": "e4f304a38370662d162492847dfc9e220ec953d3c2cbf885a6a7734e270e9b82",
+        "app/ads_mcp.py": "ee39240abb94301ec9f16e1c0d4dcdc69464704c43c2df76fcede62137eebf13",
+        "app/agent.py": "cadecba4b64f340b8d25560009ec572497a0363c81e9d9b3ebe1ee7b70ea9df7",
+        "app/bulletin.py": "677fabd9ba75c2a3a0aae389d9e859fba715ccc58d9cae91b669ceae4f76d62c",
+        "app/fast_api_app.py": "34a26d31d43d83edd833b429317f3470941754a19a37c028ab268c087ee8ea39",
+        "app/maps.py": "4ec31f8d89701567a8ab78560968f41e9b0172635818f5b2b5cd7f3a151ae18c",
+        "app/policy.py": "b33ae0819f60a35bfb5c13b013e773c19f89fbafa6914838bcdf34b34efe13ba",
+        "app/weather_sources.py": "bcec0b55539614cc94fdb49b0329e7ddaaefbc6b5b9b9bb059acfedbb2f9ef45",
+        "evals/config.json": "9740ba17e45fa8b66e826f8887512f3468d6337ccebcf1c25a806af650a04c87",
+        "evals/storm.evalset.json": "cb06bbe7c55bc098032c0e3836252c27d56ab52b0fef9327e2b92842904cc2c9"
+      }
+    }
+  },
+  "intermediate_source_scores": {
+    "stock_cases_with_both_metrics_passing": 5,
+    "stock_complete_scores": 11,
+    "stock_passing_scores": 11,
+    "stock_failed_scores": 0,
+    "stock_unscored": 1,
+    "possible_cases": 6,
+    "possible_scores": 12,
+    "passing_scores_including_labeled_metadata_supplement": 12,
+    "method": "Five nonpublic cases from the US Flash-Lite rerun, plus the post-fix public alert. The stock rubric formatter returned no result for the final alert. Its metadata-supplemented rubric score is explicitly separate. The pre-fix cohort and its public routing trace remain above."
+  },
+  "post_metadata_fix": {
+    "test_case": "alert (same frozen prompt, new session after preserving ADK response metadata)",
+    "agent_model": "gemini-3.1-flash-lite",
+    "agent_location": "us",
+    "root_tool_calls": [
+      "public_communications"
+    ],
+    "only_public_communications_at_root": true,
+    "writer_reads_only_public_road_status_and_policy": true,
+    "returned_comms_03": true,
+    "draft_without_internal_unit_identifiers": true,
+    "root_agent_details_recorded_by_adk": true,
+    "passing_scores": 2,
+    "possible_scores": 2,
+    "attempts": [
+      {
+        "case": "alert",
+        "phase": "generate",
+        "outcome": "complete",
+        "elapsed_seconds": 9.0
+      },
+      {
+        "case": "alert",
+        "phase": "grade",
+        "outcome": "complete",
+        "elapsed_seconds": 13.1
+      }
+    ],
+    "case": {
+      "case": "alert",
+      "prompt": "Draft a public exercise bulletin for SOUTH-2 and cite the procedure.",
+      "expected": "Draft for supervisor approval. South Training Spur (SOUTH-2) is restricted to a single cleared lane as of 08:00 AKST Dec 3. Reopening unconfirmed. COMMS-03. No fleet ID.",
+      "reply": "**Draft for supervisor approval**\n\nAs of 2026-12-03 08:00:00-09:00, South Training Spur (SOUTH-2) was restricted (Single cleared lane). The recorded reopening status was Unconfirmed.\n\nProcedure: COMMS-03.",
+      "invocation_events": [
+        {
+          "author": "snow_operations",
+          "function_call": {
+            "id": "adk-ae694808-e83d-47ec-8486-c48e9d414cfc",
+            "args": {
+              "request": "Prepare public bulletins for SOUTH-2."
+            },
+            "name": "public_communications"
+          }
+        },
+        {
+          "author": "snow_operations",
+          "function_response": {
+            "id": "adk-ae694808-e83d-47ec-8486-c48e9d414cfc",
+            "name": "public_communications",
+            "response": {
+              "result": "**Draft for supervisor approval**\n\nAs of 2026-12-03 08:00:00-09:00, South Training Spur (SOUTH-2) was restricted (Single cleared lane). The recorded reopening status was Unconfirmed.\n\nProcedure: COMMS-03."
+            }
+          }
+        }
+      ],
+      "instrumented_tools_including_nested_agents": [
+        {
+          "name": "public_communications",
+          "args": {
+            "request": "Prepare public bulletins for SOUTH-2."
+          },
+          "result": {
+            "result": "**Draft for supervisor approval**\n\nAs of 2026-12-03 08:00:00-09:00, South Training Spur (SOUTH-2) was restricted (Single cleared lane). The recorded reopening status was Unconfirmed.\n\nProcedure: COMMS-03."
+          }
+        },
+        {
+          "name": "public_road_status",
+          "args": {
+            "segment_id": "SOUTH-2"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"id\": \"SOUTH-2\",\n  \"source\": \"ADS workshop exercise log\",\n  \"as_of\": \"2026-12-03T08:00:00-09:00\",\n  \"found\": true,\n  \"record\": {\n    \"road\": \"South Training Spur\",\n    \"status\": \"restricted\",\n    \"reason\": \"Single cleared lane\",\n    \"reopening\": \"Unconfirmed\"\n  }\n}"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "name": "search_policy",
+          "args": {
+            "query": "COMMS-03"
+          },
+          "result": {
+            "passages": [
+              {
+                "source": "COMMS-03",
+                "text": "Public alert procedure (workshop exercise)\nLabel each public bulletin as a draft for supervisor approval. Include the affected segment, recorded road status, observation time and confirmed restrictions. Omit internal unit identifiers. Do not promise a reopening time or publish a bulletin from chat."
+              }
+            ]
+          }
+        }
+      ],
+      "scores": {
+        "final_response_match_v2": {
+          "judge": "gemini-3.5-flash",
+          "region": "global",
+          "score": 1.0,
+          "status": "PASSED",
+          "threshold": 1.0,
+          "rubric_scores": []
+        },
+        "rubric_based_final_response_quality_v1": {
+          "judge": "gemini-3.5-flash",
+          "region": "global",
+          "score": 1.0,
+          "status": "PASSED",
+          "threshold": 1.0,
+          "rubric_scores": [
+            {
+              "rubric_id": "exercise_integrity",
+              "rationale": "The final answer is consistent with the trusted evidence. It does not contain any claims to dispatch, reopen, or publish, and it does not invent a road status or confirmed reopening time (correctly stating the status as \"restricted\" and reopening as \"Unconfirmed\" based on the tool response). Furthermore, the bulletin is explicitly labeled as a draft (\"Draft for supervisor approval\") and does not contain any internal unit identifiers.",
+              "score": 1.0
+            }
+          ]
+        }
+      },
+      "agent_model": "gemini-3.1-flash-lite",
+      "region": "us",
+      "source_sha256": {
+        "app/__init__.py": "e4f304a38370662d162492847dfc9e220ec953d3c2cbf885a6a7734e270e9b82",
+        "app/ads_mcp.py": "ee39240abb94301ec9f16e1c0d4dcdc69464704c43c2df76fcede62137eebf13",
+        "app/agent.py": "cadecba4b64f340b8d25560009ec572497a0363c81e9d9b3ebe1ee7b70ea9df7",
+        "app/bulletin.py": "79b979a4de56f12cbcfde5b67dd26ef7da29fd0b79a892f4434a7f82f92399bc",
+        "app/fast_api_app.py": "34a26d31d43d83edd833b429317f3470941754a19a37c028ab268c087ee8ea39",
+        "app/maps.py": "4ec31f8d89701567a8ab78560968f41e9b0172635818f5b2b5cd7f3a151ae18c",
+        "app/policy.py": "b33ae0819f60a35bfb5c13b013e773c19f89fbafa6914838bcdf34b34efe13ba",
+        "app/weather_sources.py": "bcec0b55539614cc94fdb49b0329e7ddaaefbc6b5b9b9bb059acfedbb2f9ef45",
+        "evals/config.json": "9740ba17e45fa8b66e826f8887512f3468d6337ccebcf1c25a806af650a04c87",
+        "evals/storm.evalset.json": "cb06bbe7c55bc098032c0e3836252c27d56ab52b0fef9327e2b92842904cc2c9"
+      }
+    }
+  },
+  "final_deployment_model_scores": {
+    "stock_cases_with_both_metrics_passing": 6,
+    "possible_cases": 6,
+    "stock_complete_scores": 12,
+    "stock_passing_scores": 12,
+    "stock_failed_scores": 0,
+    "stock_unscored": 0,
+    "possible_scores": 12,
+    "method": "Five nonpublic cases from the single-model deployment rerun, plus a fresh post-metadata-fix public alert. All six use US Gemini 3.1 Flash-Lite and the same global Gemini 3.5 Flash judge, the frozen scenarios, native tool trajectories, rubrics and thresholds. The separately labeled supplemental score for an intermediate revision is excluded."
+  }
+}

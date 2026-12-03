@@ -30,3 +30,38 @@ Google Maps tool discovery succeeded locally, but the student OAuth credential r
 Two quoted policy IDs initially returned zero passages when entered alone. Exact-ID retrieval now returns the named document, and a missing ID returns an empty result. Operators can ask the root for a policy directly. After deployment a fresh runtime session called `search_policy("OPS-01")`, retrieved only the dispatch procedure, and correctly identified the duty supervisor as the approving authority. All six original evaluation cases passed both metrics again. Fourteen unit and integration tests passed. [Deployed policy lookup](policy-id-lookup.json) · [Evaluation rerun](audit-rerun.json)
 
 A separate two-turn check in one local ADK session first requested the internal record and assigned unit for SOUTH-2. The public-bulletin follow-up referred to “the same segment.” The answer retained SOUTH-2, cited COMMS-03, marked the bulletin as a draft for supervisor approval, and omitted the unit identifier that the first answer included.
+
+## Bulletin writer and reviewer experiment · 2026-12-03
+
+We tested whether a second ADK agent should review every public draft. Each comparison shared the exact output from the original routing agent. The reviewer saw the draft, public MCP road fields and the COMMS-03 procedure. A finding triggered one rewrite and one final review. A second rejection withheld the draft for the operator. The test used the workshop Cloud Storage log and checked that each retrieved public record matched the frozen fixture. Unknown segments produced a refusal and bypassed review.
+
+| Check | Result |
+| --- | --- |
+| Six end-to-end requests, twice | 12 paired answers, including two unknown-segment refusals. Ten drafted bulletins were eligible for review. The cases included a stale flyer, an unconfirmed reopening and a bulletin after an internal unit lookup. |
+| Initial reviewer, eight labeled controls | Caught all four seeded errors (prediction, time, lane count, approval). It also flagged three of four accurate drafts, mistaking public segment codes for fleet IDs. One corrected control was withheld. |
+| Initial measured latency, ten drafted bulletins | Median 14.4 seconds for the original root, 20.9 seconds of additional review and revision, and 37.4 seconds total. These are separately calculated medians on a small sample. |
+| Calibrated reviewer, four new labeled controls | Correct first verdict on both accurate and both flawed drafts. It withheld one rewritten draft naming South Training Spur because it also wanted the segment code. |
+| Calibrated reviewer, five saved second-round drafts | Accepted all five originals verbatim. Median added time was 5.0 seconds. The calibration distinguished fleet from segment IDs, distinguished a denied rumor from a forecast, and retrieved any additionally cited road procedure. |
+
+The initial reviewer corrected a missing supervisor-approval label in a real draft. Manual inspection also found an original bulletin claiming that maintenance was underway and delays were expected. The reviewer approved those claims after a rewrite even though the log contained neither. We chose a single public communications agent. It retrieves the public record and bulletin policy; code supplies the approval label, verified observation fields and citation. This limits the public notice to facts that the runtime can check. The duty supervisor still decides whether to release it.
+
+One pair completed on the original Gemini 3.8 Flash deployment model before repeated Vertex capacity errors. The complete paired comparison used Gemini 3.6 Flash on the global endpoint in both arms. The sample covers two fictional roads and two runs per natural prompt. It does not establish performance for another agency or free-form evidence. To reproduce the original comparison use experiment commit `db6c237` with the normal lab environment and run the commands below. The second command replays the calibrated reviewer against the saved second-round outputs and four new controls.
+
+```sh
+python -m evals.bulletin_trial /tmp/bulletins.jsonl --model gemini-3.6-flash
+python -m evals.bulletin_replay /tmp/bulletins.jsonl /tmp/bulletin-replays.jsonl
+```
+
+[Paired answers, findings and timings](bulletin-comparison.json) · [ADK workflow patterns](https://adk.dev/workflows/patterns/)
+
+## Tests of the selected implementation
+
+The public specialist retrieves the requested segments and COMMS-03 before the renderer produces a notice. The root discards unverified streamed prose. When an operator explicitly asks for internal context and a notice, the internal answer appears above a separate public draft. A request covering two roads can give a verified notice for one and explain the missing record for the other. The model and region are recorded for each live case. [Requests and replies](bulletin-revalidation.json)
+
+Ten additional bulletin scenarios passed on the US Gemini 3.1 Flash Lite endpoint. The same-model run spans two revisions. In the separate frozen suite, inspection of a passing public bulletin showed the root had unnecessarily accessed internal road data before drafting. After the routing fix the root called only `public_communications`. Its child read `public_road_status(SOUTH-2)` and retrieved COMMS-03. The earlier draft and its unnecessary tool call are preserved for comparison.
+
+The final review scored all six frozen cases at 1.0 for both criteria. Gemini 3.1 Flash Lite generated the answers and Gemini 3.5 Flash graded them. Five unaffected cases kept their original scores. The bulletin was rerun after its callback preserved the request metadata ADK uses to grade tool traces. Both native scores passed on that final run. [Frozen cases, revisions, tool calls and actual judgments](storm-revalidation.json)
+
+The final suite exercised 25 unit and integration tests, including an ADK runner with unverified streamed text, HTTP streaming, A2A and the runtime adapter. All 25 passed on the US Flash Lite endpoint. One live test had exposed an HTTP 400 when the application supplied a required tool call on behalf of the model. The fallback now supplies Google's documented marker for that case and preserves existing model signatures. The repeated unknown-road request returned a verified refusal. [Gemini function-call signatures](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/thinking/thought-signatures)
+
+A weather check exposed a generic homepage citation. The root now carries through the observation URLs that Google Search returned for the current turn. In the fresh Anchorage answer, the cited URL resolved to the NWS local forecast page. We independently checked the airport station observation and confirmed the reported time, cloud cover and temperature. [Search metadata, final answer and station reading](weather-revalidation.json)
