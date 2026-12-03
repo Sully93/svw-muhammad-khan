@@ -27,3 +27,9 @@ Check the Events and State views. The initial turn should visit all three specia
 The three turns above ran in a single session on December 3, 2026 using ADK 2.11.0 and Gemini 3.8 Flash. The revised notice led with the pickup cutoff, preserved all four facts, and was returned verbatim after approval.
 
 [Initial draft](evidence/01-draft.jpg) · [Requested revision](evidence/02-revision.jpg) · [Approved notice](evidence/03-approved.jpg)
+
+## ADK references
+
+The root selects the research or revision branch using named edges. [Graph routes](https://adk.dev/graphs/routes/index.md)
+
+The specialists save their outputs under separate session keys so a reviewer can revise a notice across turns. [Session state](https://adk.dev/sessions/state/index.md) · [ADK documentation index](https://adk.dev/llms.txt)
