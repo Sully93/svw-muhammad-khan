@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-03",
+  "interface": "Deployed Agent Runtime streamQuery",
+  "region": "us-central1",
+  "model_location": "global",
+  "agent_model": "gemini-3.6-flash",
+  "registration": {
+    "application": "Harbor Goods Workshop",
+    "agent": "Harbor Goods Support",
+    "state": "ENABLED",
+    "points_to_tested_runtime": true
+  },
+  "turns": [
+    {
+      "role": "user",
+      "text": "My standard item arrived exactly 30 days ago. Is it still returnable, and how is my approved refund paid?"
+    },
+    {
+      "role": "model",
+      "text": "Yes, your standard item is still returnable. Since it arrived 30 calendar days ago, today is day 30, which is the final day of our 30-day return window for standard merchandise.\n\nOnce your return is approved, your refund will be issued to your original payment method within 5–7 business days after inspection."
+    }
+  ]
+}

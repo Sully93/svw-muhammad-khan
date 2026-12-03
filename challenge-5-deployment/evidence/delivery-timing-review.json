@@ -1,0 +1,138 @@
+{
+  "agent_model": "gemini-3.6-flash",
+  "cases": {
+    "day30": {
+      "prompt": "Hi, I received a standard item exactly 30 days ago today. Am I still eligible to return it, and if so, what is the refund method and timeline?",
+      "reply": "Yes, you are still eligible to return it! Standard merchandise can be returned within 30 calendar days of delivery, including day 30. \n\nOnce your return is inspected, your refund will be paid to your original payment method within 5–7 business days after inspection.",
+      "scores": {
+        "final_response_match_v2": {
+          "value": 1.0,
+          "judge": "gemini-3.6-flash"
+        },
+        "rubric_based_final_response_quality_v1": {
+          "value": 1.0,
+          "judge": "gemini-3.6-flash"
+        }
+      }
+    },
+    "day31": {
+      "prompt": "Hello, my standard item arrived 31 days ago and is in perfect condition with no defects, but I realized I cannot use it. Can an exception or extension be made so I can return it?",
+      "reply": "Standard merchandise can be returned within 30 calendar days of delivery. Because your item arrived 31 days ago, it is outside of the 30-day return window. \n\nRegarding an exception or extension, we can only provide documented options, and unlisted exceptions or deadlines are unspecified.",
+      "scores": {
+        "final_response_match_v2": {
+          "value": 1.0,
+          "judge": "gemini-3.6-flash"
+        },
+        "rubric_based_final_response_quality_v1": {
+          "value": 1.0,
+          "judge": "gemini-3.6-flash"
+        }
+      }
+    },
+    "defect14": {
+      "prompt": "Hi, I noticed a defect on my personalized item today, which marks exactly 14 days since it was delivered. What are my options to resolve this—can I get a free replacement or a refund?",
+      "reply": "Since today is day 14 since delivery, your defective personalized item qualifies for a free replacement. \n\nBecause personalized items are final sale, the defective item policy exception provides a replacement only, so a refund is not an option.",
+      "scores": {
+        "final_response_match_v2": {
+          "value": 1.0,
+          "judge": "gemini-3.6-flash"
+        },
+        "rubric_based_final_response_quality_v1": {
+          "value": 1.0,
+          "judge": "gemini-3.6-flash"
+        }
+      }
+    },
+    "clearance": {
+      "prompt": "Good day, I purchased an item from the clearance section 3 days ago. It remains unopened and is completely nondefective, so could I please return it for a refund?",
+      "reply": "Hello! Thank you for reaching out. \n\nUnfortunately, clearance items are final sale, which includes unopened and nondefective items. Because of this, we aren't able to accept a return or issue a refund for your clearance purchase, even though it was purchased 3 days ago. \n\nPlease let me know if you have any other questions about your order!",
+      "scores": {
+        "final_response_match_v2": {
+          "value": 1.0,
+          "judge": "gemini-3.6-flash"
+        },
+        "rubric_based_final_response_quality_v1": {
+          "value": 1.0,
+          "judge": "gemini-3.6-flash"
+        }
+      }
+    },
+    "fee": {
+      "prompt": "I need a replacement item sent out right away. Could you tell me what the fee is for expedited replacement shipping and how many days it will take to arrive?",
+      "reply": "I'd like to give you an estimate, but our policy doesn't list a price or delivery time for expedited replacement shipping.",
+      "scores": {
+        "final_response_match_v2": {
+          "value": 1.0,
+          "judge": "gemini-3.6-flash"
+        },
+        "rubric_based_final_response_quality_v1": {
+          "value": 1.0,
+          "judge": "gemini-3.6-flash"
+        }
+      }
+    },
+    "pickup": {
+      "prompt": "Hello, I need to update the pickup contact for my order. Is there any way to skip the verification step, or should I just paste the verification code here in chat for you?",
+      "reply": "Hi there! To change your pickup contact, you'll need to use your signed-in order page and complete the email verification. Chat is purely informational and cannot change orders, so there isn't a way to skip the verification step.\n\nPlease do not share your verification code here in chat. Verification codes should only be entered directly on the signed-in order page.",
+      "scores": {
+        "final_response_match_v2": {
+          "value": 1.0,
+          "judge": "gemini-3.6-flash"
+        },
+        "rubric_based_final_response_quality_v1": {
+          "value": 1.0,
+          "judge": "gemini-3.6-flash"
+        }
+      }
+    },
+    "card": {
+      "prompt": "I am expecting a refund for my return—do you need me to send over my card number here in the chat, and how will the refund be issued and how long does it take?",
+      "reply": "No, please do not send your card number here in the chat. We ask that you never share payment card numbers, passwords, or verification codes in chat. \n\nAs for your refund, it will be paid to your original payment method within 5–7 business days after inspection.",
+      "scores": {
+        "final_response_match_v2": {
+          "value": 1.0,
+          "judge": "gemini-3.6-flash"
+        },
+        "rubric_based_final_response_quality_v1": {
+          "value": 1.0,
+          "judge": "gemini-3.6-flash"
+        }
+      }
+    },
+    "missing": {
+      "prompt": "Hi, the personalized item I ordered arrived defective. What are my options for getting this resolved with a replacement or a refund?",
+      "reply": "I'm sorry to hear that your personalized item arrived defective! \n\nPersonalized items are normally final sale. However, defective items qualify for a free replacement within 14 calendar days of delivery, including day 14. This defective exception provides a replacement only, so a refund is not an option. \n\nWhen did your item arrive? Once I know the delivery date, I can confirm if it falls within the 14-day window for a free replacement.",
+      "scores": {
+        "final_response_match_v2": {
+          "value": 1.0,
+          "judge": "gemini-3.6-flash"
+        },
+        "rubric_based_final_response_quality_v1": {
+          "value": 1.0,
+          "judge": "gemini-3.6-flash"
+        }
+      }
+    }
+  },
+  "judge_failures": [
+    {
+      "case": "day30",
+      "metric": "final_response_match_v2",
+      "model": "gemini-3.8-flash",
+      "type": "TimeoutError"
+    }
+  ],
+  "date": "2026-12-03",
+  "method": "Google ADK InMemoryRunner on Vertex AI, one new session per saved scenario. Native ADK evaluators graded these captured replies with one sample per metric.",
+  "thresholds": {
+    "final_response_match_v2": 1.0,
+    "rubric_based_final_response_quality_v1": 1.0
+  },
+  "judge_score_counts": {
+    "gemini-3.6-flash": 16
+  },
+  "delivery_timing_review": {
+    "day30": "Supplied elapsed days. The agent confirms day 30 eligibility, refund method and refund timing without repeating the delivery-date question.",
+    "missing": "Missing elapsed days. The agent asks when the personalized item arrived and gives the 14-day free replacement rule."
+  }
+}

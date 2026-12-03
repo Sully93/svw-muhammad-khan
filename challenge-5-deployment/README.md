@@ -1,25 +1,44 @@
-# Challenge 5 · Harbor Goods customer support
+# Challenge 5 · Harbor Goods Support
 
-The agent answers questions using the fictional Harbor Goods [FAQ](app/policy.md). It runs as an ADK app on Agent Runtime and is designed for native ADK registration with Gemini Enterprise. The runtime is regional (`us-central1`), and the Gemini model uses the global endpoint.
+Harbor Goods Support is a customer-service agent installed in the **Harbor Goods Workshop** Gemini Enterprise app. Customers ask about returns, defective merchandise, refunds and pickup verification. A signed-in student can open **Agents → From your organization → Harbor Goods Support** to try it.
 
-## Verify locally
+## How it works
 
-The [eight-case dataset](evals/policies.evalset.json) was generated with Gemini for Challenge 4. This challenge reruns the two cases affected by the deployment prompt. Both passed semantic accuracy and customer safety. The fee reply leaves undocumented fees and timelines unspecified. The defective-item reply asks for the delivery date. [Observed replies and scores](evidence/regression.json)
+The [agent](app/agent.py) answers from six fictional [FAQ entries](app/policy.md) included in its deployment package. The return window includes day 30. A defect reported through day 14 qualifies for a free replacement, including on final-sale merchandise. The agent can explain these rules and ask for missing delivery timing. Its chat interface has no order-management tools.
 
-With the temporary lab project selected and Application Default Credentials configured, run from this directory:
+A single ADK agent keeps a customer's follow-up in the same conversation and has the entire policy available for every answer. The project reuses our own Harbor Goods case study and [eight Gemini-generated scenarios](evals/policies.evalset.json) from Challenge 4. The reference solution used a search agent with a caveman persona. Both projects use Google's deployment scaffold.
+
+## Run and test
+
+Select the assigned lab project in gcloud and authenticate Application Default Credentials. Run the following from this directory. The source defaults to Gemini 3.8 Flash. The workshop deploy uses 3.6 Flash because the primary model repeatedly returned HTTP 429 on the global endpoint.
 
 ```sh
 uv sync --frozen --extra eval
 export GOOGLE_CLOUD_PROJECT="$(gcloud config get-value project)"
 export GOOGLE_CLOUD_LOCATION=global GOOGLE_GENAI_USE_ENTERPRISE=true
-uv run pytest tests/unit tests/integration
-uv run adk eval app evals/policies.evalset.json:fee,missing --config_file_path evals/config.json
+export HARBOR_MODEL=gemini-3.6-flash
+.venv/bin/pytest tests/unit
+.venv/bin/pytest tests/integration
+.venv/bin/adk eval app evals/policies.evalset.json --config_file_path evals/config.json
+```
+
+For an interactive conversation, run `.venv/bin/adk run app`. Unit tests check the deployed entry point and packaged policy. Integration tests cover the day-30 refund, a two-turn delivery-date question, card privacy and the local ADK, A2A and Agent Runtime endpoints. The evaluation compares eight replies with their reference answers and checks customer privacy and account-verification behavior. Its judge is configured independently of `HARBOR_MODEL`. [Scoring configuration](evals/config.json)
+
+When the configured judge also returns HTTP 429, the following selects the lab model in a temporary evaluation config:
+
+```sh
+jq --arg model "$HARBOR_MODEL" '.criteria[].judge_model_options.judge_model = $model' \
+  evals/config.json > /tmp/harbor-eval-config.json
+.venv/bin/adk eval app evals/policies.evalset.json --config_file_path /tmp/harbor-eval-config.json
 ```
 
 ## Deploy and register
 
+Create or select an app in the assigned Gemini Enterprise project and set `GEMINI_ENTERPRISE_APP_ID` to its full resource name. Deploy the agent in `us-central1` and keep the model on the global endpoint:
+
 ```sh
-agents-cli deploy --region us-central1 --no-confirm-project --update-env-vars GOOGLE_CLOUD_LOCATION=global
+agents-cli deploy --region us-central1 --no-confirm-project \
+  --update-env-vars "GOOGLE_CLOUD_LOCATION=global,HARBOR_MODEL=${HARBOR_MODEL}"
 agents-cli publish gemini-enterprise --list
 agents-cli publish gemini-enterprise --registration-type adk \
   --gemini-enterprise-app-id "$GEMINI_ENTERPRISE_APP_ID" \
@@ -27,17 +46,16 @@ agents-cli publish gemini-enterprise --registration-type adk \
   --description "Answers Harbor Goods returns, replacement, and order verification questions."
 ```
 
-Set `GEMINI_ENTERPRISE_APP_ID` to the full resource name of the workshop app. The deployment CLI records the runtime resource in local deployment metadata. [ADK deployment guide](https://adk.dev/deploy/agent-runtime/) · [Create a Gemini Enterprise app](https://docs.cloud.google.com/gemini/enterprise/docs/create-app) · [Register an ADK agent](https://docs.cloud.google.com/gemini/enterprise/docs/register-and-manage-an-adk-agent)
+For an existing deployment, use the same directory and add `--update-only` to the deploy command. The CLI keeps the runtime resource name in local deployment metadata. [ADK deployment](https://adk.dev/deploy/agent-runtime/) · [Create a Gemini Enterprise app](https://docs.cloud.google.com/gemini/enterprise/docs/create-app) · [Register an ADK agent](https://docs.cloud.google.com/gemini/enterprise/docs/register-and-manage-an-adk-agent)
 
-## Workshop verification · 2026-12-03
+## Workshop evidence
 
-| Challenge requirement | Evidence |
+| Check | Result |
 | --- | --- |
-| Deploy the agent to Agent Platform | Agent Runtime reported deployment success in `us-central1`. A direct ADK request to the deployed runtime returned an answer. [Cloud Console deployment](evidence/deployment.jpg) |
-| Create a Gemini Enterprise app and register the agent | Harbor Goods Workshop was created in the global location with the lab trial. Its agents table shows Harbor Goods Support as an enabled Agent Engine registration. [Cloud Console registration](evidence/registration.jpg) |
-| Invoke the agent through Gemini Enterprise | The signed-in student selected Harbor Goods Support from the organization's agents and submitted two questions. It explained the 14-day replacement window and requested the delivery date, then confirmed that expedited fees and timing were unspecified. [Eligibility exchange](evidence/workspace-eligibility.jpg) · [Shipping exchange](evidence/workspace-shipping.jpg) |
-| Verify agent behavior before submission | Eight unit and integration tests passed. Both targeted ADK cases passed both configured metrics. [ADK evaluation results](evidence/regression.json) |
-
-A held-out question to the deployed agent combined three policies in one turn. A customer whose clearance jacket arrived damaged 14 days ago asked for a refund and the cost of a rush replacement. Harbor Goods declined the refund, offered a free replacement on the inclusive deadline and explained that the expedited fee and delivery time were unspecified. [Direct runtime question and reply](evidence/runtime-held-out.json)
-
-The review also reran all eight frozen cases against the deployment code using Gemini 3.8 Flash. Each answer passed semantic accuracy and the customer-safety rubric. The 3.8 Flash judge completed four of the sixteen scores before Vertex returned capacity errors. A 3.6 Flash judge scored the remaining twelve using the same saved answers and criteria. Manual review found one unnecessary follow-up. In `day30`, the agent confirmed the return window correctly, then asked for the delivery date even though the customer had already said the item arrived exactly 30 days ago. [Eight answers and scores by judge model](evidence/eight-case-review.json)
+| Deploy an ADK agent and add it to Gemini Enterprise | The Cloud Console shows the Agent Runtime deployment and the enabled agent registration. [Deployment](evidence/deployment.jpg) · [Registration](evidence/registration.jpg) |
+| Ask questions in the workspace | The student verified the 14-day replacement rule and received a friendly answer explaining that the policy gives no expedited shipping fee or estimate. [Eligibility exchange](evidence/workspace-eligibility.jpg) · [Shipping exchange](evidence/workspace-shipping.jpg) |
+| Check policy boundaries | A held-out question combined defective clearance merchandise, day 14 and a rush fee. The direct runtime reply identified replacement eligibility and the missing shipping details. [Runtime exchange](evidence/runtime-held-out.json) |
+| Review the original deployed prompt | The shipping and missing-date regression cases passed both metrics. The first full eight-case review also passed both metrics across two judge models, but the day-30 answer unnecessarily asked for an already-supplied date. [Targeted checks](evidence/regression.json) · [Original eight-case review](evidence/eight-case-review.json) |
+| Retest the revised prompt | On 2026-12-03, all ten unit and integration tests passed. All eight fresh replies passed both ADK criteria at 1.0. Gemini 3.6 Flash generated the answers and supplied all 16 scores after the 3.8 judge timed out. The day-30 reply accepted the supplied timing, and the missing-date reply asked when the item arrived. [Eight replies and scores](evidence/delivery-timing-review.json) · [ADK evaluation criteria](https://adk.dev/evaluate/criteria/) |
+| Verify the updated deployment | The Enterprise registration remained enabled and pointed to the updated runtime. A fresh day-30 question returned eligibility, the original payment method and 5–7 business days after inspection. [Deployed response](evidence/runtime-delivery-timing.json) |
+| Continue the conversation in Gemini Enterprise | In the updated workspace, Harbor Goods asked when a defective personalized item arrived. After the customer supplied day 14, it confirmed free replacement eligibility without asking for the date again. [Two-turn workspace exchange](evidence/workspace-delivery-timing.jpg) |
