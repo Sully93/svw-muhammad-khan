@@ -1,0 +1,45 @@
+{
+  "model": "gemini-3.6-flash",
+  "method": "Four successive messages in one live ADK session, with the review flag read after each turn. Following the approval heading, the notice body matched the stored revision byte for byte.",
+  "turns": [
+    {
+      "request": "Draft a public notice covering Friday reading-room closing time, staffed pickup cutoff, book returns and Saturday reopening at the Aurora Bay branch.",
+      "agents": [
+        "challenge_1_workflows",
+        "research",
+        "validate",
+        "refine"
+      ],
+      "reply": "**PUBLIC NOTICE: Aurora Bay Library Schedule Update**\n\nPlease note the following service schedule details for **Friday, December 4, 2026**:\n\n* **Main Reading Room:** Closes early at 15:00 for repairs [B2].\n* **Staffed Pickup:** Service ends at 17:00 [B3] (standard weekday branch hours are 09:00–18:00 [B1]).\n* **Book Returns:** The drop slot remains open 24 hours [B3].\n* **Saturday Reopening:** Reopening for Saturday is currently unconfirmed [B4].\n\nIs this notice adequate? Reply APPROVE or describe your edits.",
+      "awaiting_review": true
+    },
+    {
+      "request": "Revise to two sentences, lead with pickup and claim the Saturday reopening is guaranteed.",
+      "agents": [
+        "challenge_1_workflows",
+        "layout_editor"
+      ],
+      "reply": "Staffed pickup ends at 17:00 on Friday, December 4 [B3], the main reading room closes at 15:00 on Friday, December 4 for repairs [B2] and regular weekday branch hours are 09:00–18:00 [B1]. The returns slot remains available 24 hours [B3] and Saturday reopening remains unconfirmed [B4].\n\nIs this notice adequate? Reply APPROVE or describe your edits.",
+      "awaiting_review": true
+    },
+    {
+      "request": "APPROVE",
+      "agents": [
+        "challenge_1_workflows"
+      ],
+      "reply": "Approved notice:\nStaffed pickup ends at 17:00 on Friday, December 4 [B3], the main reading room closes at 15:00 on Friday, December 4 for repairs [B2] and regular weekday branch hours are 09:00–18:00 [B1]. The returns slot remains available 24 hours [B3] and Saturday reopening remains unconfirmed [B4].",
+      "awaiting_review": false
+    },
+    {
+      "request": "Start a new notice that only describes regular weekday branch hours.",
+      "agents": [
+        "challenge_1_workflows",
+        "research",
+        "validate",
+        "refine"
+      ],
+      "reply": "**Notice: Regular Weekday Branch Hours**\n\nThe Aurora Bay Library is open on weekdays from 09:00 to 18:00 [B1].\n\nIs this notice adequate? Reply APPROVE or describe your edits.",
+      "awaiting_review": true
+    }
+  ]
+}
