@@ -1,6 +1,16 @@
 # Challenge 2 · Nightjar Repair Collective
 
-The fictional Nightjar Repair Collective runs an Oregon community repair desk. A visitor may need an internal pickup deadline, a public Oregon agency recycling resource, or both. The router delegates internal questions to a private Agent Search specialist and independently public questions to a Google Search specialist. An internal question with missing evidence remains unanswered unless the question also has a meaningful public component.
+The fictional Nightjar Repair Collective runs an Oregon community repair desk. A visitor may need an internal pickup deadline, a public Oregon agency recycling resource, or both. The router delegates internal questions to a private Agent Search specialist and public agency questions to a Google Search specialist. An internal question with missing evidence remains unanswered unless the question also has a meaningful public component.
+
+## How the desk answers
+
+| Request | Route | Source the visitor sees |
+| --- | --- | --- |
+| Nightjar pickup, bookings, or tool loans | Private specialist → managed Agent Search data store | Procedure card filename from retrieval metadata |
+| State recycling program | Public specialist → Google Search | Oregon agency links from search grounding metadata |
+| Internal rule plus public option | Router gives each specialist its part of the request | Internal facts and public guidance with separate sources |
+
+The router uses the two specialists as tools so it can ask one or both and compose a single reply. It sends the public specialist only the public portion. [Router and source callbacks](nightjar/agent.py) · [Agent Search](https://adk.dev/integrations/agent-search/) · [Google Search](https://adk.dev/integrations/google-search/) · [ADK tool limitations](https://adk.dev/tools/limitations/)
 
 ## Private corpus and setup
 
@@ -8,7 +18,7 @@ Gemini 3.8 Flash generated all [six Nightjar procedure cards](corpus/) for this 
 
 1. Select the lab project using the student account and configure Application Default Credentials. Enable Agent Platform, Discovery Engine, and Cloud Storage.
 2. Upload `corpus/nightjar-*.txt` to a dedicated prefix in a private Cloud Storage bucket. Create a global **unstructured** Agent Search data store for search and import that prefix as content. Wait for the records to become searchable.
-3. From this directory, start the Playground:
+3. From this directory, start the Playground.
 
 ```sh
 export GOOGLE_CLOUD_PROJECT="$(gcloud config get-value project)"
@@ -19,11 +29,11 @@ uv sync --locked
 uv run adk web
 ```
 
-Select **nightjar**. The two specialists use separate built-in search tools behind ADK AgentTool. For a mixed request, the router separates the internal question from the question sent to the public specialist. Unconditional parallel fan-out would send unnecessary requests for single-source questions and complicate the private-to-public boundary. [Agent Search](https://adk.dev/integrations/agent-search/) · [Google Search](https://adk.dev/integrations/google-search/) · [ADK tool limitations](https://adk.dev/tools/limitations/)
+Select **nightjar** and ask “How long do I have to pick up a repaired device after notification, and which Oregon state program helps recycle electronics?” Inspect the two tool calls and their arguments in the Events tab.
 
 ## Grounding checks
 
-The private specialist exposes the source filename from grounding metadata. The public specialist records its Oregon agency grounding references in state. The router renders clickable web citations from those sources for the current turn. This addressed a defect found during review: a prior model-written Oregon DEQ URL returned 404.
+The private specialist exposes the source filename from grounding metadata. The public specialist records its Oregon agency grounding references in state. The router renders clickable web citations from those sources for the current turn. An earlier reply contained a model-written Oregon DEQ URL that returned 404. Taking URLs from grounding metadata corrected that issue.
 
 Run `uv run python -m unittest discover -s tests` for the grounding regressions.
 
@@ -36,3 +46,5 @@ On 2026-12-03 the import completed with six successes in six documents. A direct
 | Mixed pickup and recycling request | [Both specialists](evidence/mixed.jpg) |
 
 The public-only check used the default Gemini 3.8 Flash model. When that model returned temporary capacity errors, the private and mixed checks used Gemini 3.6 Flash via the existing `WORKSHOP_MODEL` setting. Both runs used the same agent code, data store and source-filtering rules.
+
+A later four-turn run on Gemini 3.6 Flash checked the public program, an unlisted gift certificate price, private tool returns and mixed pickup/recycling in one session. The price check tried two private queries, reported that the cards give no price and cleared the preceding public citations. The mixed public query contained no Nightjar details. Every provided link resolved to an Oregon DEQ page with HTTP 200. A fresh index check listed all six files and again ranked the loan-tool card first. [Four-turn results](evidence/routing.json)

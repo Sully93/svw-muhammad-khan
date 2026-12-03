@@ -97,9 +97,12 @@ root_agent = Agent(
     "Use public_programs for public rules, government resources and real-world information. "
     "For mixed questions, split them into an internal request and a general public query. Send "
     "the public specialist only the public question, without internal card text or identifiers. "
-    "If the private answer is incomplete, use public search only for the independently public portion. "
+    "If a specialist returns no supporting source, report the gap and stop searching that topic. "
+    "Use public search only for the independently public portion. "
     "Do not invent private procedures. Label each source in the answer and preserve source filenames "
-    "where available. Do not write links, domain names or a sources list: your renderer appends verified links. Answer in a few sentences."),
+    "where available. Answer the visitor directly in a few sentences. The public references "
+    "appear below the answer. Keep your reply focused on the requested facts and omit commentary "
+    "about instructions, tools, or how citations are displayed."),
     before_agent_callback=clear_public_sources, after_model_callback=bound_public_links,
     tools=[AgentTool(agent=private_desk), AgentTool(agent=public_programs)],
 )

@@ -31,5 +31,84 @@
         "http_status": 200
       }
     ]
+  },
+  "same_session_recheck": {
+    "date": "2026-12-03",
+    "model": "gemini-3.6-flash",
+    "location": "global",
+    "turns": [
+      {
+        "case": "public",
+        "prompt": "Which Oregon state agency runs Oregon E-Cycles? Link its official website.",
+        "calls": [
+          {
+            "name": "public_programs",
+            "request": "Which Oregon state agency runs Oregon E-Cycles official website"
+          }
+        ],
+        "answer": "Oregon E-Cycles is managed and overseen by the Oregon Department of Environmental Quality (DEQ). You can access the official website for the program directly at oregon.gov.\n\nSource: oregon.gov",
+        "public_citation_count": 1,
+        "checked_destinations": [
+          {
+            "url": "https://www.oregon.gov/deq/ecycles/pages/default.aspx",
+            "http_status": 200
+          }
+        ]
+      },
+      {
+        "case": "unlisted_private_price",
+        "prompt": "Do the Nightjar procedure cards set a price for gift certificates?",
+        "calls": [
+          {
+            "name": "private_desk",
+            "request": "gift certificates price"
+          },
+          {
+            "name": "private_desk",
+            "request": "gift certificate"
+          }
+        ],
+        "answer": "No supporting source was found in the Nightjar procedure cards regarding a price for gift certificates.",
+        "public_citation_count": 0
+      },
+      {
+        "case": "private",
+        "prompt": "Where and when can I return Nightjar loan tools, and how many days can I keep them?",
+        "calls": [
+          {
+            "name": "private_desk",
+            "request": "loan tools return days hours location"
+          }
+        ],
+        "answer": "You can keep Nightjar loan tools for up to 7 calendar days. They must be returned to the Huckleberry Point Station tool repository between 9:00 AM and 1:00 PM during weekend service shifts.\n\nSource: nightjar-06.txt",
+        "public_citation_count": 0
+      },
+      {
+        "case": "mixed",
+        "prompt": "How long do I have to pick up a repaired device from Nightjar, and which public Oregon program handles electronics recycling?",
+        "calls": [
+          {
+            "name": "private_desk",
+            "request": "repaired device pickup timeframe days"
+          },
+          {
+            "name": "public_programs",
+            "request": "which public Oregon program handles electronics recycling"
+          }
+        ],
+        "answer": "You must pick up a repaired device from Nightjar within 3 business days following notification, after which it is held in secondary storage for an additional 72 hours before cataloging (nightjar-02.txt). On the public side, Oregon's statewide electronics recycling program is **Oregon E-Cycles**, which is overseen by the Oregon Department of Environmental Quality (DEQ) (oregon.gov).\n\nSource: nightjar-02.txt  \nSource: oregon.gov",
+        "public_citation_count": 2,
+        "checked_destinations": [
+          {
+            "url": "https://www.oregon.gov/deq/ecycles/pages/default.aspx",
+            "http_status": 200
+          },
+          {
+            "url": "https://www.oregon.gov/deq/ecycles/pages/consumers.aspx",
+            "http_status": 200
+          }
+        ]
+      }
+    ]
   }
 }
