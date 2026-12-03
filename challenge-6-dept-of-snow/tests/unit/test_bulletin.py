@@ -109,14 +109,18 @@ def test_public_only_root_blocks_internal_lookups_before_adk_executes_them():
     internal = types.Part.from_function_call(name="road_status_agent", args={"request": "Get the assigned unit"})
     public = types.Part.from_function_call(name="public_communications", args={"request": "SOUTH-2"})
     for plan in [[internal], [internal, public]]:
-        llm = LlmResponse(content=types.Content(role="model", parts=plan))
-        calls = bulletin.root_public_output(root_context(prompt), llm).content.parts
+        llm = LlmResponse(content=types.Content(role="model", parts=plan), custom_metadata={"trace": "request"})
+        routed = bulletin.root_public_output(root_context(prompt), llm)
+        assert routed.custom_metadata == {"trace": "request"}
+        calls = routed.content.parts
         assert [p.function_call.name for p in calls] == ["public_communications"]
         assert calls[0].thought_signature == bulletin.APPLICATION_SIGNATURE
     observed = bulletin.render(ROAD, True)
     ctx = root_context(prompt, [event([tool_result("public_communications", observed)])])
-    llm = LlmResponse(content=types.Content(role="model", parts=[internal]))
-    assert bulletin.content_text(bulletin.root_public_output(ctx, llm).content) == observed
+    llm = LlmResponse(content=types.Content(role="model", parts=[internal]), custom_metadata={"trace": "final"})
+    final = bulletin.root_public_output(ctx, llm)
+    assert final.custom_metadata == {"trace": "final"}
+    assert bulletin.content_text(final.content) == observed
 
 
 def test_adk_runner_suppresses_sse_prose_and_delivers_the_current_tool_result():

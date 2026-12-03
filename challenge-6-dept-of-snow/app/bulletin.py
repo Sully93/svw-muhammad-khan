@@ -96,21 +96,25 @@ def render(record, has_policy, expected=None):
     )
 
 
-def response(text):
-    return LlmResponse(content=types.Content(role="model", parts=[types.Part(text=text)]))
+def response(text, original=None):
+    content = types.Content(role="model", parts=[types.Part(text=text)])
+    if original is not None:
+        # Keep the ADK request metadata used by tracing and native evaluations.
+        return original.model_copy(update={"content": content})
+    return LlmResponse(content=content)
 
 
-def from_sources(state):
+def from_sources(state, original=None):
     records = state.get(RECORDS) or {}
     texts = [render(records.get(key), state.get(POLICY), key) for key in state.get(WANTED, [])]
-    return response("\n\n".join(texts) if texts else render(None, False))
+    return response("\n\n".join(texts) if texts else render(None, False), original)
 
 
 def public_writer_output(callback_context, llm_response):
     parts = llm_response.content.parts or [] if llm_response.content else []
     if any(p.function_call for p in parts):
         return None
-    return from_sources(callback_context.state)
+    return from_sources(callback_context.state, llm_response)
 
 
 def public_call(request):
@@ -149,7 +153,7 @@ def root_public_output(callback_context, llm_response):
                 if wanted:
                     break
     if not wanted:
-        return response("Which exercise road segment should I use for the public bulletin?")
+        return response("Which exercise road segment should I use for the public bulletin?", llm_response)
     request = {"request": "Prepare public bulletins for " + ", ".join(wanted) + "."}
     other_tasks = " ".join(clause for clause in clauses if clause not in public_clauses)
     public_only = explicit and not any(pattern.search(other_tasks) for pattern in OPERATOR_TASKS.values())
@@ -171,7 +175,7 @@ def root_public_output(callback_context, llm_response):
             kept.append(part)
         return llm_response.model_copy(update={"content": types.Content(role="model", parts=kept)})
     if not public_results and not llm_response.error_code:
-        return LlmResponse(content=types.Content(role="model", parts=[public_call(request)]))
+        return llm_response.model_copy(update={"content": types.Content(role="model", parts=[public_call(request)])})
     drafts = []
     for result in public_results:
         draft = (result.response or {}).get("result")
@@ -204,5 +208,5 @@ def root_public_output(callback_context, llm_response):
         operator_sections.append(f"**Operator context · {LABELS[name]}**\n\n{body}")
     public = "\n\n".join(dict.fromkeys(drafts))
     if operator_sections:
-        return response("\n\n".join(operator_sections) + "\n\n---\n\n" + public)
-    return response(public)
+        return response("\n\n".join(operator_sections) + "\n\n---\n\n" + public, llm_response)
+    return response(public, llm_response)
