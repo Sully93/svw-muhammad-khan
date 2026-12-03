@@ -1,0 +1,6 @@
+[project]
+name = "challenge-1-workflows"
+version = "0.1.0"
+description = "Research, fact-check and refine public library notices with ADK."
+requires-python = ">=3.11,<3.14"
+dependencies = ["google-adk[gcp]==2.11.0"]

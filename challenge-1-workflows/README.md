@@ -1,0 +1,29 @@
+# Challenge 1 · Library service notices
+
+A librarian asks for a public notice based on a fictional Aurora Bay branch bulletin. The ADK root workflow routes a new request through research, validation, and refinement. Each specialist writes its result to shared session state. During review, feedback returns to the writer with the original fact check. Approval returns the latest notice and allows a new request in the same session.
+
+## Run in Agent Playground
+
+Use the workshop student account and its assigned project for both gcloud and Application Default Credentials. If using an isolated gcloud configuration, export its CLOUDSDK_CONFIG in the same shell.
+
+```sh
+export GOOGLE_CLOUD_PROJECT="$(gcloud config get-value project)"
+export GOOGLE_CLOUD_LOCATION=global
+export GOOGLE_GENAI_USE_VERTEXAI=true
+uv sync --locked
+uv run adk web
+```
+
+Open the local Playground URL, select **app**, and send these three turns in one session.
+
+1. “Draft a Friday service notice covering reading room hours, staffed pickup, returns and Saturday reopening.”
+2. “Shorten it to two sentences and lead with staffed pickup.”
+3. “APPROVE”
+
+Check the Events and State views. The initial turn should visit all three specialists. The revision should revisit only the writer. Approval should return the latest draft verbatim. Bulletin entries B2–B4 distinguish the 15:00 reading room closure, 17:00 pickup cutoff, round-the-clock returns, and unconfirmed Saturday reopening.
+
+## Playground evidence
+
+The three turns above ran in a single session on December 3, 2026 using ADK 2.11.0 and Gemini 3.8 Flash. The revised notice led with the pickup cutoff, preserved all four facts, and was returned verbatim after approval.
+
+[Initial draft](evidence/01-draft.jpg) · [Requested revision](evidence/02-revision.jpg) · [Approved notice](evidence/03-approved.jpg)
