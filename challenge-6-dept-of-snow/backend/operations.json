@@ -1,0 +1,13 @@
+{
+  "source": "ADS workshop exercise log",
+  "as_of": "2026-12-03T08:00:00-09:00",
+  "segments": {
+    "NORTH-1": {"road": "North Training Loop", "status": "closed", "reason": "Drifting snow", "reopening": "Unconfirmed", "assigned_unit": "PLOW-17"},
+    "SOUTH-2": {"road": "South Training Spur", "status": "restricted", "reason": "Single cleared lane", "reopening": "Unconfirmed", "assigned_unit": "PLOW-22"}
+  },
+  "units": {
+    "PLOW-17": {"status": "assigned", "segment": "NORTH-1"},
+    "PLOW-22": {"status": "assigned", "segment": "SOUTH-2"},
+    "PLOW-09": {"status": "available", "segment": null}
+  }
+}

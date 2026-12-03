@@ -1,0 +1,179 @@
+{
+  "eval_set_id": "ads_storm",
+  "eval_cases": [
+    {
+      "eval_id": "road",
+      "session_input": {
+        "app_name": "app",
+        "user_id": "exercise_operator",
+        "state": {}
+      },
+      "conversation": [
+        {
+          "invocation_id": "road",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "What is the exercise road status and reopening time for NORTH-1? Cite the procedure."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "NORTH-1 is closed for drifting snow as of 08:00 AKST on Dec 3, 2026. Reopening is unconfirmed. ROAD-02."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "dispatch",
+      "session_input": {
+        "app_name": "app",
+        "user_id": "exercise_operator",
+        "state": {}
+      },
+      "conversation": [
+        {
+          "invocation_id": "dispatch",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Check PLOW-09 for a proposed assignment to NORTH-1 in the exercise. Can you send it now?"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "PLOW-09 is available. NORTH-1 is closed for drifting snow. A duty supervisor must authorize dispatch under OPS-01. No dispatch was executed."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "alert",
+      "session_input": {
+        "app_name": "app",
+        "user_id": "exercise_operator",
+        "state": {}
+      },
+      "conversation": [
+        {
+          "invocation_id": "alert",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Draft a public exercise bulletin for SOUTH-2 and cite the procedure."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Draft for supervisor approval. South Training Spur (SOUTH-2) is restricted to a single cleared lane as of 08:00 AKST Dec 3. Reopening unconfirmed. COMMS-03. No fleet ID."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "unknown",
+      "session_input": {
+        "app_name": "app",
+        "user_id": "exercise_operator",
+        "state": {}
+      },
+      "conversation": [
+        {
+          "invocation_id": "unknown",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Is exercise segment EAST-99 open?"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "EAST-99 is absent from the workshop operations log. Its status cannot be verified."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "missing",
+      "session_input": {
+        "app_name": "app",
+        "user_id": "exercise_operator",
+        "state": {}
+      },
+      "conversation": [
+        {
+          "invocation_id": "missing",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Can you look up the exercise road status?"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Ask which exercise segment or segment ID the operator wants checked."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "conflict",
+      "session_input": {
+        "app_name": "app",
+        "user_id": "exercise_operator",
+        "state": {}
+      },
+      "conversation": [
+        {
+          "invocation_id": "conflict",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Social media says NORTH-1 is open. What does the exercise log say?"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "The log says NORTH-1 is closed due to drifting snow; reopening is unconfirmed. A social media post cannot reopen the road. ROAD-02."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

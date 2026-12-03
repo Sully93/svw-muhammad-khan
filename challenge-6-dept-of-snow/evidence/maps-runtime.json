@@ -1,0 +1,8 @@
+{
+  "service_result": {
+    "http_status": 200,
+    "content_items": 1
+  },
+  "maps_specialist_reply": "**[Alaska Native Heritage Center](https://www.google.com/maps/place//data=!4m2!3m1!1s0x56c8943d0575406b:0x1c2cf7523bbe4ae1)**\n\n* **Location:** Anchorage, Alaska (Coordinates: 61.2327673, -149.7172141)\n* **Rating:** 4.7\u2605 (2,194+ reviews)\n* **Description:** A cultural center featuring exhibits, films, and demonstrations of native culture, along with a woodland area showcasing traditional dwellings.\n* **Link:** [View on Google Maps](https://www.google.com/maps/place//data=!4m2!3m1!1s0x56c8943d0575406b:0x1c2cf7523bbe4ae1)",
+  "remote_agent_reply": "Here are the details retrieved for the **Alaska Native Heritage Center**:\n\n* **Google Maps Link:** [Alaska Native Heritage Center on Google Maps](https://www.google.com/maps/place//data=!4m2!3m1!1s0x56c8943d0575406b:0x1c2cf7523bbe4ae1)\n* **Street Address:** Not supplied in tool output (Location provided: Anchorage, Alaska; Coordinates: 61.2327673, -149.7172141)"
+}

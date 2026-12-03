@@ -1,0 +1,16 @@
+{
+  "queries": [
+    "site weather gov Anchorage AK current conditions",
+    "weather gov Anchorage Alaska current weather observation",
+    "\"Ted Stevens Anchorage International Airport\" \"December 3, 2026\" OR \"Dec 3 2026\" OR \"Dec 2 2026\"",
+    "\"weather.gov\" \"PAMR\" OR \"PANC\" \"Current conditions at\"",
+    "\"Anchorage, Merrill Field Airport\""
+  ],
+  "sources": [
+    {
+      "title": "weather.gov",
+      "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH7B9zW9cM3B740wHOzF41htxgX405LXBpGGxqzwGJqezCsiHFX-kTGUec-_EvDAj3pMz0FR5N9Wad7stZ-v8Dzb0b4ib8SQV5HBcu9MsF-yA_pW8bMer8CVvCREyaOo8i0M7AGLK9mKJyw9l6p9kl0hUPBdV3vY4am_tnu"
+    }
+  ],
+  "reply": "The latest official National Weather Service (NWS) observation for Anchorage, Alaska is detailed below:\n\n* **Location:** Anchorage, Merrill Field Airport (PAMR) (Lat: 61.22\u00b0 N, Lon: 149.85\u00b0 W, Elevation: 138 ft)\n* **Valid Date & Time:** December 3, 2026, at 3:53 AM AKST *(Note: This is the latest available official observation recorded, valid as of ~3 hours prior to current time)*\n* **Sky Condition:** Overcast\n* **Temperature:** 23\u00b0F (-5\u00b0C)\n* **Dewpoint:** 19\u00b0F (-7\u00b0C)\n* **Relative Humidity:** 85%\n* **Wind:** Calm\n* **Barometer:** 29.00 in (982.3 mb)\n* **Visibility:** 9.00 miles\n\n**Source Link:** [National Weather Service - Merrill Field AK Current Conditions](https://forecast.weather.gov)"
+}
