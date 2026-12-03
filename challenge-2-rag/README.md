@@ -14,7 +14,7 @@ The router uses the two specialists as tools so it can ask one or both and compo
 
 ## Private corpus and setup
 
-Gemini 3.8 Flash generated all [six Nightjar procedure cards](corpus/) for this challenge on 2026-12-03. The generation request specified the fictional collective and six topics, asked for invented places and measurable limits, and excluded real identifiers and repair instructions. The checked-in text is the exact corpus for replication. The private index contains the booking, pickup, parts reservation, orientation, cancellation and loan-tool procedures.
+Gemini 3.8 Flash generated all [six Nightjar procedure cards](corpus/) for this challenge on 2026-12-03. This follows slide 31’s suggestion to invent a case study and have Gemini create its RAG data. The generation request specified the fictional collective and six topics, asked for invented places and measurable limits, and excluded real identifiers and repair instructions. The checked-in text is the exact corpus for replication. The private index contains the booking, pickup, parts reservation, orientation, cancellation and loan-tool procedures.
 
 1. Select the lab project using the student account and configure Application Default Credentials. Enable Agent Platform, Discovery Engine, and Cloud Storage.
 2. Upload `corpus/nightjar-*.txt` to a dedicated prefix in a private Cloud Storage bucket. Create a global **unstructured** Agent Search data store for search and import that prefix as content. Wait for the records to become searchable.

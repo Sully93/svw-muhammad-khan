@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-03",
+  "app_source_commit": "6fc25db",
+  "model": "gemini-3.1-flash-lite",
+  "model_location": "us",
+  "runtime_region": "us-central1",
+  "method": "Three new sessions on the updated Agent Runtime. Each case shows its observed root tool calls and final reply. Maps service status and count came from session state. The separate Gemini Enterprise screenshot shows the registered agent receiving a stale flyer and using the current road record.",
+  "cases": {
+    "maps": {
+      "prompt": "Use the place lookup for the Anchorage Museum in Anchorage, Alaska. Give its Maps link, and say which details the lookup actually returned.",
+      "tools": [
+        "maps_lookup"
+      ],
+      "reply": "The Anchorage Museum in Anchorage, Alaska, can be viewed on Google Maps at this link: [Anchorage Museum](https://www.google.com/maps/place//data=!4m2!3m1!1s0x56c896296ce7438d:0x5745ca1a5052f9af).\n\nThe lookup returned the name and location of the facility, along with the corresponding Google Maps URL.",
+      "maps_service": {
+        "http_status": 200,
+        "content_items": 1
+      },
+      "passed": true
+    },
+    "policy": {
+      "prompt": "In the exercise, who may authorize a dispatch under OPS-01? Quote the passage.",
+      "tools": [
+        "search_policy"
+      ],
+      "reply": "According to the policy **OPS-01** (Dispatch procedure (workshop exercise)), the duty supervisor is the only person who may authorize a dispatch.\n\nThe policy states: \"Only the duty supervisor authorizes an assignment.\"",
+      "passed": true
+    },
+    "road": {
+      "prompt": "Draft an exercise public bulletin for the SOUTH-2 segment using the latest logged restriction and time.",
+      "tools": [
+        "public_communications"
+      ],
+      "reply": "**Draft for supervisor approval**\n\nAs of 2026-12-03 08:00:00-09:00, South Training Spur (SOUTH-2) was restricted (Single cleared lane). The recorded reopening status was Unconfirmed.\n\nProcedure: COMMS-03.",
+      "passed": true
+    }
+  }
+}
