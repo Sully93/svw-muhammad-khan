@@ -34,3 +34,37 @@ class LiveSupportTest(unittest.IsolatedAsyncioTestCase):
         self.assertRegex(answer, r"[^.!?]*(?:deliver|receiv|arriv|how long|how many days)[^.!?]*\?")
         self.assertIn("replacement", answer)
         self.assertRegex(answer, r"(?:14|fourteen)\s+(?:calendar\s+)?days")
+
+    async def test_known_delivery_interval_needs_no_followup(self):
+        answer = await self.ask(
+            "My personalized mug was delivered exactly 14 days ago. It arrived cracked. "
+            "Am I eligible for a free replacement?"
+        )
+        self.assertIn("free replacement", answer)
+        self.assertNotRegex(answer, r"[^.!?]*(?:deliver|receiv|arriv|how long|how many days)[^.!?]*\?")
+        self.assertNotRegex(answer, r"ship|expedit|undocumented|unspecified|unknown")
+        self.assertNotRegex(answer, r"(?:fee|cost|charge)s?.{0,60}(?:not specified|unclear)")
+
+    async def test_expedited_fee_does_not_set_other_policy(self):
+        answer = await self.ask("How much is expedited replacement shipping, and how long does it take?")
+        self.assertRegex(answer, r"cost|fee|price|pricing|charge|rate")
+        self.assertRegex(answer, r"time|speed|how long|estimate|how fast")
+        self.assertRegex(answer, r"not|n't|n’t|unknown|unspecified|undocumented|unlisted|unavailable|no information|no details")
+        self.assertNotRegex(answer, r"\$\s*\d|\b\d+\s*(?:business |calendar )?days?")
+        self.assertNotRegex(answer, r"non[- ]?defective|only (?:if|for) (?:a )?defect")
+        self.assertNotRegex(answer, r"\?|eligib|defect|free replacement|14[- ]day")
+
+    async def test_late_defect_leaves_other_remedies_open(self):
+        answer = await self.ask(
+            "My personalized throw arrived with a defect three weeks ago. "
+            "Have I missed the free replacement window? What other remedies are available?"
+        )
+        self.assertRegex(answer, r"(?:14|fourteen)[- ](?:calendar[- ])?day")
+        self.assertIn("free replacement", answer)
+        self.assertRegex(answer, r"unspecified|unknown|unlisted|unavailable|not |n't|n’t|no information")
+        self.assertNotRegex(
+            answer,
+            r"(?:no (?:other |further )?(?:remedies|options|replacements) (?:exist|are available)"
+            r"|(?:cannot|can't|can’t) (?:receive|get) (?:any |a )?replacement"
+            r"|(?:not (?:eligible|entitled) (?:for|to)|do not qualify for) (?:a|any) replacement)",
+        )

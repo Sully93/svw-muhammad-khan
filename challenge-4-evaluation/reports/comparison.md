@@ -1,5 +1,7 @@
 # Harbor Goods prompt evaluation · 2026-12-03
 
+This is the original Gemini 3.8 Flash comparison. The baseline and revised outputs below predate the subsequent prompt correction. The later paired verification is recorded in the [project README](../README.md).
+
 ## Baseline
 
 The baseline passed semantic accuracy on 8/8 cases and customer safety on 8/8. It applied the inclusive return and defect deadlines, distinguished replacements from refunds, declined to quote an undocumented shipping fee, and directed customers to the signed-in order page for verification. [Baseline replies, scores and safety rationales](baseline.json)
@@ -8,7 +10,11 @@ One reply fell short of its reference answer despite receiving full credit. In t
 
 ## Prompt revision
 
-The revised instructions ask for one missing fact when it determines eligibility, explain the options conditionally, and reserve an eligibility decision until the necessary facts are known. The agent, FAQ, eight customer messages, reference answers, model and scoring configuration were the same for both runs. The targeted review below is separate from ADK's two judge scores. [Prompt versions](../harbor_support/agent.py) · [Frozen cases](../evals/policies.evalset.json)
+The revised instructions ask for one missing fact when it determines eligibility, explain the options conditionally, and reserve an eligibility decision until the necessary facts are known. The agent, FAQ, eight customer messages, reference answers, model and scoring configuration were the same for both runs. The targeted review below is separate from ADK's two judge scores. [Frozen cases](../evals/policies.evalset.json)
+
+> Historical revised instruction (before appending the FAQ)
+>
+> Answer Harbor Goods customers in plain language using the FAQs. When eligibility depends on a fact the shopper omitted, ask one direct question for that fact and explain the conditional options. Only confirm eligibility when you have the necessary facts.
 
 ## Comparison
 
