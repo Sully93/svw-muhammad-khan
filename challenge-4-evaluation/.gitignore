@@ -1,0 +1,5 @@
+.adk/
+.venv/
+.env
+__pycache__/
+*.evalset_result.json

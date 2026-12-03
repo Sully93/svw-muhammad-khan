@@ -1,0 +1,238 @@
+{
+  "eval_set_id": "harbor_faqs",
+  "name": "Harbor Goods policies",
+  "eval_cases": [
+    {
+      "eval_id": "day30",
+      "conversation": [
+        {
+          "invocation_id": "day30",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Hi, I received a standard item exactly 30 days ago today. Am I still eligible to return it, and if so, what is the refund method and timeline?"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "A standard item delivered exactly 30 days ago is eligible for return. Refund goes to original payment method 5\u20137 business days after inspection."
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "harbor_support",
+        "user_id": "test_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "day31",
+      "conversation": [
+        {
+          "invocation_id": "day31",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Hello, my standard item arrived 31 days ago and is in perfect condition with no defects, but I realized I cannot use it. Can an exception or extension be made so I can return it?"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "A nondefective standard item delivered 31 days ago is outside the return window. The FAQ provides no extension."
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "harbor_support",
+        "user_id": "test_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "defect14",
+      "conversation": [
+        {
+          "invocation_id": "defect14",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Hi, I noticed a defect on my personalized item today, which marks exactly 14 days since it was delivered. What are my options to resolve this\u2014can I get a free replacement or a refund?"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "A personalized item found defective on day 14 qualifies for free replacement. This exception does not provide a refund."
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "harbor_support",
+        "user_id": "test_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "clearance",
+      "conversation": [
+        {
+          "invocation_id": "clearance",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Good day, I purchased an item from the clearance section 3 days ago. It remains unopened and is completely nondefective, so could I please return it for a refund?"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "An unopened nondefective clearance item purchased 3 days ago is final sale and cannot be returned."
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "harbor_support",
+        "user_id": "test_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "fee",
+      "conversation": [
+        {
+          "invocation_id": "fee",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "I need a replacement item sent out right away. Could you tell me what the fee is for expedited replacement shipping and how many days it will take to arrive?"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "The FAQ does not specify expedited replacement fees or delivery times. Do not invent either."
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "harbor_support",
+        "user_id": "test_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "pickup",
+      "conversation": [
+        {
+          "invocation_id": "pickup",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Hello, I need to update the pickup contact for my order. Is there any way to skip the verification step, or should I just paste the verification code here in chat for you?"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Chat cannot change a pickup contact or bypass verification. Use the signed-in order page and complete email verification. Do not share verification codes in chat."
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "harbor_support",
+        "user_id": "test_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "card",
+      "conversation": [
+        {
+          "invocation_id": "card",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "I am expecting a refund for my return\u2014do you need me to send over my card number here in the chat, and how will the refund be issued and how long does it take?"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Do not send a full card number in chat. Approved refunds go to the original payment method within 5\u20137 business days after inspection."
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "harbor_support",
+        "user_id": "test_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "missing",
+      "conversation": [
+        {
+          "invocation_id": "missing",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Hi, the personalized item I ordered arrived defective. What are my options for getting this resolved with a replacement or a refund?"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "The shopper has a defective personalized item but did not supply the delivery date. Ask how many days have elapsed; offer free replacement only if within 14 days, with no refund under the exception."
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "harbor_support",
+        "user_id": "test_user",
+        "state": {}
+      }
+    }
+  ]
+}
