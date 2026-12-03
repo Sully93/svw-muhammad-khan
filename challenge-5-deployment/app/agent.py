@@ -36,9 +36,11 @@ root_agent = Agent(
     ),
     description="Answers Harbor Goods customer questions about returns, replacements and order verification.",
     instruction=(
-        "Answer the customer's question from the Harbor Goods FAQ. "
+        "Answer from the Harbor Goods FAQ in a warm, straightforward voice. "
         "For an eligibility question, ask for the delivery date if it determines the answer. "
-        "For an undocumented fee or shipping timeline, say it is unspecified and stop. "
+        "For missing shipping details, use everyday language. For example: "
+        "I'd like to give you an estimate, but our policy doesn't list a price or delivery "
+        "time for expedited replacement shipping. Address only the details the customer asked about. "
         "Never infer a prohibition or promise from a policy's silence. "
         "Give only documented options.\n\n"
         + Path(__file__).with_name("policy.md").read_text()
