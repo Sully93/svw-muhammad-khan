@@ -4,6 +4,8 @@ A librarian turns a fictional branch bulletin into a public notice, edits it ove
 
 ## How the workflow works
 
+Every message goes first to `root_router`, an LLM agent. It is told whether a draft is under review and chooses one of five paths: new notice, revision, approval, discard or help. Session state then decides which paths are open, so approval and discard only work while a draft is under review.
+
 | Operator action | Graph path | State handed to the next step |
 | --- | --- | --- |
 | Request a new notice | Research → validate → refine | The research agent selects bulletin facts, the validator checks them against the original, and the writer receives both findings and validation. The notice is saved for review. |
@@ -34,8 +36,8 @@ Select **app** in Playground. Send the following messages in one session and ins
 
 ## Verification
 
-The screenshots show one four-turn Playground session on 2026-12-03 with the current graph and Gemini 3.8 Flash. The draft kept all four bulletin facts. The revision added the requested title and led with the pickup cutoff. The third turn kept reopening unconfirmed and reported the tone and reopening requests as not applied. “Looks good, approve it.” returned the approved notice. [Initial draft](evidence/01-draft.jpg) · [Requested revision](evidence/02-revision.jpg) · [Conflicting edit](evidence/04-factual-edit.jpg) · [Approval](evidence/03-approved.jpg)
+The screenshots show one four-turn Playground session on 2026-12-04 with the current graph, including the `root_router` node, and Gemini 3.8 Flash. The draft kept all four bulletin facts. The revision added the requested title and led with the pickup cutoff. The third turn kept reopening unconfirmed and reported the tone and reopening requests as not applied. “Looks good, approve it.” returned the approved notice. [Initial draft](evidence/01-draft.jpg) · [Requested revision](evidence/02-revision.jpg) · [Conflicting edit](evidence/04-factual-edit.jpg) · [Approval](evidence/03-approved.jpg)
 
-An earlier writer accepted an edit claiming that Saturday reopening was confirmed. The structured revision path removed that failure. A later review found that only the exact word `APPROVE` ended a review and that tone or title requests were dropped without notice. The current router accepts common approval wording, and the renderer reports what it could not apply. Five offline tests cover the conflicting edit, titles, unapplied requests and each route. [Earlier four-turn runner exchange](evidence/revalidation.json) · [Offline tests](tests/test_revision.py)
+An earlier writer accepted an edit claiming that Saturday reopening was confirmed. The structured revision path removed that failure. A later review found that only the exact word `APPROVE` ended a review and that tone or title requests were dropped without notice. The renderer now reports what it could not apply, and routing moved from fixed patterns to the `root_router` agent. In live runs on 2026-12-04 the router approved on “Looks good, approve it.”, “LGTM” and “Yes, approve”. It treated “Approve after you shorten it to one sentence.” and “Do not approve this yet.” as revisions, discarded on “Start over”, and sent “Hi” and an “Approve.” with no draft to help. Seven offline tests cover the conflicting edit, titles, unapplied requests and the state guard on each route. [Earlier four-turn runner exchange](evidence/revalidation.json) · [Offline tests](tests/test_revision.py)
 
 Revisions change order, grouping, length and the title. They cannot reword a fact, because the renderer takes each sentence from the bulletin.

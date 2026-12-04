@@ -112,24 +112,43 @@ def reply(text):
     return types.Content(role="model", parts=[types.Part(text=text)])
 
 
-APPROVAL = re.compile(
-    r"^\W*(?:yes[,.!\s]+)?(?:(?:looks|sounds) (?:good|great|fine)[,.!\s]*)?(?:(?:please|i)\s+)?"
-    r"approved?(?:\s+(?:it|this|the notice|as is|as written))?\W*$"
-    r"|^\W*(?:lgtm|looks good|yes)\W*$", re.I)
-RESTART = re.compile(r"^\W*(?:start over|new request|discard|cancel)\b", re.I)
-GREETING = re.compile(r"^\W*(?:hi|hello|hey|help|thanks|thank you)?\W*$", re.I)
+Route = Literal["new", "revision", "approved", "discarded", "help"]
 
 
-def route(node_input: str, ctx):
-    message = node_input.strip()
+class Intent(BaseModel):
+    route: Route
+
+
+root_router = Agent(
+    name="root_router", model=model(), output_key="intent", output_schema=Intent,
+    instruction="You are the front desk for a library notice workflow. Read the review status and "
+    "the operator's message, then choose the path that handles it.\n"
+    "new: no draft is under review and the operator asks for a service notice.\n"
+    "revision: a draft is under review and the operator asks for any change to it. Choose this "
+    "whenever approval comes with a change, a condition or a refusal.\n"
+    "approved: a draft is under review and the operator accepts it as written and asks for nothing else.\n"
+    "discarded: a draft is under review and the operator abandons it or wants to start over.\n"
+    "help: a greeting, thanks, or anything that is not a notice request.",
+)
+
+
+def intake(node_input: str, ctx):
+    ctx.state["message"] = node_input.strip()
+    status = "A draft is under review." if ctx.state.get("reviewing") else "No draft is under review."
+    return f"{status}\nOperator message: {ctx.state['message']}"
+
+
+def route(ctx):
+    raw = ctx.state.get("intent") or {}
+    choice = (Intent.model_validate_json(raw) if isinstance(raw, str) else Intent.model_validate(raw)).route
+    message = ctx.state["message"]
+    # The router reads intent. Session state decides which paths are open.
     if ctx.state.get("reviewing"):
-        if APPROVAL.match(message):
-            return Event(actions=EventActions(route="approved"))
-        if RESTART.match(message):
-            return Event(actions=EventActions(route="discarded"))
+        if choice in ("approved", "discarded"):
+            return Event(actions=EventActions(route=choice))
         ctx.state["feedback"] = message
         return Event(actions=EventActions(route="revision"))
-    if GREETING.match(message):
+    if choice != "new":
         return Event(actions=EventActions(route="help"))
     ctx.state["request"] = message
     ctx.state["feedback"] = ""
@@ -183,8 +202,9 @@ def request_review(ctx):
 root_agent = Workflow(
     name="challenge_1_workflows",
     edges=[
-        (START, route, {"new": research_request, "revision": revision_brief, "approved": approve_notice,
-                         "discarded": discard_notice, "help": usage}),
+        (START, intake, root_router, route,
+         {"new": research_request, "revision": revision_brief, "approved": approve_notice,
+          "discarded": discard_notice, "help": usage}),
         (research_request, research, check_findings, validate, drafting_brief),
         (drafting_brief, refine, request_review),
         (revision_brief, layout_editor, render_revision, request_review),
