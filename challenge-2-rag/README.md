@@ -37,7 +37,7 @@ The private specialist exposes the source filename from grounding metadata. The 
 
 An earlier version kept only oregon.gov sources, so a weather or federal question was refused. The current public specialist answers any public question that Google Search can ground. On 2026-12-03 it answered “Is it going to rain in Portland, Oregon today?” from weather.gov and an EPA battery-recycling question from epa.gov. The mixed pickup and recycling question still listed three oregon.gov pages first.
 
-Run `uv run python -m unittest discover -s tests` for the six grounding tests.
+Run `uv run python -m unittest discover -s tests` for the seven grounding tests.
 
 On 2026-12-03 the import completed with six successes in six documents. A direct search for the loan-tool return procedure ranked `nightjar-06.txt` first. The [mixed-turn trace](evidence/routing.json) records the private pickup question separately from the public recycling question, the three-business-day answer from `nightjar-02.txt`, and HTTP 200 for all three Oregon DEQ citations.
 

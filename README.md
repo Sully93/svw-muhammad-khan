@@ -9,6 +9,6 @@ Workshop submission by Muhammad Khan. Each challenge includes its source, setup 
 | [3 · External systems with MCP](challenge-3-mcp/) | 15 | The station specialist looks up NOAA records through an ADK `McpToolset` on Google's hosted BigQuery MCP server. The weather specialist uses a custom NWS MCP server for the coordinates. |
 | [4 · Agent evaluation](challenge-4-evaluation/) | 15 | Harbor Goods tests two prompts on eight fixed customer questions for accuracy, safety and three rubrics. The baseline passes 7/8 and the revised prompt 8/8. |
 | [5 · Enterprise deployment](challenge-5-deployment/) | 10 | Harbor Goods Support is packaged for Agent Runtime. Screenshots show the deployment, enabled Gemini Enterprise registration and customer conversations. |
-| [6 · Alaska Department of Snow](challenge-6-dept-of-snow/) | 30 | The storm desk combines an ADS operations MCP server, Google's Maps MCP server, procedures retrieved from an Agent Search data store, and Google Search. The evidence includes a ten-case evaluation and the deployed agent's replies. |
+| [6 · Alaska Department of Snow](challenge-6-dept-of-snow/) | 30 | The storm desk combines an ADS operations MCP server, Google's Maps MCP server, procedures retrieved from an Agent Search data store, and Google Search. The evidence includes a nine-case evaluation and the deployed agent's replies. |
 
 The cloud resources run in a temporary Qwiklabs project. Screenshots and recorded results are included for review after the lab ends.
