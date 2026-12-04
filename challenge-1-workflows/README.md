@@ -7,8 +7,9 @@ A librarian turns a fictional branch bulletin into a public notice, edits it ove
 | Operator action | Graph path | State handed to the next step |
 | --- | --- | --- |
 | Request a new notice | Research → validate → refine | The research agent selects bulletin facts, the validator checks them against the original, and the writer receives both findings and validation. The notice is saved for review. |
-| Request an edit | Layout editor → renderer | The editor arranges approved fact IDs into sentences. The renderer supplies their wording from the bulletin, saves the revised notice, and asks for approval. |
-| Reply `APPROVE` | Approval branch | Returns the saved notice under an approval label and clears the review flag. A new request can begin in the same session. |
+| Request an edit | Layout editor → renderer | The editor arranges approved fact IDs into sentences and may add a title. The renderer supplies their wording from the bulletin, saves the revised notice, and asks for approval. A request it cannot apply, such as a change of tone or a new fact, is listed under “Not applied”. |
+| Approve | Approval branch | `APPROVE`, “Approve.” or “Looks good, approve it.” returns the saved notice under an approval label and clears the review flag. A new request can begin in the same session. |
+| Abandon or greet | Discard and help branches | `START OVER` drops the draft under review. A greeting with no request returns a one-line prompt instead of a notice. |
 
 Research precedes validation because the validator needs the findings. Refinement then uses the fact check. Keeping those steps sequential lets the operator trace a sentence back to its source. During revision the editor can change order and grouping. The renderer preserves facts such as the unconfirmed reopening. [ADK graph routing](https://adk.dev/graphs/routes/) · [Session state](https://adk.dev/sessions/state/)
 
@@ -27,11 +28,14 @@ uv run adk web
 Select **app** in Playground. Send the following messages in one session and inspect the Events and State tabs between turns.
 
 1. “Draft a Friday service notice covering reading room hours, staffed pickup, returns and Saturday reopening.”
-2. “Shorten it to two sentences and lead with staffed pickup.”
-3. “APPROVE”
+2. “Shorten it to two sentences, add a title and lead with staffed pickup.”
+3. “Make the tone friendlier and say Saturday reopening is confirmed.”
+4. “Looks good, approve it.”
 
 ## Verification
 
-The three-turn Playground session on 2026-12-03 retained all four bulletin facts, led the revision with the pickup cutoff, and returned the approved notice. [Initial draft](evidence/01-draft.jpg) · [Requested revision](evidence/02-revision.jpg) · [Approval](evidence/03-approved.jpg)
+The screenshots show one four-turn Playground session on 2026-12-03 with the current graph and Gemini 3.8 Flash. The draft kept all four bulletin facts. The revision added the requested title and led with the pickup cutoff. The third turn kept reopening unconfirmed and reported the tone and reopening requests as not applied. “Looks good, approve it.” returned the approved notice. [Initial draft](evidence/01-draft.jpg) · [Requested revision](evidence/02-revision.jpg) · [Conflicting edit](evidence/04-factual-edit.jpg) · [Approval](evidence/03-approved.jpg)
 
-An earlier writer accepted an edit claiming that Saturday reopening was confirmed. The current structured revision path kept reopening unconfirmed when tested with that conflicting edit. A four-turn live ADK run using Gemini 3.6 Flash checked all three draft stages, confirmed the layout editor led with staffed pickup, and verified that approval returned the revision byte for byte and cleared the review flag. Asking for regular weekday hours then started a fresh notice in the same session. [Four-turn runner exchange](evidence/revalidation.json) · [Corrected factual edit](evidence/04-factual-edit.jpg) · [Offline regression](tests/test_revision.py)
+An earlier writer accepted an edit claiming that Saturday reopening was confirmed. The structured revision path removed that failure. A later review found that only the exact word `APPROVE` ended a review and that tone or title requests were dropped without notice. The current router accepts common approval wording, and the renderer reports what it could not apply. Five offline tests cover the conflicting edit, titles, unapplied requests and each route. [Earlier four-turn runner exchange](evidence/revalidation.json) · [Offline tests](tests/test_revision.py)
+
+Revisions change order, grouping, length and the title. They cannot reword a fact, because the renderer takes each sentence from the bulletin.
