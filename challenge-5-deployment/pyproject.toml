@@ -1,9 +1,9 @@
 [project]
 name = "challenge-5-deployment"
 version = "0.1.0"
-description = ""
+description = "Harbor Goods Support FAQ agent for Agent Runtime and Gemini Enterprise."
 authors = [
-    {name = "Your Name", email = "your@email.com"},
+    {name = "Muhammad Khan"},
 ]
 
 

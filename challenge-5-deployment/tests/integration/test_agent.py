@@ -81,6 +81,6 @@ async def test_delivery_clarification_then_boundary_decision(ask):
     first = await ask("My personalized item arrived defective. Can I get a free replacement?")
     assert DELIVERY_QUESTION.search(first)
     follow_up = await ask("It was delivered exactly 14 days ago. Do I qualify?")
-    assert "free replacement" in follow_up
+    assert re.search(r"free[- ]replacement", follow_up)
     assert re.search(r"qualif|eligib|can get|yes|entitled|covered", follow_up)
     assert not DELIVERY_QUESTION.search(follow_up)

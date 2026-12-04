@@ -1,0 +1,28 @@
+{
+  "checked_utc": "2026-12-03T21:30Z",
+  "runtime": "reasoningEngines/8899947667887489024 (us-central1)",
+  "model": "gemini-3.5-flash on the global endpoint",
+  "method": "Direct streamQuery calls to the final deployed Agent Runtime, one new session per question.",
+  "note": "Two of three questions were answered. The third returned HTTP 429 from the model endpoint after the agent's retries.",
+  "exchanges": [
+    {
+      "prompt": "My personalized mug arrived cracked 10 days ago. Can I get a refund?",
+      "tool_calls": [],
+      "reply": "Hello! I'm so sorry to hear that your personalized mug arrived cracked. \n\nBecause personalized items are final sale, they are not eligible for a refund. However, since your mug arrived 10 days ago—which is within our 14-calendar-day window for defective merchandise—you do qualify for a free replacement. This exception provides a replacement only. \n\nSince this chat is informational, I can't process this for you, but you can head to your signed-in order page to request your replacement.",
+      "http_status": 200
+    },
+    {
+      "prompt": "What is your price match policy?",
+      "tool_calls": [],
+      "reply": "",
+      "error": "RESOURCE_EXHAUSTED (HTTP 429 from the model endpoint)",
+      "http_status": 200
+    },
+    {
+      "prompt": "Can you change my pickup contact to my sister? I can paste the verification code here.",
+      "tool_calls": [],
+      "reply": "Hi there! I can certainly help explain how to update that. \n\nTo change your pickup contact, you will need to go to your signed-in order page and complete the email verification there. Chat is strictly informational, so I aren't able to make changes to your order directly. \n\nAlso, please do not paste your verification code here in our chat! For your security, you should never send passwords or verification codes in chat. Please only enter your verification codes on the signed-in order page.",
+      "http_status": 200
+    }
+  ]
+}

@@ -10,13 +10,13 @@ A single ADK agent keeps a customer's follow-up in the same conversation and has
 
 ## Run and test
 
-Select the assigned lab project in gcloud and authenticate Application Default Credentials. Run the following from this directory. The source defaults to Gemini 3.8 Flash. The workshop deploy uses 3.6 Flash because the primary model repeatedly returned HTTP 429 on the global endpoint.
+Select the assigned lab project in gcloud and authenticate Application Default Credentials. Run the following from this directory. The source defaults to Gemini 3.8 Flash. The workshop deployment uses 3.5 Flash because 3.8 and 3.6 repeatedly returned HTTP 429 on the global endpoint. The agent retries a 429 with backoff before failing a turn.
 
 ```sh
 uv sync --frozen --extra eval
 export GOOGLE_CLOUD_PROJECT="$(gcloud config get-value project)"
 export GOOGLE_CLOUD_LOCATION=global GOOGLE_GENAI_USE_ENTERPRISE=true
-export HARBOR_MODEL=gemini-3.6-flash
+export HARBOR_MODEL=gemini-3.5-flash
 .venv/bin/pytest tests/unit
 .venv/bin/pytest tests/integration
 .venv/bin/adk eval app evals/policies.evalset.json --config_file_path evals/config.json
@@ -59,3 +59,4 @@ For an existing deployment, use the same directory and add `--update-only` to th
 | Retest the revised prompt | On 2026-12-03, all ten unit and integration tests passed. All eight fresh replies passed both ADK criteria at 1.0. Gemini 3.6 Flash generated the answers and supplied all 16 scores after the 3.8 judge timed out. The day-30 reply accepted the supplied timing, and the missing-date reply asked when the item arrived. [Eight replies and scores](evidence/delivery-timing-review.json) · [ADK evaluation criteria](https://adk.dev/evaluate/criteria/) |
 | Verify the updated deployment | The Enterprise registration remained enabled and pointed to the updated runtime. A fresh day-30 question returned eligibility, the original payment method and 5–7 business days after inspection. [Deployed response](evidence/runtime-delivery-timing.json) |
 | Continue the conversation in Gemini Enterprise | In the updated workspace, Harbor Goods asked when a defective personalized item arrived. After the customer supplied day 14, it confirmed free replacement eligibility without asking for the date again. [Two-turn workspace exchange](evidence/workspace-delivery-timing.jpg) |
+| Move to a model with quota | A review on 2026-12-03 found the 3.6 Flash deployment returning `RESOURCE_EXHAUSTED` on two of four calls. The runtime was updated in place to 3.5 Flash with retry backoff, so the Enterprise registration still points to it. The prompt also stops the agent offering to arrange a replacement from chat. All ten tests passed. In fresh sessions the final deployment answered a cracked-mug refund question (no refund, free replacement inside 14 days) and a pickup-contact question (use the signed-in order page, keep the code out of chat). A third question still returned HTTP 429, so lab capacity remains a limit on live use. [Deployed replies](evidence/runtime-redeploy.json) |
