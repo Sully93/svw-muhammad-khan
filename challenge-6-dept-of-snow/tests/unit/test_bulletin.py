@@ -183,3 +183,22 @@ def test_internal_unit_stays_in_requested_operator_section_only():
     assert "Unused place details" not in mixed
     only = bulletin.root_public_output(root_context("Draft a public bulletin for SOUTH-2.", calls), bulletin.response("guess"))
     assert bulletin.content_text(only.content) == draft
+
+
+def test_procedure_questions_and_incidental_wording_are_not_bulletin_requests():
+    for prompt in ["What must a public bulletin include? Give me the list.",
+                   "Give me the rules for writing a public notice.",
+                   "Did you notice NORTH-1 is closed? Give me the road status.",
+                   "Write up the road status for NORTH-1 for the shift notice board.",
+                   "Prepare a dispatch recommendation for PLOW-09 to NORTH-1; notice that it is closed."]:
+        assert bulletin.root_public_output(root_context(prompt), bulletin.response("answer")) is None, prompt
+    forced = bulletin.root_public_output(root_context("Draft a notice for NORTH-1."), bulletin.response("answer"))
+    assert forced.content.parts[0].function_call.args["request"] == "Prepare public bulletins for NORTH-1."
+
+
+def test_unreadable_log_is_reported_instead_of_a_missing_segment():
+    outage = {"id": "SOUTH-2", "available": False, "found": None, "record": None, "error": "backend failure"}
+    answer = bulletin.render(outage, True, expected="SOUTH-2")
+    assert answer == "The operations log could not be read, so no bulletin was prepared for SOUTH-2."
+    ctx = root_context("Draft a public bulletin for SOUTH-2.", [event([tool_result("public_communications", answer)])])
+    assert bulletin.content_text(bulletin.root_public_output(ctx, bulletin.response("guess")).content) == answer

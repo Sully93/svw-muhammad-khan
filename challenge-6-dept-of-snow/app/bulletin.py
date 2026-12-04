@@ -14,7 +14,17 @@ PUBLIC = "public_communications"
 APPLICATION_SIGNATURE = b"skip_thought_signature_validator"
 FLEET = re.compile(r"\bPLOW[-\s]?\d+\b", re.I)
 IDENTIFIER = re.compile(r"\b[A-Z][A-Z0-9]*-\d+\b", re.I)
-PUBLIC_TOPIC = re.compile(r"\b(bulletin|notice|public (?:road )?(?:alert|update)|resident(?:s|.s) update)\b(?!\s+(?:polic(?:y|ies)|procedure|requirements))", re.I)
+# "notice" counts only as a qualified noun or the object of a drafting verb, so
+# "did you notice" and "notice board" stay with the operator specialists.
+PUBLIC_TOPIC = re.compile(
+    r"\b(bulletin|(?:public|resident|road|closure|service|exercise)\s+notices?|"
+    r"(?:draft|write|prepare|compose|issue|create|produce|revise)\s+(?:an?\s+|the\s+)?notices?|"
+    r"public (?:road )?(?:alert|update)|resident(?:s|.s) update)\b"
+    r"(?!\s+(?:polic(?:y|ies)|procedure|requirements|board))", re.I)
+# A question about bulletins that names no segment is a procedure question.
+INFORMATIONAL = re.compile(
+    r"^\s*(?:what|which|who|how|when|why|does|do|is|are|can|should|must)\b|"
+    r"\b(?:rules?|requirements?|required|includes?|contain|checklist|allowed)\b", re.I)
 DRAFT_ACTION = re.compile(r"\b(draft|write|prepare|give|create|issue|publish|compose|produce|revise|draw up)\b", re.I)
 REFERENCE = re.compile(r"\b(same|that segment|those segments|for it|again)\b", re.I)
 SEPARATE = re.compile(r"[;\n]|\band\s+(?=(?:also\s+)?(?:check|draft|write|give|look|tell|find|what|which|show|prepare|recommend|locate|report|provide|compare)\b)", re.I)
@@ -69,6 +79,9 @@ def remember_source(tool, args, tool_context, tool_response):
 
 def render(record, has_policy, expected=None):
     segment = record.get("id") if isinstance(record, dict) else None
+    if isinstance(record, dict) and record.get("available") is False:
+        subject = expected if expected and segments(expected) == [expected] else "the requested segment"
+        return f"The operations log could not be read, so no bulletin was prepared for {subject}."
     if not isinstance(segment, str) or segments(segment) != [segment] or expected and segment != expected:
         subject = expected if expected and segments(expected) == [expected] else "the requested segment"
         return f"I couldn't verify the public road record for {subject}. Please check the segment ID."
@@ -132,6 +145,8 @@ def root_public_output(callback_context, llm_response):
     public_clauses = [clause for clause in clauses if PUBLIC_TOPIC.search(clause)]
     noun_request = re.match(r"\s*(?:please[, ]+)?(?:a |the )?(?:public |resident )?(?:road )?(?:bulletin|notice|alert|update)\b", prompt, re.I)
     explicit = bool(public_clauses and (DRAFT_ACTION.search(prompt) or noun_request))
+    if explicit and not segments(prompt) and not REFERENCE.search(prompt) and INFORMATIONAL.search(prompt):
+        explicit = False
     events = callback_context.session.events
     results = [p.function_response for event in events
                if event.invocation_id == callback_context.invocation_id and event.author == callback_context.agent_name
@@ -180,7 +195,8 @@ def root_public_output(callback_context, llm_response):
     for result in public_results:
         draft = (result.response or {}).get("result")
         if (isinstance(draft, str) and draft.startswith(("**Draft for supervisor approval**", "I couldn't verify",
-                                                         "I couldn't find", "The public road record", "The road log"))
+                                                         "I couldn't find", "The public road record", "The road log",
+                                                         "The operations log"))
                 and not FLEET.search(draft) and segments(draft)):
             drafts.append(draft)
     covered = segments(" ".join(drafts))

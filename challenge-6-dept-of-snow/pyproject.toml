@@ -1,9 +1,9 @@
 [project]
 name = "challenge-6-dept-of-snow"
 version = "0.1.0"
-description = ""
+description = "ADS Storm Desk multi-agent system for Agent Runtime and Gemini Enterprise."
 authors = [
-    {name = "Your Name", email = "your@email.com"},
+    {name = "Muhammad Khan"},
 ]
 
 

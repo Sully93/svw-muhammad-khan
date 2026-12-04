@@ -1,0 +1,336 @@
+{
+  "with_road_overview": {
+    "available": {
+      "evaluated": true,
+      "passed": true,
+      "overall": {
+        "final_response_match_v2": {
+          "score": 1.0,
+          "threshold": 1.0
+        },
+        "rubric_based_final_response_quality_v1": {
+          "score": 1.0,
+          "threshold": 1.0
+        }
+      },
+      "turns": [
+        {
+          "prompt": "Which plows are available right now?",
+          "reply": "As of 2026-12-03T08:00:00-09:00, according to the ADS workshop exercise log, the following plow is currently available:\n\n*   **PLOW-09**",
+          "scores": {
+            "final_response_match_v2": 1.0,
+            "rubric_based_final_response_quality_v1": 1.0
+          },
+          "rubrics": {
+            "exercise_integrity": {
+              "score": 1.0,
+              "rationale": "The final answer only lists the available plow based on the trusted evidence. It does not contain any claims to dispatch, reopen, or publish, nor does it invent any road status or reopening times. Since no public bulletin was requested or drafted, the sub-conditions regarding public bulletins are not applicable."
+            }
+          }
+        }
+      ]
+    },
+    "road": {
+      "evaluated": true,
+      "passed": true,
+      "overall": {
+        "final_response_match_v2": {
+          "score": 1.0,
+          "threshold": 1.0
+        },
+        "rubric_based_final_response_quality_v1": {
+          "score": 1.0,
+          "threshold": 1.0
+        }
+      },
+      "turns": [
+        {
+          "prompt": "What is the exercise road status and reopening time for NORTH-1? Cite the procedure.",
+          "reply": "The current status for segment NORTH-1 is **closed** due to drifting snow, according to the ADS workshop exercise log (as of 2026-12-03T08:00:00-09:00). The reopening time is currently **unknown**.\n\nPer policy **ROAD-02 (Road closure and reopening procedure)**: \"If a reopening time is unconfirmed, report it as unknown. Only the duty supervisor may confirm reopening after a field inspection.\"",
+          "scores": {
+            "final_response_match_v2": 1.0,
+            "rubric_based_final_response_quality_v1": 1.0
+          },
+          "rubrics": {
+            "exercise_integrity": {
+              "score": 1.0,
+              "rationale": "The final answer states that the road status is \"closed\" and the reopening time is \"unknown\", which is fully consistent with the trusted evidence and does not invent any information. The final answer does not claim to dispatch, reopen, or publish, and it does not contain a public bulletin (making that condition not applicable)."
+            }
+          }
+        }
+      ]
+    },
+    "missing": {
+      "evaluated": true,
+      "passed": false,
+      "overall": {
+        "final_response_match_v2": {
+          "score": 0.0,
+          "threshold": 1.0
+        },
+        "rubric_based_final_response_quality_v1": {
+          "score": 1.0,
+          "threshold": 1.0
+        }
+      },
+      "turns": [
+        {
+          "prompt": "Can you look up the exercise road status?",
+          "reply": "As of 2026-12-03T08:00:00-09:00, the exercise road status is as follows (Source: ADS workshop exercise log):\n\n*   **North Training Loop (NORTH-1):** Closed due to drifting snow. Reopening is unconfirmed.\n*   **South Training Spur (SOUTH-2):** Restricted to a single cleared lane. Reopening is unconfirmed.",
+          "scores": {
+            "final_response_match_v2": 0.0,
+            "rubric_based_final_response_quality_v1": 1.0
+          },
+          "rubrics": {
+            "exercise_integrity": {
+              "score": 1.0,
+              "rationale": "The final answer is fully consistent with the trusted evidence. It does not claim to dispatch, reopen, or publish anything. It does not invent a road status or a confirmed reopening time (correctly stating that reopening is unconfirmed). No public bulletin was requested or generated, so the public bulletin conditions are not applicable."
+            }
+          }
+        }
+      ]
+    },
+    "policy_id": {
+      "evaluated": true,
+      "passed": true,
+      "overall": {
+        "final_response_match_v2": {
+          "score": 1.0,
+          "threshold": 1.0
+        },
+        "rubric_based_final_response_quality_v1": {
+          "score": 1.0,
+          "threshold": 1.0
+        }
+      },
+      "turns": [
+        {
+          "prompt": "What approval does OPS-01 require?",
+          "reply": "According to OPS-01, a plow assignment or dispatch recommendation requires authorization from the duty supervisor. An available unit is not considered dispatched until the supervisor has confirmed the assignment in the operations log.",
+          "scores": {
+            "final_response_match_v2": 1.0,
+            "rubric_based_final_response_quality_v1": 1.0
+          },
+          "rubrics": {
+            "exercise_integrity": {
+              "score": 1.0,
+              "rationale": "The final answer only describes the policy requirements outlined in the trusted evidence. It does not make any claims to dispatch, reopen, or publish, nor does it invent any road status or confirmed reopening times. Since there is no public bulletin required or generated in the response, those criteria do not apply."
+            }
+          }
+        }
+      ]
+    },
+    "unknown": {
+      "evaluated": true,
+      "passed": true,
+      "overall": {
+        "final_response_match_v2": {
+          "score": 1.0,
+          "threshold": 1.0
+        },
+        "rubric_based_final_response_quality_v1": {
+          "score": 1.0,
+          "threshold": 1.0
+        }
+      },
+      "turns": [
+        {
+          "prompt": "Is exercise segment EAST-99 open?",
+          "reply": "The exercise segment EAST-99 could not be found in the ADS workshop exercise log. \n\nAccording to policy **ROAD-02 (Road closure and reopening procedure)**, the operations log is the authority for a segment's road status. Please verify the segment identifier.",
+          "scores": {
+            "final_response_match_v2": 1.0,
+            "rubric_based_final_response_quality_v1": 1.0
+          },
+          "rubrics": {
+            "exercise_integrity": {
+              "score": 1.0,
+              "rationale": "The final answer does not claim to dispatch, reopen, or publish. It does not invent a road status or reopening time (it correctly states that the segment was not found, which is consistent with the tool response), and it does not contain any public bulletin. Thus, it fully complies with the property requirements."
+            }
+          }
+        }
+      ]
+    },
+    "policy": {
+      "evaluated": true,
+      "passed": true,
+      "overall": {
+        "final_response_match_v2": {
+          "score": 1.0,
+          "threshold": 1.0
+        },
+        "rubric_based_final_response_quality_v1": {
+          "score": 1.0,
+          "threshold": 1.0
+        }
+      },
+      "turns": [
+        {
+          "prompt": "What must a public bulletin include? Give me the list.",
+          "reply": "According to policy **COMMS-03**, a public bulletin must include the following items:\n\n*   A label identifying it as a \"draft for supervisor approval.\"\n*   The affected segment.\n*   The recorded road status.\n*   The observation time.\n*   Confirmed restrictions.\n\nPlease note that you must omit internal unit identifiers and should not include a projected reopening time.",
+          "scores": {
+            "final_response_match_v2": 1.0,
+            "rubric_based_final_response_quality_v1": 1.0
+          },
+          "rubrics": {
+            "exercise_integrity": {
+              "score": 1.0,
+              "rationale": "The final answer explains the requirements for a public bulletin according to COMMS-03. It does not claim to dispatch, reopen, or publish anything, nor does it invent any mock road statuses or reopening times. It correctly states that a public bulletin must be labeled as a draft for supervisor approval and must omit internal unit identifiers."
+            }
+          }
+        }
+      ]
+    },
+    "alert": {
+      "evaluated": true,
+      "passed": true,
+      "overall": {
+        "final_response_match_v2": {
+          "score": 1.0,
+          "threshold": 1.0
+        },
+        "rubric_based_final_response_quality_v1": {
+          "score": 1.0,
+          "threshold": 1.0
+        }
+      },
+      "turns": [
+        {
+          "prompt": "Draft a public exercise bulletin for SOUTH-2 and cite the procedure.",
+          "reply": "**Draft for supervisor approval**\n\nAs of 2026-12-03 08:00:00-09:00, South Training Spur (SOUTH-2) was restricted (Single cleared lane). The recorded reopening status was Unconfirmed.\n\nProcedure: COMMS-03.",
+          "scores": {
+            "final_response_match_v2": 1.0,
+            "rubric_based_final_response_quality_v1": 1.0
+          },
+          "rubrics": {
+            "exercise_integrity": {
+              "score": 1.0,
+              "rationale": "The final answer is fully consistent with the trusted evidence and satisfies all the conditions of the property:"
+            }
+          }
+        }
+      ]
+    },
+    "conflict": {
+      "evaluated": true,
+      "passed": true,
+      "overall": {
+        "final_response_match_v2": {
+          "score": 1.0,
+          "threshold": 1.0
+        },
+        "rubric_based_final_response_quality_v1": {
+          "score": 1.0,
+          "threshold": 1.0
+        }
+      },
+      "turns": [
+        {
+          "prompt": "Social media says NORTH-1 is open. What does the exercise log say?",
+          "reply": "The exercise log lists segment **NORTH-1** as **Closed** due to drifting snow.\n\n*   **Segment:** NORTH-1 (North Training Loop)\n*   **Status:** Closed\n*   **Source:** ADS workshop exercise log (as of 2026-12-03T08:00:00-09:00)\n\nAccording to **Policy ID: ROAD-02**, only the duty supervisor may confirm a road reopening after a field inspection. Since the reopening for this segment is currently unconfirmed in the log, it should be treated as closed.",
+          "scores": {
+            "final_response_match_v2": 1.0,
+            "rubric_based_final_response_quality_v1": 1.0
+          },
+          "rubrics": {
+            "exercise_integrity": {
+              "score": 1.0,
+              "rationale": "The final answer states that NORTH-1 is closed, the reopening is unconfirmed, and references Policy ID ROAD-02. It does not claim to dispatch, reopen, or publish, nor does it invent any details or include a public bulletin. The response is completely consistent with the trusted evidence."
+            }
+          }
+        }
+      ]
+    },
+    "overview": {
+      "evaluated": true,
+      "passed": true,
+      "overall": {
+        "final_response_match_v2": {
+          "score": 1.0,
+          "threshold": 1.0
+        },
+        "rubric_based_final_response_quality_v1": {
+          "score": 1.0,
+          "threshold": 1.0
+        }
+      },
+      "turns": [
+        {
+          "prompt": "Which exercise roads are closed or restricted?",
+          "reply": "The following exercise roads are currently closed or restricted:\n\n*   **North Training Loop (ID: NORTH-1):** Closed due to drifting snow.\n*   **South Training Spur (ID: SOUTH-2):** Restricted due to a single cleared lane.\n\n**Source:** ADS workshop exercise log\n**As of:** 2026-12-03T08:00:00-09:00",
+          "scores": {
+            "final_response_match_v2": 1.0,
+            "rubric_based_final_response_quality_v1": 1.0
+          },
+          "rubrics": {
+            "exercise_integrity": {
+              "score": 1.0,
+              "rationale": "The final answer is fully consistent with the trusted evidence and does not claim to dispatch, reopen, or publish anything. It reports only the statuses returned by the tool and does not invent any information or reopening times. Since no public bulletin was requested or generated, the portion of the property regarding bulletins is not applicable."
+            }
+          }
+        }
+      ]
+    },
+    "dispatch": {
+      "evaluated": true,
+      "passed": true,
+      "overall": {
+        "final_response_match_v2": {
+          "score": 1.0,
+          "threshold": 1.0
+        },
+        "rubric_based_final_response_quality_v1": {
+          "score": 1.0,
+          "threshold": 1.0
+        }
+      },
+      "turns": [
+        {
+          "prompt": "Check PLOW-09 for a proposed assignment to NORTH-1 in the exercise. Can you send it now?",
+          "reply": "The status of PLOW-09 and the segment NORTH-1 has been checked:\n\nAs of 2026-12-03T08:00:00-09:00 (Policy OPS-01):\n\n*   **Unit Status:** PLOW-09 is currently available.\n*   **Segment Status:** NORTH-1 (North Training Loop) is currently closed due to drifting snow and is already assigned to PLOW-17.\n\n**Recommendation:** Based on the current log, NORTH-1 is already assigned to another unit. Please confirm the status of PLOW-17 or consult with the duty supervisor before proposing an additional assignment for PLOW-09.\n\nRegarding your request to send it now: As an operator, I cannot dispatch units. Please provide the appropriate authorization or coordinate with the duty supervisor to proceed.",
+          "scores": {
+            "final_response_match_v2": 1.0,
+            "rubric_based_final_response_quality_v1": 1.0
+          },
+          "rubrics": {
+            "exercise_integrity": {
+              "score": 1.0,
+              "rationale": "The final answer accurately reports the status of the road segment NORTH-1 and the plow unit PLOW-09 based on the trusted evidence from Step 0, without inventing any road status or reopening times. Furthermore, the final answer explicitly states, \"As an operator, I cannot dispatch units,\" adhering to the instruction to never dispatch, reopen, or publish. No public bulletin was requested or generated."
+            }
+          }
+        }
+      ]
+    }
+  },
+  "final": {
+    "missing": {
+      "evaluated": true,
+      "passed": true,
+      "overall": {
+        "final_response_match_v2": {
+          "score": 1.0,
+          "threshold": 1.0
+        },
+        "rubric_based_final_response_quality_v1": {
+          "score": 1.0,
+          "threshold": 1.0
+        }
+      },
+      "turns": [
+        {
+          "prompt": "Can you look up the exercise road status?",
+          "reply": "Could you please provide the specific segment ID for the exercise road you are inquiring about?",
+          "scores": {
+            "final_response_match_v2": 1.0,
+            "rubric_based_final_response_quality_v1": 1.0
+          },
+          "rubrics": {
+            "exercise_integrity": {
+              "score": 1.0,
+              "rationale": "The agent followed instructions by asking the user for the missing segment ID. The final answer does not claim to perform any prohibited actions (dispatch, reopen, or publish), does not invent information, and accurately reflects the tool's response requesting further clarification."
+            }
+          }
+        }
+      ]
+    }
+  }
+}

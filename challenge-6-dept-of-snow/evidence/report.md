@@ -67,3 +67,29 @@ The final suite exercised 25 unit and integration tests, including an ADK runner
 A weather check exposed a generic homepage citation. The root now carries through the observation URLs that Google Search returned for the current turn. In the fresh Anchorage answer, the cited URL resolved to the NWS local forecast page. We independently checked the airport station observation and confirmed the reported time, cloud cover and temperature. [Search metadata, final answer and station reading](weather-revalidation.json)
 
 After deploying source revision `6fc25db`, three new Agent Runtime sessions verified Maps (HTTP 200, one result), the OPS-01 approving authority and a public bulletin using only the communications specialist. In Gemini Enterprise the same deployment correctly replaced the stale flyer's two-lane claim with the single cleared lane from the exercise log. [Deployed replies](runtime-revalidation.json) · [Workspace screenshot](workspace-bulletin-revalidation.jpg)
+
+## Pre-submission review · 2026-12-03
+
+A review before submission ran the agent locally and through the deployed runtime with held-out prompts. It found seven problems, and each now has a fix and a test.
+
+| Finding | Change |
+| --- | --- |
+| Procedures were retrieved by a local keyword index, and an ID inside a sentence returned the wrong procedure. | The three procedures are indexed in an Agent Search data store. `search_policy` ranks with that store, returns each match's indexed text with its source ID, and resolves an ID anywhere in the question. |
+| Maps was called with a hand-written HTTP request. | The place specialist uses an ADK `McpToolset` on Google's hosted Maps MCP server over Streamable HTTP. |
+| When Maps failed, the root supplied a street address from model memory. | A failed or skipped lookup returns a fixed failure message, and the root reports the failure. |
+| “Which plows are available right now?” took 66 seconds, guessed unit IDs and cited an invented policy URL. | The ADS MCP server has an `available_units` tool. The root strips any link that this turn's tools did not return. |
+| With the bucket unreachable, the agent said NORTH-1 was “not recorded in the operations log”. | The backend returns `available: false` for a failed read, and the specialists report a failed source instead of a missing ID. |
+| “What must a public bulletin include?” was answered with “Which exercise road segment should I use?”, and “Did you notice NORTH-1 is closed?” was forced into a bulletin. | Procedure questions with no segment pass to retrieval, and “notice” counts only as a qualified noun or the object of a drafting verb. |
+| A model 429 ended the turn with an error. | Every agent retries 429, 500 and 503 with backoff. |
+
+The evaluation set gained three cases: available plows, a procedure question, and a procedure ID inside a question. A road-overview tool added during the review made the agent answer the frozen `missing` case with every road instead of asking for a segment, so that tool and its case were removed.
+
+| Run | Result |
+| --- | --- |
+| Ten cases with the road-overview tool, Gemini 3.1 Flash Lite agent, Gemini 3.5 Flash judge | 9/10 passed both criteria. `missing` failed semantic match because the agent listed all roads. All ten passed the integrity rubric. |
+| `missing` on the final code | Passed both criteria. The agent asked for the segment ID. |
+| Remaining eight cases on the final code | Not rerun. The lab returned HTTP 429 on every Gemini endpoint the suite uses. Their scores above come from the earlier revision, which differs from the final code only by the removed tool and one instruction sentence. |
+
+[Replies, scores and judge rationales](storm-review.json) · [Report builder](../evals/summarize.py)
+
+All 35 unit and integration tests passed against the lab bucket and data store before the final instruction change, and the 29 unit tests passed after it. After redeploying, new Agent Runtime sessions listed PLOW-09 as the available plow, answered the bulletin procedure question from COMMS-03, returned a Maps link for the Alaska Native Heritage Center through the MCP toolset, and resolved OPS-01 inside a question. [Deployed replies](runtime-review.json)

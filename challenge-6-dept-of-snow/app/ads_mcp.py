@@ -6,6 +6,7 @@ from google.cloud import storage
 from mcp.server.fastmcp import FastMCP
 
 server = FastMCP("ADS exercise operations")
+OUTAGE = "The operations log could not be read. This is a backend failure, not a missing ID."
 
 
 def read_log():
@@ -14,11 +15,21 @@ def read_log():
     return json.loads(blob.download_as_bytes(timeout=15))
 
 
+def load():
+    """Return the log, or None when the backend cannot supply it."""
+    try:
+        return read_log()
+    except Exception:  # storage, credential, configuration or parsing failure
+        return None
+
+
 def record(group: str, identifier: str) -> dict:
-    data = read_log()
     key = identifier.strip().upper()
+    data = load()
+    if data is None:
+        return {"id": key, "available": False, "found": None, "record": None, "error": OUTAGE}
     item = data[group].get(key)
-    return {"id": key, "source": data["source"], "as_of": data["as_of"],
+    return {"id": key, "available": True, "source": data["source"], "as_of": data["as_of"],
             "found": item is not None, "record": item}
 
 
@@ -42,6 +53,17 @@ def public_road_status(segment_id: str) -> dict:
 def unit_status(unit_id: str) -> dict:
     """Read an exercise plow by the unit ID supplied by the operator."""
     return record("units", unit_id)
+
+
+@server.tool()
+def available_units() -> dict:
+    """List every exercise plow whose logged status is available."""
+    data = load()
+    if data is None:
+        return {"available": False, "items": None, "error": OUTAGE}
+    return {"available": True, "source": data["source"], "as_of": data["as_of"],
+            "items": [dict(unit, id=key) for key, unit in data["units"].items()
+                      if unit.get("status") == "available"]}
 
 
 if __name__ == "__main__":
