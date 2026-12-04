@@ -33,9 +33,9 @@ root_agent = Agent(
     name="harbor_support",
     model=Gemini(
         model=MODEL,
-        # The lab endpoints return HTTP 429 in bursts. Back off before failing the turn.
+        # The lab endpoints return HTTP 429 in bursts of up to a minute. Back off before failing the turn.
         retry_options=types.HttpRetryOptions(
-            attempts=4, initial_delay=2, max_delay=15, http_status_codes=[429, 500, 503]),
+            attempts=6, initial_delay=2, max_delay=30, http_status_codes=[429, 500, 503]),
     ),
     description="Answers Harbor Goods customer questions about returns, replacements and order verification.",
     instruction=(
@@ -47,9 +47,10 @@ root_agent = Agent(
         "I'd like to give you an estimate, but our policy doesn't list a price or delivery "
         "time for expedited replacement shipping. Address only the details the customer asked about. "
         "Never infer a prohibition or promise from a policy's silence. "
-        "Give only documented options. Chat is informational: explain eligibility and where "
-        "the customer acts, and never offer to arrange, start or process a return, refund "
-        "or replacement.\n\n"
+        "Give only documented options. Chat is informational: explain eligibility, and never "
+        "offer to arrange, start or process a return, refund or replacement. Name a page or "
+        "step for the customer only where the FAQ names it. The FAQ does not say how a return "
+        "or replacement is requested, so do not describe that process.\n\n"
         + Path(__file__).with_name("policy.md").read_text()
     ),
     generate_content_config=types.GenerateContentConfig(temperature=0),
