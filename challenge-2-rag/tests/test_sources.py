@@ -40,3 +40,35 @@ class SourceTests(unittest.TestCase):
         self.assertNotIn("https://example.org/invented", result)
         clear_public_sources(context)
         self.assertEqual(context.state["public_sources"], [])
+
+
+def web(title, uri):
+    return types.GroundingChunk(web=types.GroundingChunkWeb(title=title, domain=title, uri=uri))
+
+
+class PublicSourceTests(unittest.TestCase):
+    def ask(self, chunks):
+        context = SimpleNamespace(agent_name="public_programs", state={})
+        answer = LlmResponse(
+            content=types.Content(role="model", parts=[types.Part(text="Rain is likely.")]),
+            grounding_metadata=types.GroundingMetadata(grounding_chunks=chunks))
+        return attach_sources(context, answer).content.parts[0].text, context.state["public_sources"]
+
+    def test_general_web_answers_keep_their_grounding_sources(self):
+        text, sources = self.ask([web("weather.gov", "https://example.org/nws")])
+        self.assertIn("Rain is likely.", text)
+        self.assertEqual(sources, ["[weather.gov](https://example.org/nws)"])
+
+    def test_oregon_agencies_lead_and_repeated_publishers_are_numbered(self):
+        _, sources = self.ask([web("epa.gov", "https://example.org/epa"),
+                               web("oregon.gov", "https://example.org/deq-1"),
+                               web("oregon.gov", "https://example.org/deq-2"),
+                               web("oregon.gov", "https://example.org/deq-1")])
+        self.assertEqual(sources, ["[oregon.gov (1)](https://example.org/deq-1)",
+                                   "[oregon.gov (2)](https://example.org/deq-2)",
+                                   "[epa.gov](https://example.org/epa)"])
+
+    def test_ungrounded_public_answer_is_withheld(self):
+        text, sources = self.ask([])
+        self.assertEqual(text, "No supporting source was returned for this question.")
+        self.assertEqual(sources, [])

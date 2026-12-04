@@ -1,13 +1,13 @@
 # Challenge 2 · Nightjar Repair Collective
 
-The fictional Nightjar Repair Collective runs an Oregon community repair desk. A visitor may need an internal pickup deadline, a public Oregon agency recycling resource, or both. The router delegates internal questions to a private Agent Search specialist and public agency questions to a Google Search specialist. An internal question with missing evidence remains unanswered unless the question also has a meaningful public component.
+The fictional Nightjar Repair Collective runs an Oregon community repair desk. A visitor may need an internal pickup deadline, a public Oregon agency recycling resource, or both. The router delegates internal questions to a private Agent Search specialist and public or live questions to a Google Search specialist. An internal question with missing evidence remains unanswered unless the question also has a meaningful public component.
 
 ## How the desk answers
 
 | Request | Route | Source the visitor sees |
 | --- | --- | --- |
 | Nightjar pickup, bookings, or tool loans | Private specialist → managed Agent Search data store | Procedure card filename from retrieval metadata |
-| State recycling program | Public specialist → Google Search | Oregon agency links from search grounding metadata |
+| State recycling program, weather or other public fact | Public specialist → Google Search | Links from search grounding metadata, Oregon agencies first |
 | Internal rule plus public option | Router gives each specialist its part of the request | Internal facts and public guidance with separate sources |
 
 The router uses the two specialists as tools so it can ask one or both and compose a single reply. It sends the public specialist only the public portion. [Router and source callbacks](nightjar/agent.py) · [Agent Search](https://adk.dev/integrations/agent-search/) · [Google Search](https://adk.dev/integrations/google-search/) · [ADK tool limitations](https://adk.dev/tools/limitations/)
@@ -23,7 +23,7 @@ Gemini 3.8 Flash generated all [six Nightjar procedure cards](corpus/) for this 
 ```sh
 export GOOGLE_CLOUD_PROJECT="$(gcloud config get-value project)"
 export GOOGLE_CLOUD_LOCATION=global GOOGLE_GENAI_USE_VERTEXAI=true
-export WORKSHOP_MODEL=gemini-3.6-flash
+export WORKSHOP_MODEL=gemini-3.5-flash  # optional fallback when the default returns HTTP 429
 export DISCOVERY_ENGINE_DATASTORE_FULL_NAME="projects/${GOOGLE_CLOUD_PROJECT}/locations/global/collections/default_collection/dataStores/nightjar-repair-desk"
 uv sync --locked
 uv run adk web
@@ -33,9 +33,11 @@ Select **nightjar** and ask “How long do I have to pick up a repaired device a
 
 ## Grounding checks
 
-The private specialist exposes the source filename from grounding metadata. The public specialist records its Oregon agency grounding references in state. The router renders clickable web citations from those sources for the current turn. An earlier reply contained a model-written Oregon DEQ URL that returned 404. Taking URLs from grounding metadata corrected that issue.
+The private specialist exposes the source filename from grounding metadata. The public specialist records its grounding references in state, with Oregon agency pages first and repeated publishers numbered. The router renders clickable web citations from those sources for the current turn. An answer with no grounding source is withheld. An earlier reply contained a model-written Oregon DEQ URL that returned 404. Taking URLs from grounding metadata corrected that issue.
 
-Run `uv run python -m unittest discover -s tests` for the grounding regressions.
+An earlier version kept only oregon.gov sources, so a weather or federal question was refused. The current public specialist answers any public question that Google Search can ground. On 2026-12-03 it answered “Is it going to rain in Portland, Oregon today?” from weather.gov and an EPA battery-recycling question from epa.gov. The mixed pickup and recycling question still listed three oregon.gov pages first.
+
+Run `uv run python -m unittest discover -s tests` for the six grounding tests.
 
 On 2026-12-03 the import completed with six successes in six documents. A direct search for the loan-tool return procedure ranked `nightjar-06.txt` first. The [mixed-turn trace](evidence/routing.json) records the private pickup question separately from the public recycling question, the three-business-day answer from `nightjar-02.txt`, and HTTP 200 for all three Oregon DEQ citations.
 
