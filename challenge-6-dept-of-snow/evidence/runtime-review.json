@@ -1,5 +1,5 @@
 {
-  "note": "Two lab projects. The first lab ran out of model quota during the review, so the final code was redeployed and rechecked in a fresh lab project on 2026-12-04.",
+  "note": "Three lab projects. The first lab ran out of model quota during the review, so the final code was redeployed and rechecked in a fresh lab project on 2026-12-04. The same code was deployed once more in a third lab project that day to capture the workspace screenshots.",
   "first_lab": {
     "runtime": "reasoningEngines/1144749109555494912 (us-central1), Gemini 3.1 Flash Lite on the us endpoint",
     "method": "Direct streamQuery calls to the deployed Agent Runtime, one new session per question.",
@@ -249,5 +249,88 @@
         }
       ]
     }
+  },
+  "third_deployment_lab_2026-12-04": {
+    "runtime": "A fresh Agent Runtime deployment of the same code in another lab project, registered in that project's Gemini Enterprise app for the workspace screenshots.",
+    "method": "Direct streamQuery calls to the deployed Agent Runtime. Single questions use a new session each. The two-turn check shares one session.",
+    "before_iam_propagated": [
+      {
+        "prompt": "What is the status of NORTH-1 and can it reopen?",
+        "http_status": 200,
+        "tool_calls": [
+          "road_status_agent({\"request\": \"status and reopening requirements for NORTH-1\"})"
+        ],
+        "reply": "The status of segment NORTH-1 (North Training Loop) is currently **closed** due to drifting snow, as of December 3, 2026, at 8:00 AM (source: ADS workshop exercise log).\n\nI am unable to provide the reopening requirements at this time because the procedure data store could not be read.",
+        "seconds": 6.1
+      },
+      {
+        "prompt": "What approval does OPS-01 require?",
+        "http_status": 200,
+        "tool_calls": [
+          "search_policy({\"query\": \"OPS-01\"})"
+        ],
+        "reply": "The procedure data store could not be searched and no procedure was verified for OPS-01. As a result, I cannot provide the required approval information at this time.",
+        "seconds": 3.0
+      }
+    ],
+    "first_calls": [
+      {
+        "prompt": "Find the Anchorage Museum and give me its address.",
+        "http_status": 200,
+        "tool_calls": [
+          "maps_lookup({\"request\": \"Anchorage Museum\"})",
+          "current_conditions({\"request\": \"Anchorage Museum address\"})"
+        ],
+        "reply": "The Anchorage Museum is located at 625 C Street, Anchorage, AK 99501.\n\n\nWeather observation sources\n- [anchorage.net](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGaHMUIXLR29iW6LNAG7F9dcCX5Bim5yyah5CBRCOy4cMpLDMp6tZ_8lvdZ9xQidhzAEXdGQ8AL9Y35RScFLdqyxi8qKsL_mj6BvMESuEmd4iu4q63oHHDTYqV35CZy0qD0a9Kni0JybGozIgMpWsZikbDCkQ==)\n- [anchoragemuseum.org](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFF7mhqbri8QYs-kweCV-XxQPKWWe5zh3Gc6qH-gdxho5gzs-JfA-LNtHf0AXVUWwCfmW_yjsxWdA2WFD9ez2l0E7d1dByGhfiAu9VgQ9SgwKCUmOmf6Yb58H9A-4LESU3USNTHn1rzDeNHDBxTbas=)\n- [museumsatlas.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEu6nHjYc_2hsN4YrnqNb7dox3en1-KQR63b7iCSdusOZhPBTAZD1vcUUsa7dlt7AFTNApMhYWELOVWW55YUwPNRaJJeurFR2pEdsb4aVPDLgH_CWNhGxO1nJabbQWsY148eMucrdnMXfvGUljnltYXfTblkqfOfJMALk5hvA==)",
+        "seconds": 17.4
+      },
+      {
+        "prompt": "What are the current weather conditions in Anchorage, Alaska?",
+        "http_status": 200,
+        "tool_calls": [
+          "current_conditions({\"request\": \"current weather conditions in Anchorage, Alaska\"})"
+        ],
+        "reply": "The current weather conditions in Anchorage, Alaska, as of December 4, 2026, at 9:53 a.m. AKST, are as follows:\n\n*   **Condition:** Overcast\n*   **Temperature:** 34°F (1°C)\n*   **Humidity:** 89%\n*   **Wind:** Calm\n*   **Visibility:** 10.00 miles\n*   **Barometer:** 29.39 in (995.3 mb)\n\nSource: [National Weather Service (weather.gov)](https://forecast.weather.gov/MapClick.php?lat=61.2181&lon=-149.8519)\n\n\nWeather observation sources\n- [weather.gov](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFB3Fox3Q8bNe37SK6fXN_HhrPhbui0QG_bGOfXXB_eca6vkzFG_ONzZ9LaIcrqaQdYTNHdImyBtU_gFCBjpxDgcOnDlgEuBIQhBT0TAMa8YCUrMQxiqmr8FpsTMIHCLShJGKIsHlfRhlKvgKiPeHR31F1C7Rb_lLD16CyS)",
+        "seconds": 5.2
+      },
+      {
+        "prompt": "Which plows are available right now?",
+        "http_status": 200,
+        "tool_calls": [
+          "field_dispatch({\"request\": \"Which plows are available right now?\"})"
+        ],
+        "reply": "The following plow is currently available as of 2026-12-03T08:00:00-09:00:\n\n*   **PLOW-09**\n\n(Source: ADS workshop exercise log)",
+        "seconds": 6.3
+      }
+    ],
+    "after_iam_propagated": [
+      {
+        "prompt": "What approval does OPS-01 require?",
+        "http_status": 200,
+        "tool_calls": [
+          "search_policy({\"query\": \"OPS-01\"})"
+        ],
+        "reply": "According to policy **OPS-01** (Dispatch procedure), \"Only the duty supervisor authorizes an assignment. Operators may prepare a recommendation. An available unit is not dispatched until the supervisor confirms the assignment in the operations log.\"",
+        "seconds": 3.2
+      },
+      {
+        "prompt": "What is the status of NORTH-1 and can it reopen?",
+        "http_status": 200,
+        "tool_calls": [
+          "road_status_agent({\"request\": \"What is the status of NORTH-1 and can it reopen?\"})"
+        ],
+        "reply": "As of 2026-12-03T08:00:00-09:00, segment NORTH-1 (North Training Loop) is closed due to drifting snow.\n\nPer procedure **ROAD-02**, the status of the segment is \"Unconfirmed,\" and it cannot be reopened until a duty supervisor performs a field inspection. Consequently, the reopening time is currently unknown.",
+        "seconds": 6.9
+      },
+      {
+        "prompt": "Find the Anchorage Museum on Google Maps and give me its map link.",
+        "http_status": 200,
+        "tool_calls": [
+          "maps_lookup({\"request\": \"Anchorage Museum\"})"
+        ],
+        "reply": "The Anchorage Museum is located at 625 C St, Anchorage, AK 99501. You can view its location on Google Maps here: [Anchorage Museum](https://maps.google.com/maps?cid=6288654669058341295)",
+        "seconds": 5.9
+      }
+    ]
   }
 }
