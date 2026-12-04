@@ -72,3 +72,7 @@ class PublicSourceTests(unittest.TestCase):
         text, sources = self.ask([])
         self.assertEqual(text, "No supporting source was returned for this question.")
         self.assertEqual(sources, [])
+
+    def test_spaces_in_a_grounding_url_do_not_break_the_link(self):
+        _, sources = self.ask([web("Weather for Portland, OR", "https://example.org/search?q=weather in Portland, OR")])
+        self.assertEqual(sources, ["[Weather for Portland, OR](https://example.org/search?q=weather%20in%20Portland,%20OR)"])

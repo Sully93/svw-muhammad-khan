@@ -23,9 +23,9 @@ MAX_SOURCES = 5
 
 
 def model():
-    # The lab endpoints return HTTP 429 in bursts. Back off before failing the turn.
+    # The lab endpoints return HTTP 429 in bursts of up to a minute. Back off before failing the turn.
     return Gemini(model=MODEL, retry_options=types.HttpRetryOptions(
-        attempts=4, initial_delay=2, max_delay=15, http_status_codes=[429, 500, 503]))
+        attempts=6, initial_delay=2, max_delay=30, http_status_codes=[429, 500, 503]))
 
 
 def oregon_agency(source):
@@ -67,7 +67,8 @@ def attach_sources(callback_context, llm_response: LlmResponse):
             repeat = sum(1 for s in web[:MAX_SOURCES] if (s.title or s.domain or "Web source") == label)
             if repeat > 1:
                 label = f"{label} ({sum(1 for s in sources if s.startswith(f'[{label} (')) + 1})"
-            sources.append(f"[{label}]({source.uri})")
+            # A redirect or search URL may contain spaces, which would end the link early.
+            sources.append(f"[{label}]({source.uri.replace(' ', '%20')})")
         callback_context.state["public_sources"] = sources
     if sources:
         answer = "\n".join(part.text for part in llm_response.content.parts or [] if part.text and not part.thought)

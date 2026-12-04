@@ -45,7 +45,10 @@ On 2026-12-03 the import completed with six successes in six documents. A direct
 | --- | --- |
 | Private loan-tool procedure | [Nightjar loan-tool answer](evidence/private.jpg) |
 | Public recycling program | [Oregon E-Cycles answer](evidence/public.jpg) |
+| Live public question | [Portland weather answer](evidence/public-live.jpg) |
 | Mixed pickup and recycling request | [Both specialists](evidence/mixed.jpg) |
+
+The four screenshots show the current code on 2026-12-04 in a second lab project, with the data store rebuilt from the checked-in cards and the default Gemini 3.8 Flash model. The earlier checks below ran in the first lab.
 
 The public-only check used the default Gemini 3.8 Flash model. When that model returned temporary capacity errors, the private and mixed checks used Gemini 3.6 Flash via the existing `WORKSHOP_MODEL` setting. Both runs used the same agent code, data store and source-filtering rules.
 
