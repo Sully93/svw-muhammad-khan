@@ -19,9 +19,9 @@ SERVER = Path(__file__).resolve().parents[1] / "nws_server.py"
 
 
 def model():
-    # The lab endpoints return HTTP 429 in bursts. Back off before failing the turn.
+    # The lab endpoints return HTTP 429 in bursts of up to a minute. Back off before failing the turn.
     return Gemini(model=MODEL, retry_options=types.HttpRetryOptions(
-        attempts=4, initial_delay=2, max_delay=15, http_status_codes=[429, 500, 503]))
+        attempts=6, initial_delay=2, max_delay=30, http_status_codes=[429, 500, 503]))
 
 
 def trace_call(tool, args, tool_context, tool_response):
