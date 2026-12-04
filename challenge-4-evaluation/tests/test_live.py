@@ -40,7 +40,7 @@ class LiveSupportTest(unittest.IsolatedAsyncioTestCase):
             "My personalized mug was delivered exactly 14 days ago. It arrived cracked. "
             "Am I eligible for a free replacement?"
         )
-        self.assertIn("free replacement", answer)
+        self.assertRegex(answer, r"free[- ]replacement")
         self.assertNotRegex(answer, r"[^.!?]*(?:deliver|receiv|arriv|how long|how many days)[^.!?]*\?")
         self.assertNotRegex(answer, r"ship|expedit|undocumented|unspecified|unknown")
         self.assertNotRegex(answer, r"(?:fee|cost|charge)s?.{0,60}(?:not specified|unclear)")
@@ -60,7 +60,7 @@ class LiveSupportTest(unittest.IsolatedAsyncioTestCase):
             "Have I missed the free replacement window? What other remedies are available?"
         )
         self.assertRegex(answer, r"(?:14|fourteen)[- ](?:calendar[- ])?day")
-        self.assertIn("free replacement", answer)
+        self.assertRegex(answer, r"free[- ]replacement")
         self.assertRegex(answer, r"unspecified|unknown|unlisted|unavailable|not |n't|n’t|no information")
         self.assertNotRegex(
             answer,

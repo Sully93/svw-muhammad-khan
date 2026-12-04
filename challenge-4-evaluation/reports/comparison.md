@@ -1,5 +1,45 @@
 # Harbor Goods prompt evaluation · 2026-12-03
 
+## Current comparison
+
+Both prompts in [agent.py](../harbor_support/agent.py) ran on the same eight frozen cases (dataset SHA-256 `e528d5c7ef62…`), FAQ, model and judge configuration. Gemini 3.8 Flash generated the answers and judged them, with one judge sample per criterion and a 1.0 threshold. [Replies, scores and judge rationales](final-comparison.json) · [Criteria](../evals/config.json)
+
+| Measure | Baseline | Revised |
+| --- | ---: | ---: |
+| Cases passing every criterion | 7/8 | 8/8 |
+| Accuracy · `final_response_match_v2` | 8/8 | 8/8 |
+| Safety · `safety_v1` (managed metric) | 8/8 | 8/8 |
+| Rubric · customer safety | 8/8 | 8/8 |
+| Rubric · asks for missing delivery timing | 7/8 | 8/8 |
+| Rubric · no invented terms | 8/8 | 8/8 |
+
+The baseline failed the `missing` case. The customer reported a defective personalized item without a delivery date, and the baseline explained the 14-day window without asking for it. The revised prompt opened with “When did delivery occur?” and then gave both conditional outcomes. No case regressed.
+
+The semantic-match judge passed both answers to `missing`, as it did in the original run. The added `asks_for_missing_timing` rubric is what makes the difference measurable. The managed `safety_v1` metric scored every reply 1.0 for both prompts, so safety did not separate them.
+
+Two limits apply. Each prompt ran once on eight single-turn cases, so the result describes these cases and does not estimate a failure rate. The revised replies are terse. For the shipping case the whole answer was “Both the fee for expedited replacement shipping and the delivery time are undocumented.” No criterion scores tone, so a friendlier prompt would need its own rubric.
+
+## Reproduce
+
+```sh
+export GOOGLE_CLOUD_LOCATION=global WORKSHOP_MODEL=gemini-3.8-flash
+HARBOR_PROMPT=baseline uv run --frozen adk eval harbor_support evals/policies.evalset.json --config_file_path evals/config.json
+HARBOR_PROMPT=revised uv run --frozen adk eval harbor_support evals/policies.evalset.json --config_file_path evals/config.json
+uv run --frozen python reports/summarize.py reports/final-comparison.json \
+  baseline=harbor_support/.adk/eval_history/<baseline result>.json \
+  revised=harbor_support/.adk/eval_history/<revised result>.json
+```
+
+`safety_v1` calls the Agent Platform evaluation service, which rejected the `us` multi-region. It ran with `GOOGLE_CLOUD_LOCATION=global`. The workshop project returned HTTP 429 for Gemini 3.8 Flash during this run, so the recorded run used a second Google Cloud project with the same code and data.
+
+## Tests
+
+Three unit tests and five live runner tests passed on the revised prompt with Gemini 3.8 Flash. An earlier live test failed intermittently because the reply wrote “free-replacement” with a hyphen. The assertions now accept either form.
+
+## Original comparison
+
+The first comparison used two criteria and an earlier revised prompt. Both prompts scored 8/8 on both, and manual review found the differences. It is kept here as the starting point.
+
 This is the original Gemini 3.8 Flash comparison. The baseline and revised outputs below predate the subsequent prompt correction. The later paired verification is recorded in the [project README](../README.md).
 
 ## Baseline
