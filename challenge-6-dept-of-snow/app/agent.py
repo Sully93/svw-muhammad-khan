@@ -17,8 +17,8 @@ from . import bulletin, links, maps, weather_sources
 from .policy import search_policy
 
 MODEL = os.getenv("WORKSHOP_MODEL", "gemini-3.8-flash")
-# The lab endpoints return HTTP 429 in bursts. Back off before failing the turn.
-RETRY = types.HttpRetryOptions(attempts=4, initial_delay=2, max_delay=15,
+# The lab endpoints return HTTP 429 in bursts of up to a minute. Back off before failing the turn.
+RETRY = types.HttpRetryOptions(attempts=6, initial_delay=2, max_delay=30,
                                http_status_codes=[429, 500, 503])
 OUTAGE = ("A tool result with available=false or an error means that source failed. Say the source "
           "could not be read. Never describe a failed read as a missing or unknown ID.")

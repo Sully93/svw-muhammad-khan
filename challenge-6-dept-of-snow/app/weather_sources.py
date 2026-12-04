@@ -21,7 +21,8 @@ def capture(callback_context, llm_response):
     for chunk in (metadata.grounding_chunks or []) if metadata else []:
         web = chunk.web
         if web and web.uri and urlsplit(web.uri).scheme == "https":
-            links[web.uri] = web.title or web.domain or "Weather source"
+            # A search URL may contain spaces, which would end the rendered link early.
+            links[web.uri.replace(" ", "%20")] = web.title or web.domain or "Weather source"
     callback_context.state[SOURCES] = links
     return cite(callback_context, llm_response)
 

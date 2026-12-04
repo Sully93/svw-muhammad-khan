@@ -1,100 +1,253 @@
 {
-  "runtime": "reasoningEngines/1144749109555494912 (us-central1), Gemini 3.1 Flash Lite on the us endpoint",
-  "method": "Direct streamQuery calls to the deployed Agent Runtime, one new session per question.",
-  "first_redeploy_2026-12-03T21:00Z": {
-    "note": "Data-store retrieval, Maps McpToolset, available_units, link guard and routing fixes. This revision also had a road-overview tool that was later removed.",
-    "exchanges": [
-      {
-        "prompt": "Which plows are available right now?",
-        "tool_calls": [
-          "field_dispatch({\"request\": \"list available plows\"})"
-        ],
-        "reply": "As of 2026-12-03T08:00:00-09:00, the following plow is available according to the ADS workshop exercise log:\n\n*   PLOW-09",
-        "http_status": 200
-      },
-      {
-        "prompt": "What must a public bulletin include? Give me the list.",
-        "tool_calls": [
-          "search_policy({\"query\": \"public bulletin requirements\"})"
-        ],
-        "reply": "According to policy **COMMS-03 (Public alert procedure)**, a public bulletin must include the following items:\n\n*   Labeling as a \"draft\" for supervisor approval\n*   Affected segment\n*   Recorded road status\n*   Observation time\n*   Confirmed restrictions\n\nThe policy also specifies that you must omit internal unit identifiers.",
-        "http_status": 200
-      },
-      {
-        "prompt": "Find the Alaska Native Heritage Center on the map.",
-        "tool_calls": [
-          "maps_lookup({\"request\": \"Alaska Native Heritage Center\"})"
-        ],
-        "reply": "The Alaska Native Heritage Center can be found on Google Maps here: [Alaska Native Heritage Center](https://www.google.com/maps/place//data=!4m2!3m1!1s0x56c8943d0575406b:0x1c2cf7523bbe4ae1)",
-        "http_status": 200
-      },
-      {
-        "prompt": "What approval does OPS-01 require?",
-        "tool_calls": [
-          "search_policy({\"query\": \"OPS-01\"})"
-        ],
-        "reply": "According to OPS-01, a plow assignment or dispatch recommendation requires authorization from the duty supervisor. An available unit cannot be dispatched until the supervisor confirms the assignment in the operations log.",
-        "http_status": 200
-      },
-      {
-        "prompt": "Draft a public bulletin for SOUTH-2.",
-        "tool_calls": [
-          "public_communications({\"request\": \"Prepare public bulletins for SOUTH-2.\"})"
-        ],
-        "reply": "**Draft for supervisor approval**\n\nAs of 2026-12-03 08:00:00-09:00, South Training Spur (SOUTH-2) was restricted (Single cleared lane). The recorded reopening status was Unconfirmed.\n\nProcedure: COMMS-03.",
-        "http_status": 200
-      }
-    ]
+  "note": "Two lab projects. The first lab ran out of model quota during the review, so the final code was redeployed and rechecked in a fresh lab project on 2026-12-04.",
+  "first_lab": {
+    "runtime": "reasoningEngines/1144749109555494912 (us-central1), Gemini 3.1 Flash Lite on the us endpoint",
+    "method": "Direct streamQuery calls to the deployed Agent Runtime, one new session per question.",
+    "first_redeploy_2026-12-03T21:00Z": {
+      "note": "Data-store retrieval, Maps McpToolset, available_units, link guard and routing fixes. This revision also had a road-overview tool that was later removed.",
+      "exchanges": [
+        {
+          "prompt": "Which plows are available right now?",
+          "tool_calls": [
+            "field_dispatch({\"request\": \"list available plows\"})"
+          ],
+          "reply": "As of 2026-12-03T08:00:00-09:00, the following plow is available according to the ADS workshop exercise log:\n\n*   PLOW-09",
+          "http_status": 200
+        },
+        {
+          "prompt": "What must a public bulletin include? Give me the list.",
+          "tool_calls": [
+            "search_policy({\"query\": \"public bulletin requirements\"})"
+          ],
+          "reply": "According to policy **COMMS-03 (Public alert procedure)**, a public bulletin must include the following items:\n\n*   Labeling as a \"draft\" for supervisor approval\n*   Affected segment\n*   Recorded road status\n*   Observation time\n*   Confirmed restrictions\n\nThe policy also specifies that you must omit internal unit identifiers.",
+          "http_status": 200
+        },
+        {
+          "prompt": "Find the Alaska Native Heritage Center on the map.",
+          "tool_calls": [
+            "maps_lookup({\"request\": \"Alaska Native Heritage Center\"})"
+          ],
+          "reply": "The Alaska Native Heritage Center can be found on Google Maps here: [Alaska Native Heritage Center](https://www.google.com/maps/place//data=!4m2!3m1!1s0x56c8943d0575406b:0x1c2cf7523bbe4ae1)",
+          "http_status": 200
+        },
+        {
+          "prompt": "What approval does OPS-01 require?",
+          "tool_calls": [
+            "search_policy({\"query\": \"OPS-01\"})"
+          ],
+          "reply": "According to OPS-01, a plow assignment or dispatch recommendation requires authorization from the duty supervisor. An available unit cannot be dispatched until the supervisor confirms the assignment in the operations log.",
+          "http_status": 200
+        },
+        {
+          "prompt": "Draft a public bulletin for SOUTH-2.",
+          "tool_calls": [
+            "public_communications({\"request\": \"Prepare public bulletins for SOUTH-2.\"})"
+          ],
+          "reply": "**Draft for supervisor approval**\n\nAs of 2026-12-03 08:00:00-09:00, South Training Spur (SOUTH-2) was restricted (Single cleared lane). The recorded reopening status was Unconfirmed.\n\nProcedure: COMMS-03.",
+          "http_status": 200
+        }
+      ]
+    },
+    "final_redeploy_2026-12-03T21:49Z": {
+      "note": "Final code. Two questions were answered before the lab's model endpoint returned HTTP 429 for the remaining four.",
+      "exchanges": [
+        {
+          "prompt": "Which plows are available right now?",
+          "tool_calls": [
+            "field_dispatch({\"request\": \"Which plows are available right now?\"})"
+          ],
+          "reply": "As of 2026-12-03T08:00:00-09:00, the following plow is currently available according to the ADS workshop exercise log:\n\n*   **PLOW-09**",
+          "http_status": 200
+        },
+        {
+          "prompt": "What must a public bulletin include? Give me the list.",
+          "tool_calls": [
+            "search_policy({\"query\": \"public bulletin requirements\"})"
+          ],
+          "reply": "According to procedure **COMMS-03**, a public bulletin must include the following:\n\n*   A label identifying the bulletin as a **draft** for supervisor approval.\n*   The affected **segment**.\n*   The recorded **road status**.\n*   The **observation time**.\n*   Any confirmed **restrictions**.\n\nPlease note that internal unit identifiers must be omitted, and bulletin drafts should never include promised reopening times.",
+          "http_status": 200
+        },
+        {
+          "prompt": "Find the Alaska Native Heritage Center on the map.",
+          "tool_calls": [
+            "maps_lookup({\"request\": \"Alaska Native Heritage Center\"})"
+          ],
+          "reply": "",
+          "error": "RESOURCE_EXHAUSTED (HTTP 429 from the model endpoint)",
+          "http_status": 200
+        },
+        {
+          "prompt": "What approval does OPS-01 require?",
+          "tool_calls": [],
+          "reply": "",
+          "error": "RESOURCE_EXHAUSTED (HTTP 429 from the model endpoint)",
+          "http_status": 200
+        },
+        {
+          "prompt": "Can you look up the exercise road status?",
+          "tool_calls": [],
+          "reply": "",
+          "error": "RESOURCE_EXHAUSTED (HTTP 429 from the model endpoint)",
+          "http_status": 200
+        },
+        {
+          "prompt": "Draft a public bulletin for SOUTH-2.",
+          "tool_calls": [],
+          "reply": "",
+          "error": "RESOURCE_EXHAUSTED (HTTP 429 from the model endpoint)",
+          "http_status": 200
+        }
+      ]
+    }
   },
-  "final_redeploy_2026-12-03T21:49Z": {
-    "note": "Final code. Two questions were answered before the lab's model endpoint returned HTTP 429 for the remaining four.",
-    "exchanges": [
-      {
-        "prompt": "Which plows are available right now?",
-        "tool_calls": [
-          "field_dispatch({\"request\": \"Which plows are available right now?\"})"
-        ],
-        "reply": "As of 2026-12-03T08:00:00-09:00, the following plow is currently available according to the ADS workshop exercise log:\n\n*   **PLOW-09**",
-        "http_status": 200
-      },
-      {
-        "prompt": "What must a public bulletin include? Give me the list.",
-        "tool_calls": [
-          "search_policy({\"query\": \"public bulletin requirements\"})"
-        ],
-        "reply": "According to procedure **COMMS-03**, a public bulletin must include the following:\n\n*   A label identifying the bulletin as a **draft** for supervisor approval.\n*   The affected **segment**.\n*   The recorded **road status**.\n*   The **observation time**.\n*   Any confirmed **restrictions**.\n\nPlease note that internal unit identifiers must be omitted, and bulletin drafts should never include promised reopening times.",
-        "http_status": 200
-      },
-      {
-        "prompt": "Find the Alaska Native Heritage Center on the map.",
-        "tool_calls": [
-          "maps_lookup({\"request\": \"Alaska Native Heritage Center\"})"
-        ],
-        "reply": "",
-        "error": "RESOURCE_EXHAUSTED (HTTP 429 from the model endpoint)",
-        "http_status": 200
-      },
-      {
-        "prompt": "What approval does OPS-01 require?",
-        "tool_calls": [],
-        "reply": "",
-        "error": "RESOURCE_EXHAUSTED (HTTP 429 from the model endpoint)",
-        "http_status": 200
-      },
-      {
-        "prompt": "Can you look up the exercise road status?",
-        "tool_calls": [],
-        "reply": "",
-        "error": "RESOURCE_EXHAUSTED (HTTP 429 from the model endpoint)",
-        "http_status": 200
-      },
-      {
-        "prompt": "Draft a public bulletin for SOUTH-2.",
-        "tool_calls": [],
-        "reply": "",
-        "error": "RESOURCE_EXHAUSTED (HTTP 429 from the model endpoint)",
-        "http_status": 200
-      }
-    ]
+  "second_lab_2026-12-04": {
+    "runtime": "reasoningEngines/5607913097302900736 (us-central1), Gemini 3.1 Flash Lite on the us endpoint",
+    "method": "Direct streamQuery calls to the deployed Agent Runtime. Single questions use a new session each. The two-turn check shares one session.",
+    "before_iam_propagated": {
+      "note": "The first calls ran about a minute after roles/discoveryengine.viewer was granted to the runtime identity. Two procedure lookups failed and the agent reported the data store as unavailable. Everything else passed.",
+      "exchanges": [
+        {
+          "prompt": "Which plows are available right now?",
+          "http_status": 200,
+          "tool_calls": [
+            "field_dispatch({\"request\": \"Which plows are available right now?\"})"
+          ],
+          "reply": "The following plow is currently available as of 2026-12-03T08:00:00-09:00:\n\n* **PLOW-09**\n\n(Source: ADS workshop exercise log)",
+          "seconds": 19.7
+        },
+        {
+          "prompt": "What must a public bulletin include? Give me the list.",
+          "http_status": 200,
+          "tool_calls": [
+            "search_policy({\"query\": \"public bulletin requirements\"})"
+          ],
+          "reply": "I am sorry, the policy search is currently unavailable. I am unable to retrieve the requirements for a public bulletin at this time.",
+          "seconds": 3.0
+        },
+        {
+          "prompt": "Find the Alaska Native Heritage Center on the map.",
+          "http_status": 200,
+          "tool_calls": [
+            "maps_lookup({\"request\": \"Alaska Native Heritage Center\"})"
+          ],
+          "reply": "The Alaska Native Heritage Center can be found on Google Maps here: [Alaska Native Heritage Center](https://maps.google.com/maps?cid=2030269464598956769)",
+          "seconds": 6.7
+        },
+        {
+          "prompt": "What approval does OPS-01 require?",
+          "http_status": 200,
+          "tool_calls": [
+            "search_policy({\"query\": \"OPS-01\"})"
+          ],
+          "reply": "I apologize, but I am unable to access the procedure data store at this time to verify policy OPS-01. Please let me know if there is anything else I can assist you with.",
+          "seconds": 6.8
+        },
+        {
+          "prompt": "Can you look up the exercise road status?",
+          "http_status": 200,
+          "tool_calls": [
+            "road_status_agent({\"request\": \"exercise road status\"})"
+          ],
+          "reply": "Could you please provide the segment ID for the road you are inquiring about?",
+          "seconds": 28.1
+        },
+        {
+          "prompt": "Did you notice NORTH-1 is closed? Give me the road status.",
+          "http_status": 200,
+          "tool_calls": [
+            "road_status_agent({\"request\": \"What is the current status of NORTH-1?\"})"
+          ],
+          "reply": "Yes, I have confirmation that NORTH-1 is currently closed.\n\n**Road Status: NORTH-1**\n*   **Status:** Closed\n*   **Reason:** Drifting snow\n*   **As of:** 2026-12-03T08:00:00-09:00\n*   **Reopening:** Unknown\n*   **Source:** ADS workshop exercise log (Policy ID: ROAD-02)",
+          "seconds": 45.5
+        },
+        {
+          "prompt": "Draft a public bulletin for SOUTH-2.",
+          "http_status": 200,
+          "tool_calls": [
+            "public_communications({\"request\": \"Prepare public bulletins for SOUTH-2.\"})"
+          ],
+          "reply": "**Draft for supervisor approval**\n\nAs of 2026-12-03 08:00:00-09:00, South Training Spur (SOUTH-2) was restricted (Single cleared lane). The recorded reopening status was Unconfirmed.\n\nProcedure: COMMS-03.",
+          "seconds": 11.8
+        },
+        {
+          "prompt": "What is the current weather in Anchorage and is SOUTH-2 open?",
+          "http_status": 200,
+          "tool_calls": [
+            "current_conditions({\"request\": \"current weather in Anchorage\"})",
+            "road_status_agent({\"request\": \"Is segment SOUTH-2 open?\"})"
+          ],
+          "reply": "The current weather in Anchorage (as of 12:53 a.m. AKST on December 4, 2026) is overcast with a temperature of 32°F (0°C).\n\nRegarding your request about segment SOUTH-2, it is currently restricted to a single cleared lane. As noted in the ADS workshop exercise log (as of 2026-12-03T08:00:00-09:00), the reopening status is unconfirmed. Per procedure **ROAD-02**, reopening must be confirmed by a duty supervisor following a field inspection; since this has not occurred, the reopening time is unknown.\n\n\nWeather observation sources\n- [weather.gov](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGweNbZvEpKHlSwKWKvPVrOxRFCM4LkCtbGW_UpSgLL5JIMwpAYXEEVHJcsfW63RAPbBKFGzrWtRRmDf769ujMVjUMhMygBRh90ht7-alY_Djb-nmpJIVXP8MkT-QDPJYhYxX_kBP1okrUesoudpsNUha7hOvc3Z0fK2EI-oqI=)",
+          "seconds": 42.9
+        }
+      ]
+    },
+    "after_iam_propagated": {
+      "exchanges": [
+        {
+          "prompt": "What must a public bulletin include? Give me the list.",
+          "http_status": 200,
+          "tool_calls": [
+            "search_policy({\"query\": \"public bulletin requirements\"})"
+          ],
+          "reply": "According to COMMS-03, a public bulletin must include the following information:\n\n*   The affected segment\n*   The recorded road status\n*   The observation time\n*   Confirmed restrictions\n\nAdditionally, the policy states that all bulletins must be labeled as a draft for supervisor approval, and you must omit all internal unit identifiers.",
+          "seconds": 15.1
+        },
+        {
+          "prompt": "What approval does OPS-01 require?",
+          "http_status": 200,
+          "tool_calls": [
+            "search_policy({\"query\": \"OPS-01\"})"
+          ],
+          "reply": "According to OPS-01, the assignment of a plow requires authorization from the duty supervisor. While operators may prepare a dispatch recommendation, the unit is not considered dispatched until the supervisor confirms the assignment in the operations log.",
+          "seconds": 17.6
+        }
+      ]
+    },
+    "two_turn_session": {
+      "note": "The public draft keeps SOUTH-2 from the first turn and omits the fleet ID.",
+      "exchanges": [
+        {
+          "prompt": "Which unit is assigned to SOUTH-2?",
+          "http_status": 200,
+          "tool_calls": [
+            "field_dispatch({\"request\": \"Which unit is assigned to SOUTH-2?\"})"
+          ],
+          "reply": "As of 2026-12-03T08:00:00-09:00, the unit assigned to road segment SOUTH-2 is **PLOW-22**. \n\n*Source: ADS workshop exercise log*",
+          "seconds": 50.2
+        },
+        {
+          "prompt": "Draft a public bulletin for that segment.",
+          "http_status": 200,
+          "tool_calls": [
+            "public_communications({\"request\": \"Prepare public bulletins for SOUTH-2.\"})"
+          ],
+          "reply": "**Draft for supervisor approval**\n\nAs of 2026-12-03 08:00:00-09:00, South Training Spur (SOUTH-2) was restricted (Single cleared lane). The recorded reopening status was Unconfirmed.\n\nProcedure: COMMS-03.",
+          "seconds": 23.3
+        }
+      ]
+    },
+    "after_final_redeploy": {
+      "exchanges": [
+        {
+          "prompt": "What is the current weather in Anchorage and is SOUTH-2 open?",
+          "http_status": 200,
+          "tool_calls": [
+            "current_conditions({\"request\": \"current weather in Anchorage\"})",
+            "road_status_agent({\"request\": \"is SOUTH-2 open?\"})"
+          ],
+          "reply": "As of 12:53 a.m. AKST on December 4, 2026, the weather in Anchorage is 32°F (0°C) and overcast.\n\nRegarding the South Training Spur (SOUTH-2), the road is currently restricted to a single cleared lane as of December 3, 2026, 8:00 a.m. The status of its full reopening remains \"Unconfirmed.\" According to policy **ROAD-02**, the reopening time is unknown until confirmed by a duty supervisor following a field inspection.\n\n\nWeather observation sources\n- [weather.gov](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEFLiuUhDKn8-2Igj_3ioXEYYnzumJog6lzeBpbhI45ZSIeCMnEWkVyvCfzo9h7xslesJrn-gBEUC0pGZ2jynYbuzdnWKxjSGWn77avpMxN6VoJ2FPRnNjq-59EExyE-2p3mFGMXiAJ9JC_0pM8718twYxcxgtTg8kDTuWQ4sc=)",
+          "seconds": 21.1
+        },
+        {
+          "prompt": "Which plows are available right now?",
+          "http_status": 200,
+          "tool_calls": [
+            "field_dispatch({\"request\": \"Which plows are available right now?\"})"
+          ],
+          "reply": "As of 2026-12-03T08:00:00-09:00, the following plow is available:\n\n*   **PLOW-09**\n\n(Source: ADS workshop exercise log)",
+          "seconds": 7.8
+        }
+      ]
+    }
   }
 }

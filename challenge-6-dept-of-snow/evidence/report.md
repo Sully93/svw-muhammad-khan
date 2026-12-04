@@ -86,10 +86,11 @@ The evaluation set gained three cases: available plows, a procedure question, an
 
 | Run | Result |
 | --- | --- |
-| Ten cases with the road-overview tool, Gemini 3.1 Flash Lite agent, Gemini 3.5 Flash judge | 9/10 passed both criteria. `missing` failed semantic match because the agent listed all roads. All ten passed the integrity rubric. |
-| `missing` on the final code | Passed both criteria. The agent asked for the segment ID. |
-| Remaining eight cases on the final code | Not rerun. The lab returned HTTP 429 on every Gemini endpoint the suite uses. Their scores above come from the earlier revision, which differs from the final code only by the removed tool and one instruction sentence. |
+| Ten cases with the road-overview tool, first lab, Gemini 3.1 Flash Lite agent, Gemini 3.5 Flash judge | 9/10 passed both criteria. `missing` failed semantic match because the agent listed all roads. All ten passed the integrity rubric. |
+| Nine cases on the final code, second lab on 2026-12-04, same agent and judge models | **9/9 passed both criteria.** Each case ran alone and was scored on its first attempt. |
+
+The first lab project ran out of model quota before the final code could be scored in full, so the final run used a fresh lab project with the same bucket contents, data store documents and configuration.
 
 [Replies, scores and judge rationales](storm-review.json) · [Report builder](../evals/summarize.py)
 
-All 35 unit and integration tests passed against the lab bucket and data store before the final instruction change, and the 29 unit tests passed after it. After redeploying, new Agent Runtime sessions listed PLOW-09 as the available plow, answered the bulletin procedure question from COMMS-03, returned a Maps link for the Alaska Native Heritage Center through the MCP toolset, and resolved OPS-01 inside a question. [Deployed replies](runtime-review.json)
+All 36 unit and integration tests passed against the second lab's bucket and data store. The redeployed runtime there listed PLOW-09 as the available plow, answered the bulletin procedure question from COMMS-03, returned a Maps link for the Alaska Native Heritage Center through the MCP toolset, resolved OPS-01 inside a question, asked for a segment when none was given, and kept SOUTH-2 across two turns while leaving the fleet ID out of the public draft. Two procedure lookups made about a minute after the runtime identity was granted Agent Search access failed, and the agent reported the store as unavailable. They passed on the next attempt. [Deployed replies from both labs](runtime-review.json) · [Agent Runtime deployments](deployment.jpg) · [Gemini Enterprise registration](registration.jpg)
